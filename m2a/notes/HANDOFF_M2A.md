@@ -27,6 +27,7 @@
 ## 3. 환경 (집 PC: WSL Ubuntu-24.04, RX 7600 8GB, 12코어, WSL RAM 15GB)
 - 시뮬·계획·인식(CPU): `conda activate robot_percept` + `source sim_test/gl_env.sh`.
 - GPU 모델: `robot_percept_rocm` / 학습: `m2a_lerobot`. 둘 다 `HSA_ENABLE_DXG_DETECTION=1`, `LD_LIBRARY_PATH=$CONDA_PREFIX/lib`, 학습은 `M2A_TORCHVISION_PYTHON_ONLY=1`.
+- NVIDIA PC: `bash tools/m2a/install_cuda.sh`로 같은 이름의 3개 환경을 CUDA torch로 생성(`m2a/env/README.md`). AMD 전용 환경변수는 불필요.
 - 데이터·체크포인트 `~/m2a_data/`(git 밖), 실행 로그 `runs/`(gitignore, 요약은 `m2a/notes/wse_runs/`).
 - `m2a/data/`는 루트 .gitignore `data/`에 걸리므로 커밋 시 `git add -f`.
 - **운영 교훈(2026-11-28)**: (1) 메모리 15GB를 넘으면 OOM으로 Ubuntu 배포판 전체가 재시작되고 모든 백그라운드 작업이 죽는다(F3 학습이 영상 전체를 RAM에 올려 발생). 긴 작업은 `systemd-run --user --unit=<이름> -p MemoryMax=<N>G ...`로 띄워 OOM이 그 유닛에만 머물게 한다. (2) 서브에이전트가 nohup/yield로 띄운 프로세스는 그 에이전트 세션이 끝나거나 배포판이 재시작되면 죽을 수 있다 → systemd 유닛 사용. (3) 평가 배치는 작업 트리 병합과 섞이지 않게 고정 커밋 worktree(`~/work/rp_m2a_eval`)에서 돌린다.
