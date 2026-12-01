@@ -14,7 +14,9 @@ PREREGISTERED = [
     {'config': 'B0-script', 'perception': 'O3-knn', 'excluded': False},
     {'config': 'B1', 'perception': 'O3-knn', 'excluded': False},
     {'config': 'B1c', 'perception': 'O3-knn', 'excluded': False},
-    {'config': 'learned-policy', 'perception': 'O3-knn', 'excluded': True, 'reason': ''},
+    {'config': 'learned-policy', 'perception': 'O3-knn', 'excluded': True,
+     'reason': 'd_eval2 15.3 G2: dev L0 paired 40 scenes ACT(30k) 15/40 vs IK 35/40, diff -0.50 '
+               '[bootstrap95 -0.65,-0.35]; learned policy reported as dev result only (wsf_report 8라운드)'},
     {'config': 'B4', 'perception': 'O3-knn', 'excluded': False},
     {'config': 'B1', 'perception': 'O0', 'excluded': False},
 ]
