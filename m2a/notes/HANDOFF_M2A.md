@@ -34,3 +34,33 @@
 
 ## 4. 작업 방식
 메인 에이전트가 계약·병합·검증 판정, 구현자(Codex GPT 또는 Claude)는 worktree `~/work/rp_m2a_<ws>`에서 소유 경로만 수정·커밋 금지, 검증자는 다른 모델로 독립 재현(기본 NEEDS WORK). 보고서: `m2a/notes/ws<a..h>_report.md`.
+
+---
+
+# 연구실 PC 세션 인계 (2026-12-01 14:30 KST, 메인 에이전트)
+
+명세 `m2a/notes/TASK_R7_lab.md`. 브랜치: `m2a/ws-a-7`(스킬 7라운드), `m2a/ws-f-5`(데이터 재생성·CUDA 학습·dev). **둘 다 미병합**(검증 결과 아래).
+
+## 환경 (연구실 PC: RTX 2080 SUPER 8GB CUDA, 8코어, RAM 15GB, 사용자 `/home/user`)
+- conda: `~/anaconda3`, `~/miniforge3/envs/{robot_percept,robot_percept_rocm,m2a_lerobot}` → anaconda3 심볼릭 링크. GPU 두 환경 torch 2.14.0+cu130 CUDA 확인. 기존 `robot_percept`에는 pyperplan 등 6개만 추가.
+- systemd 유닛에서 CUDA: `PATH/LD_LIBRARY_PATH`에 `/usr/lib/wsl/lib` 필요.
+- **WSL 디스크를 D:\WSL\Ubuntu-24.04로 이동**(C: 용량 0으로 I/O 오류 발생했었음).
+- **WSL 유지**: Windows 예약 작업 `m2a_wsl_keepalive`(wsl sleep infinity). 없으면 유휴 시 사용자 systemd 매니저가 exit해 유닛 전부 중단됨(11:16 사례).
+- 모델 캐시: `~/.cache/huggingface/hub`(smolvla_base rev 5e8d12a6, SmolVLM2-500M), `~/m2a_data/models/hf/hub`(dinov2-small rev ed25f3a3). SAM 3.1/SAM 3 HF 접근 승인 확인(Seah1006), WSL 토큰 등록은 사용자 미완.
+- 이 PC `pytest tests/m2a`: main 192 passed / A7 224 passed / F5 테스트 16 passed.
+
+## F5 결과 (원자료 `~/m2a_data/f5/`, 요약 `m2a/notes/wsf_r7_results/`, 검증 `wsf_r7_verify_dev.md`)
+- 재생성: P03~P06 각 100(총 400 에피소드, 31,899 프레임, 집 31,903), 재생 게이트 P03 10, P04 9, P05 10, P06 10 /10. 드라이버 `m2a/data/pipeline_lab.{py,sh}`(재개·무결성·출처·청크 캐시).
+- 학습(CUDA fp32): SmolVLA b1/chunk50/1200 step, step 0.297s, VRAM 3.48GB, loss .374→.088. ACT b4/chunk20/3500, step 0.100s, VRAM 1.02GB, loss 59.5→1.22.
+- **dev 쌍체(80장면, P-gate)**: IK 64/80, **ACT 0/80, SmolVLA 0/80**. 프로브 36/36 무파지 → 언어 vs 마스크 판단 불가. 지연 ACT p50 28.5ms, SmolVLA p50 621ms. **loss는 내려갔는데 성공 0 → 학습-평가 불일치 의심(행동 정규화·좌표계·관측 키/전처리·청크 실행 방식). 다음 1순위 디버깅.**
+- V-F5b 판정 조건부 PASS(집계 무결성 PASS, 정책 성능 0). 출처: 작업트리 dirty 단계 존재(지금 커밋으로 해소).
+
+## A7 결과 (`wsa_report.md` 7라운드)
+- 연구실 기준선 119/192(주변0), 100/192(주변3) (집 120/98). 보류 시드 384 해시 사전등록, **미개봉**.
+- 후보(전부 opt-in, 기본 동작 불변): continuous_lift 119→111 미채택, short_hold·lower_carry 탈락, supported_upright 단독 미채택, vertical_upright 결합 119→125 / 100→99 미채택, carry_bridge 선별 주변3 18→20/37(전수 미실행).
+- 결론: 스킬 병목은 운반 중 트레이 벽 손가락 충돌, P04 놓기 후 쓰러짐, 들기 SLIP이 섞여 있어 단일 후보로 140/115 미달.
+
+## 다음 할 일 (우선순위)
+1. F5 학습-평가 불일치 디버깅: 학습 데이터 에피소드 하나를 정책에 넣어 오프라인 행동 오차 확인 → 평가 루프의 관측·정규화·청크 적용을 학습 경로와 대조(`m2a/data/eval_f3.py`, `act_executor.py`, `train_act.py`).
+2. A7: carry_bridge 전수 → 통과 시 결합, 아니면 스킬 현 상태 동결 결정.
+3. 봉인 test 해시 고정·보고서(마감 12/18).
