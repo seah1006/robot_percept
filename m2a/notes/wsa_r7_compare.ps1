@@ -113,3 +113,33 @@ foreach($c in 0,3){
         "|$c|$part|$before/$($rows.Count)|$success/$($rows.Count)|$used|$wins / $loss|"
     }
 }
+
+'### vertical-exit screens'
+'|주변|후보|기준선|후보 성공|실패→성공 / 성공→실패|배치 충돌 전→후|수직 이탈 선택/미해결|'
+'|---|---|---:|---:|---:|---:|---:|'
+foreach($candidate in 'vertical_exit','vertical_upright','carry_bridge'){
+    foreach($c in 0,3){
+        $stem="bench_r7_screen_${candidate}_$c"
+        if(!(Test-Path -LiteralPath (Join-Path $Raw "${stem}_summary.json"))){"|$c|$candidate|미완료|-|-|-|-|"; continue}
+        $a=@(Get-Content -LiteralPath (Join-Path $Raw "${stem}.jsonl") | ForEach-Object {$_|ConvertFrom-Json})
+        $n=if($c -eq 0){30}else{37}
+        if($a.Count -ne $n -or @($a.seed | Sort-Object -Unique).Count -ne $n){throw 'Invalid vertical screen cardinality'}
+        $idx=@{}; Load-Group 'base' $c | ForEach-Object {$idx[$_.seed]=$_}
+        $wins=0; $loss=0; $oldOK=0; $newOK=0; $oldCol=0; $newCol=0; $used=0; $noPath=0
+        foreach($row in $a){
+            $b=$idx[$row.seed]
+            if(!$b -or $row.stage -eq 'error' -or $row.arm -ne $b.arm -or
+               ($row.spec | ConvertTo-Json -Depth 20 -Compress) -cne ($b.spec | ConvertTo-Json -Depth 20 -Compress)){throw "Invalid vertical screen row $($row.seed): $($row.reason)"}
+            $oldOK += [int]$b.ok; $newOK += [int]$row.ok
+            $wins += [int]($row.ok -and !$b.ok); $loss += [int](!$row.ok -and $b.ok)
+            $oldCol += [int]($b.stage -eq 'place' -and $b.reason -eq 'COLLISION')
+            $newCol += [int]($row.stage -eq 'place' -and $row.reason -eq 'COLLISION')
+            $events=$row.skills.place.events
+            $marker=if($candidate -eq 'carry_bridge'){'r7_carry_bridge'}else{'r7_vertical_exit_m'}
+            if($events -and $events.PSObject.Properties[$marker]){
+                if($null -eq $events.$marker){$noPath++}else{$used++}
+            }
+        }
+        "|$c|$candidate|$oldOK/$n|$newOK/$n|$wins / $loss|$oldCol→$newCol|$used / $noPath|"
+    }
+}

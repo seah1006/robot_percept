@@ -146,10 +146,12 @@ def run_trial(trial, mode='P-gate', legacy=False, continuous_lift=False, variant
     """legacy=True reproduces the round-3 skills (fixed-wrist place, no approach waypoint,
     no P05 profile) for baseline comparison."""
     from .skills import (SkillRunner, _ContinuousLiftRunner, _ShortFirstHoldRunner,
-                         _LowerCarryFallbackRunner, _SupportedUprightRunner)
+                         _LowerCarryFallbackRunner, _SupportedUprightRunner,
+                         _VerticalExitRunner, _VerticalUprightRunner, _CarryBridgeRunner)
     runners = {'baseline': SkillRunner, 'continuous': _ContinuousLiftRunner,
                'short_hold': _ShortFirstHoldRunner, 'lower_carry': _LowerCarryFallbackRunner,
-               'supported_upright': _SupportedUprightRunner}
+               'supported_upright': _SupportedUprightRunner, 'vertical_exit': _VerticalExitRunner,
+               'vertical_upright': _VerticalUprightRunner, 'carry_bridge': _CarryBridgeRunner}
     runner = runners['continuous' if continuous_lift else variant]
     if legacy:
         from . import grasp_profiles
@@ -237,12 +239,16 @@ def main():
     ap.add_argument('--legacy', action='store_true', help='round-3 skills baseline')
     ap.add_argument('--seed-set', choices=('tuning', 'holdout'), default='tuning')
     ap.add_argument('--continuous-lift', action='store_true', help='R7 candidate without intermediate lift holds')
-    ap.add_argument('--variant', choices=('baseline', 'continuous', 'short_hold', 'lower_carry', 'supported_upright'), default='baseline')
+    ap.add_argument('--variant', choices=('baseline', 'continuous', 'short_hold', 'lower_carry', 'supported_upright',
+                                        'vertical_exit', 'vertical_upright', 'carry_bridge'), default='baseline')
     ap.add_argument('--screen', action='store_true', help='48 tuning trials (four per part and clutter)')
     ap.add_argument('--tuning-ik-screen', action='store_true', help='replay baseline tuning placement IK failures')
     ap.add_argument('--trace-seeds', help='text file of tuning seeds for read-only tracing')
+    ap.add_argument('--replay-seeds', help='tuning seed manifest for targeted candidate screening')
     a = ap.parse_args()
-    if a.trace_seeds and (a.seed_set != 'tuning' or a.legacy or a.screen or a.tuning_ik_screen):
+    if a.trace_seeds and a.replay_seeds:
+        ap.error('choose either trace or replay manifest')
+    if (a.trace_seeds or a.replay_seeds) and (a.seed_set != 'tuning' or a.legacy or a.screen or a.tuning_ik_screen):
         ap.error('trace requires non-legacy, unscreened tuning seeds')
     if (a.screen or a.tuning_ik_screen) and a.seed_set != 'tuning':
         ap.error('screens must not access the holdout set')
@@ -268,9 +274,9 @@ def main():
         trials = [t for t in trials if t['seed'] in failed_seeds]
         if len(trials) != len(failed_seeds):
             raise ValueError('tuning IK screen must include all baseline IK failures')
-    if a.trace_seeds:
+    if a.trace_seeds or a.replay_seeds:
         from pathlib import Path
-        seeds = set(map(int, Path(a.trace_seeds).read_text().split()))
+        seeds = set(map(int, Path(a.trace_seeds or a.replay_seeds).read_text().split()))
         trials = [t for t in trials if t['seed'] in seeds]
         if len(trials) != len(seeds):
             raise ValueError('trace manifest does not match the requested tuning grid')

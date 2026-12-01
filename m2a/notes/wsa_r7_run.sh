@@ -37,7 +37,8 @@ case "$phase" in
   full) bench tuning "${2:?variant required}" --variant "$2" ;;
   holdout)
     candidate=${2:?accepted tuning variant required}
-    case "$candidate" in short_hold|lower_carry|supported_upright) ;; *) echo "Unsupported holdout candidate: $candidate" >&2; exit 2 ;; esac
+    case "$candidate" in short_hold|lower_carry|supported_upright|vertical_exit|vertical_upright) ;; *) echo "Unsupported holdout candidate: $candidate" >&2; exit 2 ;; esac
+    "$P" -m m2a.sim.r7_tuning_gate "$candidate"
     bench holdout holdout_base
     bench holdout "holdout_${candidate}" --variant "$candidate"
     ;;

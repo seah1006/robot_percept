@@ -541,6 +541,9 @@ class SkillRunner:
                 return q
         return None
 
+    def _carry_prefix(self, arm, start_xyz, first_q):
+        return []
+
     def _place(self, arm, oid, target, tray):
         if not getattr(self, 'legacy_place', False):
             return self._place_v2(arm, oid, target, tray)
@@ -568,6 +571,7 @@ class SkillRunner:
         start, _ = e.ee_pose(arm)
         way = self._carry_waypoint(arm, start, plan['above'], h0, plan['delta'])
         path = ([(way, .55)] if way is not None else []) + [(plan['q'], .7 if way is not None else .95)]
+        path = self._carry_prefix(arm, start, path[0][0]) + path
         path += [(p, .16) for p in plan['down']]
         touched = False
         if self._r7_trace:
@@ -702,3 +706,75 @@ class _SupportedUprightRunner(SkillRunner):
             if plan is not None:
                 return plan
         return super()._plan_place(arm, oid, target, tray)
+
+
+class _VerticalExitRunner(SkillRunner):
+    """Opt-in: clear a tray wall before the first angled carry move."""
+
+    @staticmethod
+    def _preview_sweep(start, goal):
+        return [start + f * (goal-start) for f in np.linspace(0., 1., 9)]  # imposed resolution
+
+    def _carry_prefix(self, arm, start_xyz, first_q):
+        if self.mode != 'P-gate' or getattr(self, 'legacy_place', False):
+            return []
+        e = self.env; m, d = e.model, e.data
+        q0 = d.ctrl[e.arm_act[arm]].copy()
+        walls = {m.geom(f'{tray}_{axis}{sign}').id for tray in e.layout['trays']
+                 for axis in 'xy' for sign in (-1, 1)}
+        if self._fixture_free(arm, self._preview_sweep(q0, first_q), walls):
+            return []
+        fixtures = {g for g in range(m.ngeom) if m.geom_contype[g] == FIXTURE_BIT}
+        grip = d.site(f'{arm}_grip')
+        actual_R = e.T_world_table[:3, :3].T @ grip.xmat.reshape(3, 3)
+        for rise in (.035, .060, .085):  # imposed rise heights
+            qs = self._segment(arm, start_xyz, start_xyz+[0., 0., rise], actual_R, q0, count=2)
+            if not qs:
+                continue
+            path = (self._preview_sweep(q0, qs[0]) + self._preview_sweep(qs[0], qs[1]) +
+                    self._preview_sweep(qs[1], first_q))
+            if not self._fixture_free(arm, path, fixtures):
+                continue
+            self.events['r7_vertical_exit_m'] = rise
+            return [(q, .20) for q in qs]  # imposed timing; unchanged execution checks
+        self.events['r7_vertical_exit_m'] = None
+        return []
+
+
+class _VerticalUprightRunner(_VerticalExitRunner, _SupportedUprightRunner):
+    """Combine conditional vertical exit with conditional low upright planning."""
+
+
+class _CarryBridgeRunner(_VerticalExitRunner):
+    """Replan the connection to the original carry point through a raised bridge."""
+
+    def _carry_prefix(self, arm, start_xyz, first_q):
+        if self.mode != 'P-gate' or getattr(self, 'legacy_place', False):
+            return []
+        e = self.env; m, d = e.model, e.data
+        q0 = d.ctrl[e.arm_act[arm]].copy()
+        walls = {m.geom(f'{tray}_{axis}{sign}').id for tray in e.layout['trays']
+                 for axis in 'xy' for sign in (-1, 1)}
+        if self._fixture_free(arm, self._preview_sweep(q0, first_q), walls):
+            return []
+        preview = mj.MjData(m)
+        preview.qpos[:] = d.qpos
+        preview.qpos[e.ik[arm].qadr] = first_q
+        mj.mj_kinematics(m, preview)
+        first_xyz = e.to_table(preview.site(f'{arm}_grip').xpos)
+        actual_R = e.T_world_table[:3, :3].T @ d.site(f'{arm}_grip').xmat.reshape(3, 3)
+        fixtures = {g for g in range(m.ngeom) if m.geom_contype[g] == FIXTURE_BIT}
+        # Imposed search heights and early/central fractions of the first carry path.
+        for dz in (.035, .065, .095):
+            for fraction in (.25, .5):
+                p = start_xyz + fraction * (first_xyz - start_xyz)
+                p[2] = max(start_xyz[2], first_xyz[2]) + dz
+                q, diag = e.solve_ik(arm, p, actual_R, q0=q0, restarts=0)
+                if not diag['ok']:
+                    continue
+                swept = self._preview_sweep(q0, q) + self._preview_sweep(q, first_q)
+                if self._fixture_free(arm, swept, fixtures):
+                    self.events['r7_carry_bridge'] = dict(rise_m=dz, fraction=fraction)
+                    return [(q, .40)]  # imposed; usual collision/tracking checks
+        self.events['r7_carry_bridge'] = None
+        return []
