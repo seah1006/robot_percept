@@ -220,6 +220,33 @@ systemd-run --user --unit=m2a-f5-v2 -p MemoryMax=6G -p CPUQuota=300% \
 - 검증 후 최종 상태: `test_f_lab.py`13 passed, compileall/diff --check 성공. 수집 PID2603 유지, 강제 stop/restart 미실행. 미완료 6번(갤러리 전체 로드/빌드)은 캐시 준비에 막혔음을 명시한다.
 ### 캐시 준비 후 스모크 재시도 (11:03:17 KST)
 부모가 DINOv2 고정revision 캐시를 준비했다고 통보했고 `m2a-f5-gallery-smoke-v2.service`로 같은 스모크를 재실행했다. 11:03:48 현재 기존 수집의 measure 락 대기 중이며, 모델 로드/빌드 성공으로 아직 보고하지 않는다. 자식10분 제한 이후에도 스모크 유닛은 지속된다. 부모는 `journalctl --user -u m2a-f5-gallery-smoke-v2 -n 40 --no-pager` 및 `~/m2a_data/f5/gallery_smoke_result.json`을 확인해 최종 결과를 보완한다. 캐시 누락 자체는 준비 통보로 해소됐으나 실제 CUDA 갤러리 빌드 판정은 재시도 결과에 따른다.
+### 캐시 285초 timeout 수정 (2026-12-01 12시)
+- 부모가 확인한 v2 실패: cache 로그 `cache_1796095359419737448.log`, 350/400ep·27982/31899프레임 뒤 exit124. 최종 캐시를 공개하지 않은 것은 정상이나, 매번 전체를 재시도하면 같은 지점에서 멈추는 운영 결함이었다.
+- `frame_cache.py`를 **영속 staging + 에피소드 청크 재개**로 변경. `.frame_cache.building/progress.json`에 source signature/선택/예상프레임/완료ep/프레임과 청크별 배열 sampled SHA256 저장. 각25ep(임의 지정:최대5분 락 내 충분한 진행분을 남기기 위한 운영 단위), budget 경계, 마지막ep에서 flush→progress.tmp fsync→atomic replace. 중간 .tmp나 미완료 청크를 완료 처리하지 않는다.
+- 다음 실행은 완료 청크의 shape/dtype, 샘플 SHA, index 경계를 재검증하고 해당 wrist/mask/state/action을 재사용. 기존 순차 Parquet/영상 reader는 prefix를 다시 읽어 cursor만 재정렬하므로 영상 seek의 프레임 정합 문제를 새로 만들지 않는다. prefix의 영상/마스크를 다시 캐시에 쓰지 않는 회귀 테스트 추가.
+- 각 실행 budget220초(임의 지정,검증·저장·종료를 포함한285초 한도에 여유 제공) 후 CacheIncomplete/exit75. 드라이버는75만 재시도하며 매번 measure 락을 해제·재획득한다. 다른 실패는 숨기지 않는다. 락 밖 I/O 예외는 사용하지 않았다. 기존 최종 캐시 형식/version1과 학습 mmap API는 유지한다.
+- 테스트 `m2a_lerobot`에서 `test_f_frame_cache.py + test_f_lab.py` **16 passed(4.05초)**. 중단/재개/완료prefix재사용/최종atomic publish/partial손상검출/원본signature변경거부 포함. compileall·git diff --check 통과. 첫10초 도구 제한 테스트는 중단됐고, 이후 락을 사용한 충분한 시간의 실행으로 다시 확인했다.
+- 이전 v2의350ep 임시 결과는 검증 manifest가 없어 재사용으로 주장하지 않는다. 새 영속 캐시로 재생성한다. 과거 임시 디렉터리를 임의 일괄 삭제하지 않았다.
+- 12:35:50 `m2a-f5-v3.service`를 all로 시작. MemoryMax6G/CPUQuota300%, M2A_F5_UNIT 지정, PATH/LD_LIBRARY_PATH에 /usr/lib/wsl/lib 명시. 같은 유닛이 학습 전7G로 전환한다. 기존 수집/게이트/변환은 재검증·재사용한다. 갤러리는 학습과 독립이므로 all의 순서를 cache→SmolVLA→ACT→gallery_data/gallery→dev로 바꿔, 아직 없는 RGB-D200개 생성 때문에 학습 진입이 지연되지 않게 했다. 모델/데이터/평가 정의 변경 없음.
+```bash
+journalctl --user -u m2a-f5-v3 -n 40 --no-pager
+systemctl --user status m2a-f5-v3 --no-pager
+# 유닛이 없을 때 재개:
+systemd-run --user --unit=m2a-f5-v3 -p MemoryMax=6G -p CPUQuota=300% \
+ -p WorkingDirectory=/home/user/work/rp_m2a_f5 \
+ --setenv=M2A_F5_UNIT=m2a-f5-v3.service \
+ --setenv=PATH=/usr/lib/wsl/lib:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+ --setenv=LD_LIBRARY_PATH=/usr/lib/wsl/lib \
+ bash /home/user/work/rp_m2a_f5/m2a/data/pipeline_lab.sh all
+```
+학습 진입 및 캐시 최종 수치는 실제 로그 확인 후 아래에 갱신한다. 커밋 없음.
+### v3 실측 확인 (12:41 KST)
+- 첫 캐시 worker `cache_1796096176167445010.log`:293/400ep·23441프레임에서 budget checkpoint, exit75. 다음 `cache_1796096378206025087.log`에서 **resuming verified cache:293/400 episodes,23441 frames** 확인 후 나머지107개 완료, exit0.
+- **12:40:27 `### STAGE DONE cache`**. 최종 `~/m2a_data/f5/frame_cache/manifest.json`:400에피소드/31899프레임/version1, source b9b00e9de54c20f2f46d9174bc860a0ae73bc6e76c0a372fa1617b39bb522be7. 검증 통과 후 최종 경로로 atomic publish. 집PC31903과4프레임 차이는 관측 사실이며 원인/성능 인과효과를 주장하지 않음.
+- 12:41:19 `m2a-f5-v3.service` active, MemoryMax7516192768B(7GiB) 전환, SmolVLA worker PID69969 및 rp_gpu.lock 보유 확인. 실제 약4.6GiB 메모리로 모델 초기화/학습 단계에 진입했다. 로그 `~/m2a_data/f5/logs/train_smolvla_1796096427598979688.log`, b1/chunk50/1200step/fp32. 이 확인 시점에는 최적화 step 완료나 학습 성능을 주장하지 않는다.
+- 에피소드마다 전체5개 mmap flush하던 비용을 청크 경계로 모았으며 shared file-backed dirty page는 최종 checkpoint flush 전에 완료 처리하지 않는다. 두번째 worker가 수정분을 읽었고, 최종 수정본 회귀테스트 **16 passed(4.13초)**. compileall/diff --check 재확인. 부모에게 캐시 완료/학습 진입을 알렸다. 유닛은 종료하지 않고 후속 단계까지 지속.
+12:42:17 추가 확인: 위 SmolVLA 로그에 실제 optimizer step **117**까지 완료(실행 elapsed108.26초), GPU 학습 진행을 확인했다. 전체1200step 완료나 평가 성능이 아닌 진입/진행 검증이다.
+
 ### 면접 설명
 1. 저장소 밖 재현 드라이버를 코드화하고 데이터·게이트·모델 단계의 설정과 커밋을 남겼습니다.
 2. 독립 개루프 재생을 통과하기 전에 학습하지 못하게 하고 메모리·락 사용을 격리했습니다.

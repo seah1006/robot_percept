@@ -71,6 +71,24 @@ def test_stream_build_validates_rows_and_reuses_cache(tmp_path, monkeypatch):
     maps, m = fc.ensure_cache(root,tmp_path/'pilot',limit=1)
     assert m['frames'] == 3 and decoded == list(range(3))
     decoded.clear()
+    partial=tmp_path/'resumable'
+    with pytest.raises(fc.CacheIncomplete):
+        fc.ensure_cache(root,partial,budget=0)
+    stage=tmp_path/'.resumable.building'
+    saved=json.loads((stage/'progress.json').read_text())
+    assert saved['episodes']==1 and saved['frames']==3
+    assert not partial.exists()
+    original_frames=fc._rgb_frames
+    def changed_prefix(path):
+        for i,image in enumerate(original_frames(path)):
+            yield np.full_like(image,255) if i<3 else image
+    monkeypatch.setattr(fc,'_rgb_frames',changed_prefix)
+    resumed,manifest=fc.ensure_cache(root,partial)
+    assert manifest['episodes']==2 and not stage.exists()
+    # Prefix image decoding can differ in this test, but verified cache rows are reused.
+    np.testing.assert_array_equal(resumed['wrist'][:3,0,0,0],[30,31,32])
+    monkeypatch.setattr(fc,'_rgb_frames',original_frames)
+    decoded.clear()
     for _ in range(2):
         maps, m = fc.ensure_cache(root,tmp_path/'full')
         assert m['frames'] == 19
@@ -80,3 +98,18 @@ def test_stream_build_validates_rows_and_reuses_cache(tmp_path, monkeypatch):
         np.testing.assert_array_equal(maps['action'][:,0],2*np.arange(19))
         np.testing.assert_array_equal(maps['index'][:,2],[2]*3+[18]*16)
     assert decoded == list(range(19))
+
+
+def test_partial_progress_rejects_damage_and_source_change(tmp_path):
+    info={'features':{fc.WRIST:{'shape':[2,2,3]},fc.MASK:{'shape':[2,2,1]},fc.STATE:{'shape':[2]},'action':{'shape':[1]}}}
+    maps={k:np.lib.format.open_memmap(tmp_path/fc.NAMES[k],'w+',dtype=dtype,shape=shape) for k,(shape,dtype) in fc._spec(4,info).items()}
+    for array in maps.values():array[:]=0
+    maps['index'][:]=[[0,0,1],[0,0,1],[1,0,3],[1,0,3]]
+    state=dict(source='source',limit=None,expected=4,episodes=0,frames=0,chunks=[])
+    fc._checkpoint(tmp_path,maps,state,1,2)
+    assert fc._resume_progress(tmp_path,maps,'source',None,4)['frames']==2
+    with pytest.raises(ValueError,match='source'):
+        fc._resume_progress(tmp_path,maps,'other',None,4)
+    maps['wrist'][0]=99;maps['wrist'].flush()
+    with pytest.raises(ValueError,match='checksum'):
+        fc._resume_progress(tmp_path,maps,'source',None,4)

@@ -109,7 +109,41 @@ def _rgb_frames(path):
             yield fr.to_ndarray(format='rgb24')
 
 
-def _build(root,path,info,signature,limit,min_gib):
+class CacheIncomplete(RuntimeError):
+    """A verified cache prefix is retained; caller may resume in a new lock slot."""
+
+
+def _resume_progress(path,maps,signature,limit,expected):
+    progress=path/'progress.json'
+    if not progress.exists():return dict(source=signature,limit=limit,expected=expected,episodes=0,frames=0,chunks=[])
+    state=json.loads(progress.read_text())
+    if (state['source'],state['limit'],state['expected'])!=(signature,limit,expected):raise ValueError('partial cache source/selection changed')
+    end=episodes=0
+    for chunk in state['chunks']:
+        lo,hi=chunk['lo'],chunk['hi']
+        if lo!=end or hi<=lo or hi>expected:raise ValueError('partial cache chunk bounds')
+        for key,array in maps.items():
+            if _sample_hash(array[lo:hi])!=chunk['hash'][key]:raise ValueError(f'partial cache chunk checksum: {key}')
+            discard(array)
+        if maps['index'][hi-1,2]!=hi-1 or maps['index'][hi-1,0]+1!=chunk['episodes']:raise ValueError('partial cache index mismatch')
+        end=hi;episodes=chunk['episodes']
+    if (end,episodes)!=(state['frames'],state['episodes']):raise ValueError('partial cache progress extent')
+    return state
+
+
+def _checkpoint(path,maps,state,episodes,frames):
+    lo=state['frames']
+    if frames<=lo:return
+    for array in maps.values():array.flush()
+    state['chunks'].append(dict(lo=lo,hi=frames,episodes=episodes,hash={k:_sample_hash(a[lo:frames]) for k,a in maps.items()}))
+    state.update(episodes=episodes,frames=frames)
+    tmp=path/'progress.tmp';tmp.write_text(json.dumps(state,indent=2))
+    with tmp.open('rb') as f:os.fsync(f.fileno())
+    tmp.replace(path/'progress.json')
+    for array in maps.values():discard(array)
+
+
+def _build(root,path,info,signature,limit,min_gib,budget=None,chunk_episodes=25):
     import pyarrow.parquet as pq
     columns = ['episode_index','length','dataset_from_index','dataset_to_index',
                'data/chunk_index','data/file_index',f'{V}/chunk_index',f'{V}/file_index',
@@ -121,8 +155,15 @@ def _build(root,path,info,signature,limit,min_gib):
         raise ValueError('invalid number of episodes')
     items = items[:limit]
     expected = items[-1]['dataset_to_index']
-    maps = {k:np.lib.format.open_memmap(path/NAMES[k],mode='w+',dtype=dtype,shape=shape)
+    started=perf_counter()
+    resuming=(path/'progress.json').exists()
+    maps = {k:np.lib.format.open_memmap(path/NAMES[k],mode='r+' if resuming else 'w+',dtype=dtype,shape=shape)
             for k,(shape,dtype) in _spec(expected,info).items()}
+    for key,(shape,dtype) in _spec(expected,info).items():
+        if maps[key].shape!=shape or maps[key].dtype!=np.dtype(dtype):raise ValueError('partial cache shape/dtype mismatch')
+    state=_resume_progress(path,maps,signature,limit,expected)
+    resume_ep=state['episodes']
+    if resume_ep:print(f'resuming verified cache: {resume_ep}/{len(items)} episodes, {state["frames"]} frames',flush=True)
     data_key = video_key = None
     curr = vi = j = 0
     data_seen,video_seen = set(),set()
@@ -166,7 +207,7 @@ def _build(root,path,info,signature,limit,min_gib):
                 frame = next(rgb,None)
                 if frame is None or frame.shape != maps['wrist'].shape[1:]:
                     raise ValueError(f'video frame {i} missing or wrong shape')
-                maps['wrist'][i] = frame
+                if ep>=resume_ep: maps['wrist'][i] = frame
                 vi += 1
             while curr < hi:
                 if j == len(vals[0]):
@@ -179,11 +220,12 @@ def _build(root,path,info,signature,limit,min_gib):
                 maps['index'][dst] = np.column_stack((vals[1][src],vals[2][src],np.full(take,hi-1)))
                 for key,val in zip(('state','action','mask'),vals[3:],strict=True):
                     m = maps[key]
-                    m[dst] = val.reshape(n,*m.shape[1:])[src]
+                    if ep>=resume_ep: m[dst] = val.reshape(n,*m.shape[1:])[src]
                 curr += take
                 j += take
             for key, a in maps.items():
-                a.flush()
+                # Shared-map dirty pages remain file-backed; checkpoint flushes all maps.
+                # Do not fsync five entire mappings at every episode.
                 discard(a)
                 if hasattr(os, "posix_fadvise"):
                     # Reclaim just-written, already-flushed file pages as well as RSS.
@@ -191,6 +233,11 @@ def _build(root,path,info,signature,limit,min_gib):
                     with (path/NAMES[key]).open("rb") as f:
                         os.posix_fadvise(f.fileno(), a.offset + lo*stride,
                                          (hi-lo)*stride, os.POSIX_FADV_DONTNEED)
+            if ep>=resume_ep and ((ep+1-resume_ep)%chunk_episodes==0 or ep+1==len(items) or (budget is not None and perf_counter()-started>=budget)):
+                _checkpoint(path,maps,state,ep+1,curr)
+                if ep+1<len(items) and budget is not None and perf_counter()-started>=budget:
+                    print(f'cache budget checkpoint: {ep+1}/{len(items)} episodes',flush=True)
+                    return False
             if (ep+1) % 50 == 0 or ep+1 == len(items):
                 print(f'cached {ep+1}/{len(items)} episodes, {curr}/{expected} frames',flush=True)
         if len(items) == info['total_episodes'] and (curr != info['total_frames'] or
@@ -201,20 +248,22 @@ def _build(root,path,info,signature,limit,min_gib):
     manifest = dict(version=VERSION,source=signature,frames=curr,episodes=len(items),limit=limit,
                     hash={k:_sample_hash(a) for k,a in maps.items()})
     (path/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+    return True
 
 
-def ensure_cache(root,path,limit=None,min_gib=0):
+def ensure_cache(root,path,limit=None,min_gib=0,budget=None):
     info = json.loads((root/'meta/info.json').read_text())
     path.parent.mkdir(parents=True,exist_ok=True)
     with (path.parent/f'.{path.name}.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
         signature = _signature(root)
         if not path.exists():
-            with tempfile.TemporaryDirectory(prefix=f'.{path.name}.',dir=path.parent) as d:
-                staging = Path(d)
-                _build(root,staging,info,signature,limit,min_gib)
-                open_cache(staging,signature,info,limit)
-                staging.rename(path)
+            staging=path.parent/f'.{path.name}.building'
+            staging.mkdir(exist_ok=True)
+            if not _build(root,staging,info,signature,limit,min_gib,budget):
+                raise CacheIncomplete('verified partial cache retained; resume next measurement slot')
+            open_cache(staging,signature,info,limit)
+            staging.rename(path)
         return open_cache(path,signature,info,limit)
 
 
@@ -229,7 +278,12 @@ if __name__ == '__main__':
     p.add_argument('root',type=Path)
     p.add_argument('cache',type=Path)
     p.add_argument('--episodes',type=int)
+    p.add_argument('--budget',type=float)
     p.add_argument('--min-available-gib',type=int,default=0)
     a = p.parse_args()
-    _,manifest = ensure_cache(a.root,a.cache,a.episodes,a.min_available_gib)
+    try:
+        _,manifest = ensure_cache(a.root,a.cache,a.episodes,a.min_available_gib,a.budget)
+    except CacheIncomplete as exc:
+        print(str(exc),flush=True)
+        raise SystemExit(75)
     print(json.dumps(manifest),flush=True)

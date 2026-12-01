@@ -156,7 +156,12 @@ def convert():
 
 def cache():
     require_gate();installed()
-    run('cache',TRAIN,'m2a.data.frame_cache',ROOT/'lerobot',ROOT/'frame_cache','--min-available-gib',2)
+    while True:
+        try:
+            run('cache',TRAIN,'m2a.data.frame_cache',ROOT/'lerobot',ROOT/'frame_cache','--min-available-gib',2,'--budget',220)
+            break
+        except subprocess.CalledProcessError as exc:
+            if exc.returncode!=75:raise
     mark('cache')
 
 
@@ -224,8 +229,8 @@ def evaluate():
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    stages=dict(collect=collect,gate=gate,convert=convert,cache=cache,gallery_data=gallery_data,gallery=gallery,
-                train_smolvla=lambda:train('smolvla'),train_act=lambda:train('act'),eval=evaluate)
+    stages=dict(collect=collect,gate=gate,convert=convert,cache=cache,
+                train_smolvla=lambda:train('smolvla'),train_act=lambda:train('act'),gallery_data=gallery_data,gallery=gallery,eval=evaluate)
     p.add_argument('stage',choices=[*stages,'cpu','all'])
     a=p.parse_args();os.chdir(REPO);ROOT.mkdir(parents=True,exist_ok=True);(ROOT/'logs').mkdir(exist_ok=True)
     if subprocess.check_output(['git','diff','dcfbc07','--','m2a/sim'],cwd=REPO):raise RuntimeError('F5 requires dcfbc07 fixed skills')
