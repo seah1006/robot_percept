@@ -1,0 +1,12 @@
+{
+ "err_real": 9.66,
+ "err_noimg": 24.59,
+ "err_nomask": 15.01,
+ "err_swapvis": 21.78,
+ "d_noimg": 20.69,
+ "d_nomask": 10.98,
+ "d_swapvis": 21.39,
+ "d_state_jitter": 9.17,
+ "frames": 72,
+ "policy": "/home/my/m2a_data/f6_home/act_60k/policy_60000"
+}

@@ -75,10 +75,11 @@
 - **봉인 test 1회 실행 완료**: 실행 모드 `m2a/run/seal.py`·`batch --final-test`(E5), 봉인 `wse_test_seal.json`, 결과 `wse_test_report.md`. 성공 B0 3, B1 2, B1c 1, B4 0, B1/O0 1 (/100). 병목 = 스킬(GRASP_SLIP·IK_FAIL), O0≈O3, B4 진행도 −0.076(유의). 학습 정책은 G2로 test 제외. **test는 다시 돌릴 수 없다**(marker 커밋됨).
 - 집 PC 운영: WSL 유휴 종료로 systemd 유닛이 두 번 죽음 → Windows 예약 작업 `m2a_wsl_keepalive`(트리거 없음, 수동 시작)로 유지. 작업 끝나면 `Unregister-ScheduledTask m2a_wsl_keepalive`.
 
-## 진행 중
-- ACT 60k 이어 학습(`~/m2a_data/f6_home/act_60k`, 유닛 `m2a-f6-home-act60k`, 감시 `m2a-f6-watch60k`가 60k에서 멈추고 40장면 쌍체 dev·비전 진단 자동 실행 → `~/m2a_data/f6_home/{dev40,pair40_ik,vision}_act60k.json`). dev 보고용(test 아님).
+## 완료(20:30 이후)
+- ACT 60k: dev 쌍체 40장면 ACT 19/40 vs IK 35/40(−0.40 [−0.55,−0.225]), 마스크 의존 생기기 시작(11.0 mm). `wsf_report.md` 60k 절.
+- 최종 보고서 `m2a/notes/REPORT.md`(저장소 마크다운, 사용자 선택).
 
-## 다음 할 일 (마감 12/18, 실제 제출일 미확인)
-1. ACT 60k 결과를 `wsf_report.md`에 추가(학습량 곡선 5점 → 6점).
-2. 최종 보고서·발표: 기획서(d_eval2) 대비 결과표(M-min 충족 여부), 봉인 test, 학습 정책 dev 결과, 한계(P-gate 근사, 시뮬 전용, 무질감 렌더, 스킬 병목).
+## 다음 할 일 (**발표 12/14**, 사용자 확인 12-01; 문서의 12/18은 임의 지정이었음)
+1. 발표 자료(12/14): `REPORT.md`를 바탕으로. 형식 미정.
+2. 보고서 미흡 항목: 언어 지시 변형별 계획 정답률 표, 팔 배정 전략 비교, 실사 트랙(미수행으로 보고).
 3. (선택, dev 전용) 스킬 GRASP_SLIP 개선, SmolVLA 장기 학습, ACT 사전학습 backbone·마스크 의존 유도.
