@@ -1,0 +1,138 @@
+{
+ "P04|0": {
+  "n": 8,
+  "ok": 1,
+  "fails": {
+   "judge/upright": 6,
+   "reach_pregrasp/COLLISION": 1
+  }
+ },
+ "ALL|0": {
+  "n": 16,
+  "ok": 7,
+  "fails": {
+   "judge/upright": 6,
+   "reach_pregrasp/COLLISION": 1,
+   "judge/inside_xy+footprint_inside+upright+settled": 1,
+   "judge/footprint_inside": 1
+  }
+ },
+ "P04|src:left_zone": {
+  "n": 2,
+  "ok": 0,
+  "fails": {
+   "judge/upright": 2
+  }
+ },
+ "P04|dst:put_aside": {
+  "n": 8,
+  "ok": 1,
+  "fails": {
+   "judge/upright": 6,
+   "reach_pregrasp/COLLISION": 1
+  }
+ },
+ "ALL|src:left_zone": {
+  "n": 4,
+  "ok": 2,
+  "fails": {
+   "judge/upright": 2
+  }
+ },
+ "ALL|dst:put_aside": {
+  "n": 16,
+  "ok": 7,
+  "fails": {
+   "judge/upright": 6,
+   "reach_pregrasp/COLLISION": 1,
+   "judge/inside_xy+footprint_inside+upright+settled": 1,
+   "judge/footprint_inside": 1
+  }
+ },
+ "P04|src:right_zone": {
+  "n": 2,
+  "ok": 0,
+  "fails": {
+   "judge/upright": 2
+  }
+ },
+ "ALL|src:right_zone": {
+  "n": 4,
+  "ok": 2,
+  "fails": {
+   "judge/upright": 2
+  }
+ },
+ "P04|src:center_zone": {
+  "n": 2,
+  "ok": 1,
+  "fails": {
+   "judge/upright": 1
+  }
+ },
+ "ALL|src:center_zone": {
+  "n": 4,
+  "ok": 2,
+  "fails": {
+   "judge/upright": 1,
+   "judge/inside_xy+footprint_inside+upright+settled": 1
+  }
+ },
+ "P04|src:tray": {
+  "n": 2,
+  "ok": 0,
+  "fails": {
+   "reach_pregrasp/COLLISION": 1,
+   "judge/upright": 1
+  }
+ },
+ "ALL|src:tray": {
+  "n": 4,
+  "ok": 1,
+  "fails": {
+   "reach_pregrasp/COLLISION": 1,
+   "judge/upright": 1,
+   "judge/footprint_inside": 1
+  }
+ },
+ "P06|0": {
+  "n": 8,
+  "ok": 6,
+  "fails": {
+   "judge/inside_xy+footprint_inside+upright+settled": 1,
+   "judge/footprint_inside": 1
+  }
+ },
+ "P06|src:left_zone": {
+  "n": 2,
+  "ok": 2,
+  "fails": {}
+ },
+ "P06|dst:put_aside": {
+  "n": 8,
+  "ok": 6,
+  "fails": {
+   "judge/inside_xy+footprint_inside+upright+settled": 1,
+   "judge/footprint_inside": 1
+  }
+ },
+ "P06|src:right_zone": {
+  "n": 2,
+  "ok": 2,
+  "fails": {}
+ },
+ "P06|src:center_zone": {
+  "n": 2,
+  "ok": 1,
+  "fails": {
+   "judge/inside_xy+footprint_inside+upright+settled": 1
+  }
+ },
+ "P06|src:tray": {
+  "n": 2,
+  "ok": 1,
+  "fails": {
+   "judge/footprint_inside": 1
+  }
+ }
+}

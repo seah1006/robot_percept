@@ -29,6 +29,7 @@ class SkillRunner:
         self.mode = grasp_mode
         self._data = None
         self.events = {}
+        self._r7_trace = False
 
     def run(self, skill, arm, oid=None, target=None, *, obj_pose_T=None, approach=None):
         """An optional absolute table-frame yaw (rad) constrains picking, not object pose.
@@ -66,10 +67,11 @@ class SkillRunner:
             result['grasped_oid'] = self.held.get(arm, (None, None))[0] if reason is None and skill == 'grasp_lift' else None
         return result
 
-    def _move(self, arm, q, secs, check_fixture=True):
+    def _move(self, arm, q, secs, check_fixture=True, *, settle=True, dwell_s=None):
         e = self.env; ids = e.arm_act[arm]
         steps = math.ceil(secs / e.model.opt.timestep)
         start = e.data.ctrl[ids].copy(); collided = False
+        deepest = None
         for i in range(1, steps + 1, 4):
             end = min(i + 3, steps); f = end / steps; s = f*f*(3-2*f)
             e.data.ctrl[ids] = start + s*(q-start)
@@ -80,11 +82,22 @@ class SkillRunner:
                     pair = {c.geom1, c.geom2}
                     if c.dist < -.004 and pair & e.arm_geom[arm] and any(e.model.geom_contype[g] == FIXTURE_BIT for g in pair):
                         collided = True
-        e.step(math.ceil(.20 / e.model.opt.timestep))
-        e.step(math.ceil(.20 / e.model.opt.timestep))
+                        if self._r7_trace and (deepest is None or c.dist < deepest['dist_m']):
+                            fixture = next(g for g in pair if e.model.geom_contype[g] == FIXTURE_BIT)
+                            robot = c.geom2 if c.geom1 == fixture else c.geom1
+                            deepest = dict(dist_m=float(c.dist), time_s=float(e.data.time),
+                                           fixture=e.model.geom(fixture).name,
+                                           robot_body=e.model.body(e.model.geom_bodyid[robot]).name)
+        if self._r7_trace:
+            self._r7_collision = deepest
+        if dwell_s is not None:
+            e.step(math.ceil(dwell_s / e.model.opt.timestep))
+        elif settle:
+            e.step(math.ceil(.20 / e.model.opt.timestep))
+            e.step(math.ceil(.20 / e.model.opt.timestep))
         if collided:
             return 'COLLISION'
-        if np.max(np.abs(e.data.qpos[e.ik[arm].qadr] - q)) > .23:
+        if settle and np.max(np.abs(e.data.qpos[e.ik[arm].qadr] - q)) > .23:
             self.events["tracking_error"] = (e.data.qpos[e.ik[arm].qadr] - q).tolist()
             return 'TIMEOUT'
         return None
@@ -293,22 +306,32 @@ class SkillRunner:
             return 'GRASP_SLIP'
         e.watch_contacts(arm, candidate)
         try:
-            for q in lift:
-                result = self._move(arm, q, .24)
-                if e.grasp_slips[arm] != slips:
-                    self.events['stage'] = 'lift'
-                    return 'GRASP_SLIP'
-                if result:
-                    self.events['stage'] = 'lift'
-                    return result
+            result = self._execute_lift(arm, lift, slips)
+            if result:
+                self.events['stage'] = 'lift'
+                return result
         finally:
             self.events['min_contacts_during_lift'] = e.unwatch_contacts(arm)
+        if self._r7_trace:
+            self.events['r7_lift_end'] = self._r7_snapshot(arm, candidate)
         self.events['stage'] = 'post_lift'
         oid = candidate
         if e.get_gt_objects()[oid]['xyz'][2] < at[2] + .055 or not self.is_attached(arm, oid):
             return 'GRASP_SLIP'
         self.held[arm] = (oid, R)
         return None
+
+    def _execute_lift(self, arm, lift, slips):
+        for i, q in enumerate(lift):
+            result = self._lift_waypoint(arm, q, i, len(lift))
+            if self.env.grasp_slips[arm] != slips:
+                return 'GRASP_SLIP'
+            if result:
+                return result
+        return None
+
+    def _lift_waypoint(self, arm, q, index, count):
+        return self._move(arm, q, .24)
 
     def is_attached(self, arm, oid):
         e = self.env
@@ -379,7 +402,7 @@ class SkillRunner:
             deltas = [0.] + [s*k*math.pi/6 for k in range(1, 7) for s in (1, -1)][:-1]
         return sorted(deltas, key=abs)
 
-    def _plan_place(self, arm, oid, target, tray):
+    def _plan_place(self, arm, oid, target, tray, *, carry_bottom=CARRY_BOTTOM, low_upright=False):
         """Search hand yaw x slot x release height; return the best IK-feasible placement."""
         e = self.env; m = e.model
         pid = e.object_parts[oid]; part = e.parts[pid]; h = half_height(part)
@@ -402,7 +425,23 @@ class SkillRunner:
             c, s = math.cos(delta), math.sin(delta)
             dr = np.array([c*d[0]-s*d[1], s*d[0]+c*d[1], d[2]])
             R = e.topdown(arm, h0 + delta)
-            if pid == 'P04' and not tray:
+            if low_upright:
+                world_to_t = e.T_world_table[:3, :3].T
+                actual_hand = world_to_t @ e.data.site(f'{arm}_grip').xmat.reshape(3, 3)
+                actual_object = world_to_t @ e.data.xmat[e.object_bodies[oid]].reshape(3, 3)
+                rel_up = actual_hand.T @ actual_object[:, 2]
+                u = R @ rel_up
+                if u[2] < 0:
+                    u = -u
+                axis = np.cross(u, [0., 0., 1.])
+                n = np.linalg.norm(axis)
+                if n > 1e-6:
+                    x, y, z = axis / n
+                    a = math.atan2(n, u[2])
+                    K = np.array([[0,-z,y],[z,0,-x],[-y,x,0]])
+                    R = (np.eye(3) + math.sin(a)*K + (1-math.cos(a))*(K@K)) @ R
+                dr = R @ (actual_hand.T @ d)
+            elif pid == 'P04' and not tray:
                 # Upright dowel: align its measured cylinder axis with gravity before release.
                 actual_R = (e.T_world_table[:3, :3].T @
                             e.data.xmat[e.object_bodies[oid]].reshape(3, 3))
@@ -421,13 +460,13 @@ class SkillRunner:
                     R = correction @ R
                     dr = correction @ dr
             for xy in slots:
-                above_item = np.array([*xy, support + CARRY_BOTTOM + h])
+                above_item = np.array([*xy, support + carry_bottom + h])
                 above = above_item - dr
                 q, diag = e.solve_ik(arm, above, R, restarts=2)
                 tried += 1
                 if not diag['ok']:
                     continue
-                for bottom in RELEASE_BOTTOMS:
+                for bottom in (RELEASE_BOTTOMS[:1] if low_upright else RELEASE_BOTTOMS):
                     z = (wall_top + .018 if bottom is None else support + bottom) + h
                     at = np.array([*xy, z]) - dr
                     down = self._segment(arm, above, at, R, q, count=4)
@@ -438,6 +477,8 @@ class SkillRunner:
                     if bottom is not None:
                         # Guarded descent target slightly below contact; execution stops on touch.
                         extra = self._segment(arm, at, at - [0, 0, RELEASE_PRESS], R, down[-1], count=1)
+                        if low_upright and (extra is None or not self._fixture_free(arm, extra, fixtures)):
+                            continue
                         if extra is not None:
                             down = down + extra
                     score = .3*abs(delta) + np.linalg.norm(q - e.data.qpos[e.ik[arm].qadr]) + 5.*(bottom or .05)
@@ -451,6 +492,32 @@ class SkillRunner:
                 break
         self.events.update(place_candidates_tried=tried, place_free_yaws=free)
         return None if best is None else best[1]
+
+    def _r7_snapshot(self, arm, oid):
+        """Read-only diagnostics; rotations in the grip and table frames."""
+        e = self.env; m, d = e.model, e.data
+        site = d.site(f'{arm}_grip'); body_id = e.object_bodies[oid]
+        obj_r = d.xmat[body_id].reshape(3, 3); hand_r = site.xmat.reshape(3, 3)
+        table_r = e.T_world_table[:3, :3].T
+        v_obj, v_hand, rel_q = np.empty(6), np.empty(6), np.empty(4)
+        mj.mj_objectVelocity(m, d, mj.mjtObj.mjOBJ_BODY, body_id, v_obj, 0)
+        mj.mj_objectVelocity(m, d, mj.mjtObj.mjOBJ_SITE, site.id, v_hand, 0)
+        mj.mju_mat2Quat(rel_q, (hand_r.T @ obj_r).ravel())
+        fixtures = set()
+        obj_geom = e.object_geoms[oid]
+        for c in d.contact:
+            if obj_geom in (c.geom1, c.geom2) and c.dist < .001:
+                other = c.geom2 if c.geom1 == obj_geom else c.geom1
+                if m.geom_contype[other] == FIXTURE_BIT:
+                    fixtures.add(m.geom(other).name)
+        return dict(time_s=float(d.time), xyz_T=e.to_table(d.xpos[body_id]).tolist(),
+                    grip_xyz_T=e.to_table(site.xpos).tolist(),
+                    object_in_grip_m=(hand_r.T @ (d.xpos[body_id] - site.xpos)).tolist(),
+                    object_in_grip_quat_wxyz=rel_q.tolist(),
+                    relative_omega_grip_rad_s=(hand_r.T @ (v_obj[:3] - v_hand[:3])).tolist(),
+                    object_omega_T_rad_s=(table_r @ v_obj[:3]).tolist(),
+                    object_up_T=(table_r @ obj_r[:, 2]).tolist(),
+                    object_fixture_contacts=sorted(fixtures))
 
     def _touching_support(self, oid):
         e = self.env; g = e.object_geoms[oid]; m = e.model
@@ -503,9 +570,15 @@ class SkillRunner:
         path = ([(way, .55)] if way is not None else []) + [(plan['q'], .7 if way is not None else .95)]
         path += [(p, .16) for p in plan['down']]
         touched = False
+        if self._r7_trace:
+            self.events['r7_place_steps'] = []
         for i, (waypoint, sec) in enumerate(path):
             descending = i >= len(path) - len(plan['down'])
             reason = self._move(arm, waypoint, sec)
+            if self._r7_trace:
+                self.events['r7_place_steps'].append(dict(
+                    phase='descend' if descending else 'carry', index=i, reason=reason,
+                    penetration=self._r7_collision, **self._r7_snapshot(arm, oid)))
             if not self.is_attached(arm, oid):
                 self.held.pop(arm, None)
                 return 'GRASP_SLIP'
@@ -524,9 +597,13 @@ class SkillRunner:
                 self.held.pop(arm, None)
                 return 'GRASP_SLIP'
         self.events['release_speed'] = e.get_gt_objects()[oid]['lin_speed']
+        if self._r7_trace:
+            self.events['r7_release_before'] = self._r7_snapshot(arm, oid)
         self._open(arm, profile)
         self.held.pop(arm)
         e.step(math.ceil((.12 if pid == 'P04' and not tray else .25)/e.model.opt.timestep))
+        if self._r7_trace:
+            self.events['r7_release_open'] = self._r7_snapshot(arm, oid)
         if pid == 'P04' and not tray:
             xyz, _ = e.ee_pose(arm)
             up, diag = e.solve_ik(arm, xyz + [0,0,.035], plan['R'], restarts=0)
@@ -536,6 +613,8 @@ class SkillRunner:
         if retreat:
             self.events.update(retreat_reason=retreat)
         e.step(math.ceil(.35/e.model.opt.timestep))
+        if self._r7_trace:
+            self.events['r7_release_retreat'] = self._r7_snapshot(arm, oid)
         return None
 
     def _place_v1(self, arm, oid, target, tray):
@@ -578,3 +657,48 @@ class SkillRunner:
         reason = self._move(arm, q, .4)
         e.step(math.ceil(.35/e.model.opt.timestep))
         return reason
+
+
+class _ContinuousLiftRunner(SkillRunner):
+    """R7 candidate: remove intermediate 400 ms holds, not the gate's contact grace."""
+
+    def _lift_waypoint(self, arm, q, index, count):
+        if self.mode != 'P-gate' or getattr(self, 'legacy_place', False):
+            return super()._lift_waypoint(arm, q, index, count)
+        return self._move(arm, q, .24, settle=index == count - 1)
+
+
+class _ShortFirstHoldRunner(SkillRunner):
+    """Shorten only the lowest lift hold; keep later waypoints at baseline timing."""
+
+    def _lift_waypoint(self, arm, q, index, count):
+        if index == 0 and index < count - 1 and self.mode == 'P-gate' and not getattr(self, 'legacy_place', False):
+            return self._move(arm, q, .24, dwell_s=.16)  # imposed, below gate grace
+        return super()._lift_waypoint(arm, q, index, count)
+
+
+class _LowerCarryFallbackRunner(SkillRunner):
+    """Try a lower pre-place waypoint only if the normal plan has no IK solution."""
+
+    def _plan_place(self, arm, oid, target, tray):
+        baseline = super()._plan_place(arm, oid, target, tray)
+        if (baseline is not None or self.mode != 'P-gate' or
+                getattr(self, 'legacy_place', False) or not self.events.get('place_free_yaws')):
+            return baseline
+        # 25 mm lower carry waypoint (imposed); unchanged release heights and checks.
+        lower = super()._plan_place(arm, oid, target, tray, carry_bottom=.075)
+        self.events['place_low_carry_fallback'] = lower is not None
+        return lower
+
+
+class _SupportedUprightRunner(SkillRunner):
+    """Opt-in P04/P06 table placement: aligned low path or exact baseline fallback."""
+
+    def _plan_place(self, arm, oid, target, tray):
+        if (self.mode == 'P-gate' and not tray and not getattr(self, 'legacy_place', False) and
+                self.env.object_parts[oid] in ('P04', 'P06')):
+            plan = super()._plan_place(arm, oid, target, tray, low_upright=True)
+            self.events['r7_supported_upright'] = plan is not None
+            if plan is not None:
+                return plan
+        return super()._plan_place(arm, oid, target, tray)

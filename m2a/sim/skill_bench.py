@@ -27,6 +27,7 @@ NEIGHBOURS = ('P01', 'P02', 'P03', 'P04', 'P05', 'P06', 'D01')
 GAP = .006           # imposed minimum gap between sampled objects
 SETTLE_S = 1.5       # imposed settle time before the independent GT check
 BASE_SEED = 20400    # imposed; bench seeds are outside generator split ranges on purpose
+HOLDOUT_BASE_SEED = 30400  # imposed; disjoint holdout with the same grid
 STAGES = ('reach_pregrasp', 'grasp_lift', 'place', 'judge')
 
 
@@ -84,10 +85,10 @@ def _arm_for(source_name, dest, layout, idx):
     return None
 
 
-def make_trial(part_id, source, dest, clutter, rep, layout=None, parts=None):
+def make_trial(part_id, source, dest, clutter, rep, layout=None, parts=None, *, seed_base=BASE_SEED):
     layout = layout or load_layout(); parts = parts or load_parts()['parts']
     key = (PARTS.index(part_id), SOURCES.index(source), DESTS.index(dest), clutter, rep)
-    seed = BASE_SEED + key[0]*1000 + key[1]*200 + key[2]*40 + key[3]*5 + key[4]
+    seed = seed_base + key[0]*1000 + key[1]*200 + key[2]*40 + key[3]*5 + key[4]
     rng = np.random.default_rng(seed)
     if source == 'tray':
         choices = [t for t in layout['trays'] if t != dest]
@@ -141,10 +142,15 @@ def judge_place(env, oid, dest):
                 settled=gt['lin_speed'] < cfg['settle_speed'])
 
 
-def run_trial(trial, mode='P-gate', legacy=False):
+def run_trial(trial, mode='P-gate', legacy=False, continuous_lift=False, variant='baseline', trace=False):
     """legacy=True reproduces the round-3 skills (fixed-wrist place, no approach waypoint,
     no P05 profile) for baseline comparison."""
-    from .skills import SkillRunner
+    from .skills import (SkillRunner, _ContinuousLiftRunner, _ShortFirstHoldRunner,
+                         _LowerCarryFallbackRunner, _SupportedUprightRunner)
+    runners = {'baseline': SkillRunner, 'continuous': _ContinuousLiftRunner,
+               'short_hold': _ShortFirstHoldRunner, 'lower_carry': _LowerCarryFallbackRunner,
+               'supported_upright': _SupportedUprightRunner}
+    runner = runners['continuous' if continuous_lift else variant]
     if legacy:
         from . import grasp_profiles
         grasp_profiles.PROFILES['parts'].pop('P05', None)
@@ -154,8 +160,9 @@ def run_trial(trial, mode='P-gate', legacy=False):
         return dict(row, ok=False, stage='plan_reach', reason='UNREACHABLE', excluded=True)
     env = G1ManipEnv()
     try:
-        env.reset(trial['spec']); sk = SkillRunner(env, mode); arm = trial['arm']
+        env.reset(trial['spec']); sk = runner(env, mode); arm = trial['arm']
         sk.legacy_place = legacy
+        sk._r7_trace = trace
         initial = env.get_gt_objects(); t0 = time.perf_counter(); skills = {}
         dest = trial['dest']
         steps = [('reach_pregrasp', 'reach_pregrasp', None), ('grasp_lift', 'grasp_lift', None),
@@ -184,7 +191,7 @@ def run_trial(trial, mode='P-gate', legacy=False):
         env.close()
 
 
-def all_trials(reps, parts=PARTS, sources=SOURCES, dests=DESTS, clutters=CLUTTER):
+def all_trials(reps, parts=PARTS, sources=SOURCES, dests=DESTS, clutters=CLUTTER, *, seed_base=BASE_SEED):
     layout = load_layout(); catalog = load_parts()['parts']
     out = []
     for p in parts:
@@ -192,7 +199,7 @@ def all_trials(reps, parts=PARTS, sources=SOURCES, dests=DESTS, clutters=CLUTTER
             for s in sources:
                 for d in dests:
                     for r in range(reps):
-                        t = make_trial(p, s, d, c, r, layout, catalog)
+                        t = make_trial(p, s, d, c, r, layout, catalog, seed_base=seed_base)
                         if t is not None:
                             out.append(t)
     return out
@@ -228,14 +235,49 @@ def main():
     ap.add_argument('--dests', default=','.join(DESTS))
     ap.add_argument('--clutter', default='0,3')
     ap.add_argument('--legacy', action='store_true', help='round-3 skills baseline')
+    ap.add_argument('--seed-set', choices=('tuning', 'holdout'), default='tuning')
+    ap.add_argument('--continuous-lift', action='store_true', help='R7 candidate without intermediate lift holds')
+    ap.add_argument('--variant', choices=('baseline', 'continuous', 'short_hold', 'lower_carry', 'supported_upright'), default='baseline')
+    ap.add_argument('--screen', action='store_true', help='48 tuning trials (four per part and clutter)')
+    ap.add_argument('--tuning-ik-screen', action='store_true', help='replay baseline tuning placement IK failures')
+    ap.add_argument('--trace-seeds', help='text file of tuning seeds for read-only tracing')
     a = ap.parse_args()
+    if a.trace_seeds and (a.seed_set != 'tuning' or a.legacy or a.screen or a.tuning_ik_screen):
+        ap.error('trace requires non-legacy, unscreened tuning seeds')
+    if (a.screen or a.tuning_ik_screen) and a.seed_set != 'tuning':
+        ap.error('screens must not access the holdout set')
+    if a.screen and a.tuning_ik_screen:
+        ap.error('choose one screen')
     trials = all_trials(a.reps, a.parts.split(','), a.sources.split(','), a.dests.split(','),
-                        [int(c) for c in a.clutter.split(',')])
+                        [int(c) for c in a.clutter.split(',')],
+                        seed_base=HOLDOUT_BASE_SEED if a.seed_set == 'holdout' else BASE_SEED)
+    if a.screen:
+        trials = [t for t in trials if t['rep'] == 0 and DESTS.index(t['dest']) ==
+                  (SOURCES.index(t['source']) + int(t['clutter'] > 0)) % len(DESTS)]
     out = M2A/'notes'/'wsa_gate_raw'; out.mkdir(parents=True, exist_ok=True)
+    if a.tuning_ik_screen:
+        failed_seeds = set()
+        for clutter in CLUTTER:
+            path = out/f'bench_r7_base_{clutter}.jsonl'
+            with path.open(encoding='utf-8') as f:
+                base_rows = [json.loads(line) for line in f]
+            if len(base_rows) != 192:
+                raise ValueError(f'{path}: expected a complete tuning baseline')
+            failed_seeds.update(r['seed'] for r in base_rows
+                                if r['stage'] == 'place' and r['reason'] == 'IK_FAIL')
+        trials = [t for t in trials if t['seed'] in failed_seeds]
+        if len(trials) != len(failed_seeds):
+            raise ValueError('tuning IK screen must include all baseline IK failures')
+    if a.trace_seeds:
+        from pathlib import Path
+        seeds = set(map(int, Path(a.trace_seeds).read_text().split()))
+        trials = [t for t in trials if t['seed'] in seeds]
+        if len(trials) != len(seeds):
+            raise ValueError('trace manifest does not match the requested tuning grid')
     path = out/f'bench_{a.tag}.jsonl'
     rows = []
     with Pool(min(6, a.workers)) as pool, path.open('w', encoding='utf-8') as f:
-        for row in pool.imap_unordered(_worker, [(t, a.mode, a.legacy) for t in trials]):
+        for row in pool.imap_unordered(_worker, [(t, a.mode, a.legacy, a.continuous_lift, a.variant, bool(a.trace_seeds)) for t in trials]):
             rows.append(row); f.write(json.dumps(row, ensure_ascii=False, default=float) + '\n'); f.flush()
     summary = summarize(rows)
     (out/f'bench_{a.tag}_summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding='utf-8')
