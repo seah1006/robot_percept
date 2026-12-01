@@ -64,3 +64,21 @@
 1. F5 학습-평가 불일치 디버깅: 학습 데이터 에피소드 하나를 정책에 넣어 오프라인 행동 오차 확인 → 평가 루프의 관측·정규화·청크 적용을 학습 경로와 대조(`m2a/data/eval_f3.py`, `act_executor.py`, `train_act.py`).
 2. A7: carry_bridge 전수 → 통과 시 결합, 아니면 스킬 현 상태 동결 결정.
 3. 봉인 test 해시 고정·보고서(마감 12/18).
+
+---
+
+# 집 PC 세션 인계 (2026-12-01 20:30 KST, 메인 에이전트)
+
+## 한 일 (모두 m2a/main에 병합·push)
+- **A7 마감**: 집 PC 같은 PC 쌍으로 carry_bridge 튜닝 전수 주변0 120→122, 주변3 98→104(회귀 0). 게이트 140/115 미달 → 사용자 결정으로 **미채택·기본 스킬 동결(R7 동결판)**, 보류셋 미개봉. `wsa_report.md` 8라운드.
+- **F5 원인 확정**: dev 0%는 학습량 부족(3,500 step×b4 = 0.44 에폭). 파이프라인 버그 5종(관측·평가 루프·오프바이원·VAE 잠재·영상 압축) 배제. 같은 설정 30k step에서 ACT dev 15/40 vs IK 35/40(쌍체 −0.50 [−0.65,−0.35]). 마스크는 거의 무시(지우면 예측 2.9 mm 변화). `wsf_report.md` 8라운드, 스크립트 `m2a/notes/wsf_r8/`. 연구실 F5의 dirty 의존 테스트 수정.
+- **봉인 test 1회 실행 완료**: 실행 모드 `m2a/run/seal.py`·`batch --final-test`(E5), 봉인 `wse_test_seal.json`, 결과 `wse_test_report.md`. 성공 B0 3, B1 2, B1c 1, B4 0, B1/O0 1 (/100). 병목 = 스킬(GRASP_SLIP·IK_FAIL), O0≈O3, B4 진행도 −0.076(유의). 학습 정책은 G2로 test 제외. **test는 다시 돌릴 수 없다**(marker 커밋됨).
+- 집 PC 운영: WSL 유휴 종료로 systemd 유닛이 두 번 죽음 → Windows 예약 작업 `m2a_wsl_keepalive`(트리거 없음, 수동 시작)로 유지. 작업 끝나면 `Unregister-ScheduledTask m2a_wsl_keepalive`.
+
+## 진행 중
+- ACT 60k 이어 학습(`~/m2a_data/f6_home/act_60k`, 유닛 `m2a-f6-home-act60k`, 감시 `m2a-f6-watch60k`가 60k에서 멈추고 40장면 쌍체 dev·비전 진단 자동 실행 → `~/m2a_data/f6_home/{dev40,pair40_ik,vision}_act60k.json`). dev 보고용(test 아님).
+
+## 다음 할 일 (마감 12/18, 실제 제출일 미확인)
+1. ACT 60k 결과를 `wsf_report.md`에 추가(학습량 곡선 5점 → 6점).
+2. 최종 보고서·발표: 기획서(d_eval2) 대비 결과표(M-min 충족 여부), 봉인 test, 학습 정책 dev 결과, 한계(P-gate 근사, 시뮬 전용, 무질감 렌더, 스킬 병목).
+3. (선택, dev 전용) 스킬 GRASP_SLIP 개선, SmolVLA 장기 학습, ACT 사전학습 backbone·마스크 의존 유도.

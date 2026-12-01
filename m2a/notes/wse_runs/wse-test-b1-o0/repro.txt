@@ -1,0 +1,2 @@
+commit=d9cd5250c3dd97e2c35370547e4999c0c0d5b74f sealed_test=1 seal=m2a/notes/wse_test_seal.json skill_label=R7 동결
+cmd=python -m m2a.run.batch --final-test --seal m2a/notes/wse_test_seal.json --start 90000 --end 90099 --workers 4 --skill-label 'R7 동결' --run-id wse-test-b1-o0 (configs/perception: config.json)
