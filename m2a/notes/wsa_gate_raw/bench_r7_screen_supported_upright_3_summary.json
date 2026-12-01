@@ -1,0 +1,154 @@
+{
+ "P04|3": {
+  "n": 8,
+  "ok": 1,
+  "fails": {
+   "judge/upright": 5,
+   "reach_pregrasp/COLLISION": 1,
+   "place/GRASP_SLIP": 1
+  }
+ },
+ "ALL|3": {
+  "n": 16,
+  "ok": 4,
+  "fails": {
+   "judge/upright": 5,
+   "place/COLLISION": 2,
+   "judge/footprint_inside": 2,
+   "reach_pregrasp/COLLISION": 1,
+   "place/GRASP_SLIP": 1,
+   "place/TIMEOUT": 1
+  }
+ },
+ "P04|src:left_zone": {
+  "n": 2,
+  "ok": 0,
+  "fails": {
+   "judge/upright": 2
+  }
+ },
+ "P04|dst:put_aside": {
+  "n": 8,
+  "ok": 1,
+  "fails": {
+   "judge/upright": 5,
+   "reach_pregrasp/COLLISION": 1,
+   "place/GRASP_SLIP": 1
+  }
+ },
+ "ALL|src:left_zone": {
+  "n": 4,
+  "ok": 0,
+  "fails": {
+   "judge/upright": 2,
+   "place/TIMEOUT": 1,
+   "judge/footprint_inside": 1
+  }
+ },
+ "ALL|dst:put_aside": {
+  "n": 16,
+  "ok": 4,
+  "fails": {
+   "judge/upright": 5,
+   "place/COLLISION": 2,
+   "judge/footprint_inside": 2,
+   "reach_pregrasp/COLLISION": 1,
+   "place/GRASP_SLIP": 1,
+   "place/TIMEOUT": 1
+  }
+ },
+ "P04|src:right_zone": {
+  "n": 2,
+  "ok": 0,
+  "fails": {
+   "judge/upright": 2
+  }
+ },
+ "ALL|src:right_zone": {
+  "n": 4,
+  "ok": 1,
+  "fails": {
+   "judge/upright": 2,
+   "place/COLLISION": 1
+  }
+ },
+ "P04|src:center_zone": {
+  "n": 2,
+  "ok": 1,
+  "fails": {
+   "judge/upright": 1
+  }
+ },
+ "ALL|src:center_zone": {
+  "n": 4,
+  "ok": 2,
+  "fails": {
+   "judge/upright": 1,
+   "judge/footprint_inside": 1
+  }
+ },
+ "P04|src:tray": {
+  "n": 2,
+  "ok": 0,
+  "fails": {
+   "reach_pregrasp/COLLISION": 1,
+   "place/GRASP_SLIP": 1
+  }
+ },
+ "ALL|src:tray": {
+  "n": 4,
+  "ok": 1,
+  "fails": {
+   "reach_pregrasp/COLLISION": 1,
+   "place/GRASP_SLIP": 1,
+   "place/COLLISION": 1
+  }
+ },
+ "P06|3": {
+  "n": 8,
+  "ok": 3,
+  "fails": {
+   "place/COLLISION": 2,
+   "judge/footprint_inside": 2,
+   "place/TIMEOUT": 1
+  }
+ },
+ "P06|src:left_zone": {
+  "n": 2,
+  "ok": 0,
+  "fails": {
+   "place/TIMEOUT": 1,
+   "judge/footprint_inside": 1
+  }
+ },
+ "P06|dst:put_aside": {
+  "n": 8,
+  "ok": 3,
+  "fails": {
+   "place/COLLISION": 2,
+   "judge/footprint_inside": 2,
+   "place/TIMEOUT": 1
+  }
+ },
+ "P06|src:right_zone": {
+  "n": 2,
+  "ok": 1,
+  "fails": {
+   "place/COLLISION": 1
+  }
+ },
+ "P06|src:center_zone": {
+  "n": 2,
+  "ok": 1,
+  "fails": {
+   "judge/footprint_inside": 1
+  }
+ },
+ "P06|src:tray": {
+  "n": 2,
+  "ok": 1,
+  "fails": {
+   "place/COLLISION": 1
+  }
+ }
+}

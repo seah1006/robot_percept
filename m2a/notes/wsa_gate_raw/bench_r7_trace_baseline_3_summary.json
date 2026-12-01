@@ -1,0 +1,206 @@
+{
+ "P04|3": {
+  "n": 10,
+  "ok": 3,
+  "fails": {
+   "judge/upright": 5,
+   "reach_pregrasp/COLLISION": 1,
+   "judge/footprint_inside": 1
+  }
+ },
+ "ALL|3": {
+  "n": 20,
+  "ok": 8,
+  "fails": {
+   "judge/upright": 5,
+   "place/COLLISION": 3,
+   "judge/footprint_inside": 2,
+   "judge/inside_xy": 1,
+   "reach_pregrasp/COLLISION": 1
+  }
+ },
+ "P04|src:left_zone": {
+  "n": 3,
+  "ok": 1,
+  "fails": {
+   "judge/upright": 2
+  }
+ },
+ "P04|dst:T2": {
+  "n": 2,
+  "ok": 2,
+  "fails": {}
+ },
+ "ALL|src:left_zone": {
+  "n": 7,
+  "ok": 2,
+  "fails": {
+   "judge/upright": 2,
+   "judge/inside_xy": 1,
+   "place/COLLISION": 1,
+   "judge/footprint_inside": 1
+  }
+ },
+ "ALL|dst:T2": {
+  "n": 2,
+  "ok": 2,
+  "fails": {}
+ },
+ "P02|3": {
+  "n": 1,
+  "ok": 0,
+  "fails": {
+   "judge/inside_xy": 1
+  }
+ },
+ "P02|src:left_zone": {
+  "n": 1,
+  "ok": 0,
+  "fails": {
+   "judge/inside_xy": 1
+  }
+ },
+ "P02|dst:T3": {
+  "n": 1,
+  "ok": 0,
+  "fails": {
+   "judge/inside_xy": 1
+  }
+ },
+ "ALL|dst:T3": {
+  "n": 2,
+  "ok": 0,
+  "fails": {
+   "judge/inside_xy": 1,
+   "place/COLLISION": 1
+  }
+ },
+ "P04|dst:put_aside": {
+  "n": 8,
+  "ok": 1,
+  "fails": {
+   "judge/upright": 5,
+   "reach_pregrasp/COLLISION": 1,
+   "judge/footprint_inside": 1
+  }
+ },
+ "ALL|dst:put_aside": {
+  "n": 16,
+  "ok": 6,
+  "fails": {
+   "judge/upright": 5,
+   "judge/footprint_inside": 2,
+   "place/COLLISION": 2,
+   "reach_pregrasp/COLLISION": 1
+  }
+ },
+ "P04|src:right_zone": {
+  "n": 3,
+  "ok": 1,
+  "fails": {
+   "judge/upright": 2
+  }
+ },
+ "ALL|src:right_zone": {
+  "n": 5,
+  "ok": 2,
+  "fails": {
+   "judge/upright": 2,
+   "place/COLLISION": 1
+  }
+ },
+ "P04|src:center_zone": {
+  "n": 2,
+  "ok": 1,
+  "fails": {
+   "judge/upright": 1
+  }
+ },
+ "ALL|src:center_zone": {
+  "n": 4,
+  "ok": 3,
+  "fails": {
+   "judge/upright": 1
+  }
+ },
+ "P04|src:tray": {
+  "n": 2,
+  "ok": 0,
+  "fails": {
+   "reach_pregrasp/COLLISION": 1,
+   "judge/footprint_inside": 1
+  }
+ },
+ "ALL|src:tray": {
+  "n": 4,
+  "ok": 1,
+  "fails": {
+   "reach_pregrasp/COLLISION": 1,
+   "judge/footprint_inside": 1,
+   "place/COLLISION": 1
+  }
+ },
+ "P05|3": {
+  "n": 1,
+  "ok": 0,
+  "fails": {
+   "place/COLLISION": 1
+  }
+ },
+ "P05|src:left_zone": {
+  "n": 1,
+  "ok": 0,
+  "fails": {
+   "place/COLLISION": 1
+  }
+ },
+ "P05|dst:T3": {
+  "n": 1,
+  "ok": 0,
+  "fails": {
+   "place/COLLISION": 1
+  }
+ },
+ "P06|3": {
+  "n": 8,
+  "ok": 5,
+  "fails": {
+   "place/COLLISION": 2,
+   "judge/footprint_inside": 1
+  }
+ },
+ "P06|src:right_zone": {
+  "n": 2,
+  "ok": 1,
+  "fails": {
+   "place/COLLISION": 1
+  }
+ },
+ "P06|dst:put_aside": {
+  "n": 8,
+  "ok": 5,
+  "fails": {
+   "place/COLLISION": 2,
+   "judge/footprint_inside": 1
+  }
+ },
+ "P06|src:left_zone": {
+  "n": 2,
+  "ok": 1,
+  "fails": {
+   "judge/footprint_inside": 1
+  }
+ },
+ "P06|src:center_zone": {
+  "n": 2,
+  "ok": 2,
+  "fails": {}
+ },
+ "P06|src:tray": {
+  "n": 2,
+  "ok": 1,
+  "fails": {
+   "place/COLLISION": 1
+  }
+ }
+}
