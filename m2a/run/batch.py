@@ -6,6 +6,7 @@ import itertools
 import json
 import math
 import multiprocessing as mp
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -15,12 +16,14 @@ from statistics import mean
 from m2a.common import load_layout, load_steps
 from .episode import CONFIGS, run_episode
 from .retry import RETRY_LIMIT, RETRY_R
+from . import seal
 
-SITUATIONS = ('standard', 'missing', 'pretray', 'stacked', 'reach')
+SITUATIONS = seal.SITUATIONS
 STREAMS = ('episodes', 'plan', 'scene_graph', 'timing')
 PERCEPTIONS = ('O0', 'fake-O3', 'O3-depth', 'O3-knn')
 from .o3_config import CROP_SIZE, GALLERY, GALLERY_SHA256, GALLERY_VERSION, load_gallery
 _ENV = _LAYOUT = _O3 = None
+SEAL_RUNS_DIR = Path('m2a/notes/wse_seal_runs')
 
 
 def _init(mode='O0'):
@@ -40,7 +43,11 @@ def _init(mode='O0'):
 
 
 def _job(args):
-    seed, level, situation, config, R, perturb, grasp_mode, prune, mode, reobserve, assign = args
+    if len(args) == 11:
+        seed, level, situation, config, R, perturb, grasp_mode, prune, mode, reobserve, assign = args
+        split, final_test = 'dev', False
+    else:
+        seed, level, situation, config, R, perturb, grasp_mode, prune, mode, reobserve, assign, split, final_test = args
     perception = None
     if mode == 'fake-O3':
         from .perception import NoisyGTPerception
@@ -52,8 +59,8 @@ def _job(args):
             for step in load_steps()['steps']:
                 capacity.update(step['parts'])
         perception = O3Perception(o3=_O3, board_capacity=capacity, reobserve_missing=reobserve)
-    return run_episode(seed, 'dev', level, situation, config, R=R, perturb=perturb, prune_reach=prune, perception=perception,
-                       grasp_mode=grasp_mode, env=_ENV, layout=_LAYOUT)
+    return run_episode(seed, split, level, situation, config, R=R, perturb=perturb, prune_reach=prune, perception=perception,
+                       grasp_mode=grasp_mode, env=_ENV, layout=_LAYOUT, final_test=final_test)
 
 
 def wilson(successes, total):
@@ -131,11 +138,33 @@ def _table(aggregates):
               f" | {row['fail_codes']} | {row['mean_episode_ms']:.0f}")
 
 
+def _create_seal_markers(configs, perception, run_id, commit):
+    SEAL_RUNS_DIR.mkdir(parents=True, exist_ok=True)
+    paths = [SEAL_RUNS_DIR/f'{config}__{perception}.started' for config in configs]
+    existing = next((path for path in paths if path.exists()), None)
+    if existing is not None:
+        raise FileExistsError(f'sealed test already started: {existing}')
+    created = []
+    payload = _json({'run_id': run_id, 'commit': commit,
+                     'started_utc': datetime.now(timezone.utc).isoformat()}) + '\n'
+    try:
+        for path in paths:
+            fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644)
+            created.append(path)
+            with os.fdopen(fd, 'w', encoding='utf-8') as stream:
+                stream.write(payload)
+    except FileExistsError:
+        for path in created:
+            path.unlink(missing_ok=True)
+        raise
+    return paths
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--start', type=int, default=10000)
     p.add_argument('--end', type=int, default=10059, help='inclusive')
-    p.add_argument('--configs', nargs='+', choices=CONFIGS, default=['B0-script', 'B1', 'B4'])
+    p.add_argument('--configs', nargs='+', choices=CONFIGS + ('learned-policy',), default=['B0-script', 'B1', 'B4'])
     p.add_argument('--situations', nargs='+', choices=SITUATIONS, default=SITUATIONS)
     p.add_argument('--level', choices=('L0', 'L1', 'L2', 'mixed'), default='mixed')
     p.add_argument('--workers', type=int, choices=range(1, 7), default=6)
@@ -154,8 +183,15 @@ def main(argv=None):
     p.add_argument('--after-skill', type=int)
     p.add_argument('--runs-dir', type=Path, default=Path('runs'))
     p.add_argument('--run-id', default=datetime.now(timezone.utc).strftime('m2a-e-%Y%m%dT%H%M%S%fZ'))
+    p.add_argument('--final-test', action='store_true', help='run the one-time sealed test set')
+    p.add_argument('--seal', type=Path, help='sealed-test manifest')
     args = p.parse_args(argv)
-    if not 10000 <= args.start <= args.end <= 10199:
+    if args.final_test:
+        if (args.start, args.end) != (90000, 90099):
+            p.error('final test requires the complete seed range 90000..90099')
+        if args.seal is None:
+            p.error('--final-test requires --seal')
+    elif not 10000 <= args.start <= args.end <= 10199:
         p.error('dev seeds only: 10000 <= start <= end <= 10199')
     if not re.fullmatch(r'[A-Za-z0-9_-]+', args.run_id) or min(args.R, args.retry_R) < 0:
         p.error('invalid --run-id or --R')
@@ -165,31 +201,67 @@ def main(argv=None):
         p.error('duplicate configuration/situation')
     if args.fake_o3:
         args.perception = 'fake-O3'
+    seal_manifest = None
+    if args.final_test:
+        registered = {(item['config'], item['perception']): item for item in seal.PREREGISTERED}
+        for requested in ((config, args.perception) for config in args.configs):
+            item = registered.get(requested)
+            if item is None:
+                p.error(f'not preregistered for sealed test: {requested[0]}/{requested[1]}')
+            if item.get('excluded'):
+                p.error(f'excluded from sealed test: {requested[0]}/{requested[1]}')
+        if args.R != seal.R or args.grasp_mode != seal.GRASP_MODE:
+            p.error(f'final test requires --R {seal.R} and --grasp-mode {seal.GRASP_MODE}')
+        if args.level != 'mixed' or tuple(args.situations) != SITUATIONS:
+            p.error('final test requires --level mixed and all five situations')
+        if args.perturb or args.no_prune or args.no_reobserve_missing or args.no_board_assignment:
+            p.error('final test does not allow perturbation or ablation flags')
+        try:
+            seal_manifest = seal.verify(args.seal)
+        except (OSError, ValueError, RuntimeError) as exc:
+            p.error(str(exc))
+    split = 'test' if args.final_test else 'dev'
     jobs = []
     for seed, config in itertools.product(range(args.start, args.end+1), args.configs):
-        offset = seed-10000
-        sit = args.situations[offset % len(args.situations)]
-        # 48 L1 + 12 L2 over the default 60 seeds (arbitrary assignment).
-        level = ('L2' if offset % 6 == 0 or offset % 30 == 13 else 'L1') if args.level == 'mixed' else args.level
+        offset = seed - seal.SPLIT_STARTS[split]
+        mixed_level, assigned_situation = seal.assignment(seed, split)
+        sit = assigned_situation if tuple(args.situations) == SITUATIONS else args.situations[offset % len(args.situations)]
+        # 48 L1 + 12 L2 over the default 60 dev seeds (임의 지정).
+        level = mixed_level if args.level == 'mixed' else args.level
         pert = None
         if args.perturb:
             kind = ('drop' if offset % 2 == 0 else 'teleport') if args.perturb == 'alternate' else args.perturb
             pert = {'kind': kind, 'after_skill': args.after_skill or (2 if kind == 'drop' else 1)}
-        jobs.append((seed, level, sit, config, args.retry_R if config == 'B4r' and level != 'L0' else args.R, pert, args.grasp_mode, not args.no_prune, args.perception,
-                     not args.no_reobserve_missing, not args.no_board_assignment))
+        job = (seed, level, sit, config, args.retry_R if config == 'B4r' and level != 'L0' else args.R, pert,
+               args.grasp_mode, not args.no_prune, args.perception,
+               not args.no_reobserve_missing, not args.no_board_assignment)
+        jobs.append(job + ((split, True) if args.final_test else ()))
     try:
         commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
     except (OSError, subprocess.CalledProcessError):
         commit = None
     layout_sha = hashlib.sha256(_json(load_layout()).encode('utf-8')).hexdigest()
-    config = vars(args) | {'runs_dir': str(args.runs_dir), 'observation': args.perception, 'split': 'dev',
+    cli_config = vars(args).copy()
+    if not args.final_test:
+        cli_config.pop('final_test')
+        cli_config.pop('seal')
+    config = cli_config | {'runs_dir': str(args.runs_dir), 'observation': args.perception, 'split': split,
                            'commit': commit, 'layout_sha256': layout_sha, 'jobs': jobs, 'retry_per_object': RETRY_LIMIT,
                            'evaluation_label': 'DEBUG: P-oracle, 성능 아님' if args.grasp_mode == 'P-oracle'
                            else f"{'O0(GT 인식)' if args.perception == 'O0' else args.perception + '(시뮬 렌더 예측 인식(무질감))' if args.perception.startswith('O3') else args.perception}; "
                            + (f'P-gate(GT 보조 weld 파지 근사); 스킬 {args.skill_label}' if args.grasp_mode == 'P-gate' else args.grasp_mode)}
+    if seal_manifest is not None:
+        config['seal'] = str(args.seal)
+        config['seal_manifest_sha256'] = hashlib.sha256(args.seal.read_bytes()).hexdigest()
+        config['seal_overall_sha256'] = seal_manifest['overall_sha256']
     if args.perception == 'O3-knn':
         load_gallery()  # fail once in the parent; Pool would respawn failing initializers
         config['gallery'] = dict(path=GALLERY, version=GALLERY_VERSION, sha256=GALLERY_SHA256, crop_size=CROP_SIZE)
+    if args.final_test:
+        try:
+            _create_seal_markers(args.configs, args.perception, args.run_id, commit)
+        except FileExistsError as exc:
+            p.error(str(exc))
     log = RunLog(args.runs_dir/args.run_id, config)
     print(log.root, flush=True)
     if args.grasp_mode == 'P-oracle':
