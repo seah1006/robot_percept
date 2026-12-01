@@ -64,7 +64,7 @@ def _delta(before, after, call, ok):
 
 def run_episode(seed, split, level, situation, config, instr=None, arm_mode='auto',
                 grasp_mode='P-gate', R=3, perturb=None, *, perception=None, env=None,
-                runner_factory=None, layout=None, prune_reach=True):
+                runner_factory=None, layout=None, prune_reach=True, final_test=False):
     if config not in CONFIGS or arm_mode not in ('auto', 'left', 'right'):
         raise ValueError('invalid config or arm_mode')
     if type(R) is not int or R < 0:
@@ -82,14 +82,14 @@ def run_episode(seed, split, level, situation, config, instr=None, arm_mode='aut
         runner_factory = SkillRunner
     try:
         return _run(seed, split, level, situation, config, instr, arm_mode, grasp_mode, R,
-                    perturb, perception, env, runner_factory, layout, prune_reach)
+                    perturb, perception, env, runner_factory, layout, prune_reach, final_test)
     finally:
         if owns_env:
             env.close()
 
 
 def _run(seed, split, level, situation, config, instr, arm_mode, grasp_mode, R,
-         perturb, perception, env, runner_factory, layout, prune_reach=True):
+         perturb, perception, env, runner_factory, layout, prune_reach=True, final_test=False):
     start = perf_counter()
 
     def elapsed():
@@ -104,7 +104,7 @@ def _run(seed, split, level, situation, config, instr, arm_mode, grasp_mode, R,
     def log(stream, **data):
         logs[stream].append({**meta, 't_ms': elapsed(), **data})
 
-    spec = generate(seed, level, situation, split, layout=layout)
+    spec = generate(seed, level, situation, split, final_test=final_test, layout=layout)
     parts = load_parts(spec['product'])
     env.reset(spec)
     dispatcher = Dispatcher(runner_factory(env, grasp_mode=grasp_mode))
