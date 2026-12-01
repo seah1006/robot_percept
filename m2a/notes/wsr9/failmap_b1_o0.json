@@ -1,0 +1,9767 @@
+{
+ "summary": {
+  "run": "runs/r9-failmap-b1-o0",
+  "attempts": 478,
+  "pick_success": 0.759,
+  "outcomes": {
+   "OK": 363,
+   "grasp_lift/GRASP_SLIP": 94,
+   "reach_pregrasp/IK_FAIL": 10,
+   "reach_pregrasp/COLLISION": 9,
+   "reach_pregrasp/TIMEOUT": 2
+  },
+  "by_part": {
+   "P01": {
+    "n": 150,
+    "ok": 123,
+    "rate": 0.82,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 20,
+     "reach_pregrasp/COLLISION": 5,
+     "reach_pregrasp/IK_FAIL": 2
+    }
+   },
+   "P02": {
+    "n": 101,
+    "ok": 79,
+    "rate": 0.782,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 19,
+     "reach_pregrasp/TIMEOUT": 2,
+     "reach_pregrasp/COLLISION": 1
+    }
+   },
+   "P03": {
+    "n": 12,
+    "ok": 9,
+    "rate": 0.75,
+    "fails": {
+     "reach_pregrasp/COLLISION": 2,
+     "grasp_lift/GRASP_SLIP": 1
+    }
+   },
+   "P04": {
+    "n": 129,
+    "ok": 93,
+    "rate": 0.721,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 29,
+     "reach_pregrasp/IK_FAIL": 7
+    }
+   },
+   "P05": {
+    "n": 75,
+    "ok": 50,
+    "rate": 0.667,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 24,
+     "reach_pregrasp/IK_FAIL": 1
+    }
+   },
+   "P06": {
+    "n": 11,
+    "ok": 9,
+    "rate": 0.818,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 1,
+     "reach_pregrasp/COLLISION": 1
+    }
+   }
+  },
+  "by_part_region": {
+   "('P01', 'center_zone')": {
+    "n": 10,
+    "ok": 8,
+    "rate": 0.8,
+    "fails": {
+     "reach_pregrasp/IK_FAIL": 1,
+     "grasp_lift/GRASP_SLIP": 1
+    }
+   },
+   "('P01', 'left_zone')": {
+    "n": 85,
+    "ok": 75,
+    "rate": 0.882,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 10
+    }
+   },
+   "('P01', 'right_zone')": {
+    "n": 47,
+    "ok": 35,
+    "rate": 0.745,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 8,
+     "reach_pregrasp/COLLISION": 3,
+     "reach_pregrasp/IK_FAIL": 1
+    }
+   },
+   "('P01', 'tray')": {
+    "n": 8,
+    "ok": 5,
+    "rate": 0.625,
+    "fails": {
+     "reach_pregrasp/COLLISION": 2,
+     "grasp_lift/GRASP_SLIP": 1
+    }
+   },
+   "('P02', 'center_zone')": {
+    "n": 9,
+    "ok": 7,
+    "rate": 0.778,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 1,
+     "reach_pregrasp/TIMEOUT": 1
+    }
+   },
+   "('P02', 'left_zone')": {
+    "n": 53,
+    "ok": 42,
+    "rate": 0.792,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 10,
+     "reach_pregrasp/TIMEOUT": 1
+    }
+   },
+   "('P02', 'right_zone')": {
+    "n": 34,
+    "ok": 27,
+    "rate": 0.794,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 6,
+     "reach_pregrasp/COLLISION": 1
+    }
+   },
+   "('P02', 'tray')": {
+    "n": 5,
+    "ok": 3,
+    "rate": 0.6,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 2
+    }
+   },
+   "('P03', 'left_zone')": {
+    "n": 5,
+    "ok": 4,
+    "rate": 0.8,
+    "fails": {
+     "reach_pregrasp/COLLISION": 1
+    }
+   },
+   "('P03', 'right_zone')": {
+    "n": 4,
+    "ok": 3,
+    "rate": 0.75,
+    "fails": {
+     "reach_pregrasp/COLLISION": 1
+    }
+   },
+   "('P03', 'tray')": {
+    "n": 3,
+    "ok": 2,
+    "rate": 0.667,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 1
+    }
+   },
+   "('P04', 'center_zone')": {
+    "n": 11,
+    "ok": 8,
+    "rate": 0.727,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 3
+    }
+   },
+   "('P04', 'left_zone')": {
+    "n": 49,
+    "ok": 36,
+    "rate": 0.735,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 9,
+     "reach_pregrasp/IK_FAIL": 4
+    }
+   },
+   "('P04', 'right_zone')": {
+    "n": 64,
+    "ok": 44,
+    "rate": 0.688,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 17,
+     "reach_pregrasp/IK_FAIL": 3
+    }
+   },
+   "('P04', 'tray')": {
+    "n": 5,
+    "ok": 5,
+    "rate": 1.0,
+    "fails": {}
+   },
+   "('P05', 'center_zone')": {
+    "n": 6,
+    "ok": 3,
+    "rate": 0.5,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 3
+    }
+   },
+   "('P05', 'left_zone')": {
+    "n": 36,
+    "ok": 24,
+    "rate": 0.667,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 12
+    }
+   },
+   "('P05', 'right_zone')": {
+    "n": 31,
+    "ok": 22,
+    "rate": 0.71,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 8,
+     "reach_pregrasp/IK_FAIL": 1
+    }
+   },
+   "('P05', 'tray')": {
+    "n": 2,
+    "ok": 1,
+    "rate": 0.5,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 1
+    }
+   },
+   "('P06', 'left_zone')": {
+    "n": 6,
+    "ok": 4,
+    "rate": 0.667,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 1,
+     "reach_pregrasp/COLLISION": 1
+    }
+   },
+   "('P06', 'right_zone')": {
+    "n": 5,
+    "ok": 5,
+    "rate": 1.0,
+    "fails": {}
+   }
+  },
+  "by_part_arm": {
+   "('P01', 'left')": {
+    "n": 100,
+    "ok": 85,
+    "rate": 0.85,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 12,
+     "reach_pregrasp/COLLISION": 2,
+     "reach_pregrasp/IK_FAIL": 1
+    }
+   },
+   "('P01', 'right')": {
+    "n": 50,
+    "ok": 38,
+    "rate": 0.76,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 8,
+     "reach_pregrasp/COLLISION": 3,
+     "reach_pregrasp/IK_FAIL": 1
+    }
+   },
+   "('P02', 'left')": {
+    "n": 65,
+    "ok": 50,
+    "rate": 0.769,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 13,
+     "reach_pregrasp/TIMEOUT": 2
+    }
+   },
+   "('P02', 'right')": {
+    "n": 36,
+    "ok": 29,
+    "rate": 0.806,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 6,
+     "reach_pregrasp/COLLISION": 1
+    }
+   },
+   "('P03', 'left')": {
+    "n": 7,
+    "ok": 5,
+    "rate": 0.714,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 1,
+     "reach_pregrasp/COLLISION": 1
+    }
+   },
+   "('P03', 'right')": {
+    "n": 5,
+    "ok": 4,
+    "rate": 0.8,
+    "fails": {
+     "reach_pregrasp/COLLISION": 1
+    }
+   },
+   "('P04', 'left')": {
+    "n": 60,
+    "ok": 45,
+    "rate": 0.75,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 11,
+     "reach_pregrasp/IK_FAIL": 4
+    }
+   },
+   "('P04', 'right')": {
+    "n": 69,
+    "ok": 48,
+    "rate": 0.696,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 18,
+     "reach_pregrasp/IK_FAIL": 3
+    }
+   },
+   "('P05', 'left')": {
+    "n": 40,
+    "ok": 27,
+    "rate": 0.675,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 13
+    }
+   },
+   "('P05', 'right')": {
+    "n": 35,
+    "ok": 23,
+    "rate": 0.657,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 11,
+     "reach_pregrasp/IK_FAIL": 1
+    }
+   },
+   "('P06', 'left')": {
+    "n": 6,
+    "ok": 4,
+    "rate": 0.667,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 1,
+     "reach_pregrasp/COLLISION": 1
+    }
+   },
+   "('P06', 'right')": {
+    "n": 5,
+    "ok": 5,
+    "rate": 1.0,
+    "fails": {}
+   }
+  },
+  "by_part_yaw": {
+   "('P01', '000-030')": {
+    "n": 5,
+    "ok": 2,
+    "rate": 0.4,
+    "fails": {
+     "reach_pregrasp/COLLISION": 2,
+     "grasp_lift/GRASP_SLIP": 1
+    }
+   },
+   "('P01', '060-090')": {
+    "n": 65,
+    "ok": 56,
+    "rate": 0.862,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 7,
+     "reach_pregrasp/COLLISION": 2
+    }
+   },
+   "('P01', '090-120')": {
+    "n": 77,
+    "ok": 62,
+    "rate": 0.805,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 12,
+     "reach_pregrasp/IK_FAIL": 2,
+     "reach_pregrasp/COLLISION": 1
+    }
+   },
+   "('P01', '150-180')": {
+    "n": 3,
+    "ok": 3,
+    "rate": 1.0,
+    "fails": {}
+   },
+   "('P02', '000-030')": {
+    "n": 3,
+    "ok": 3,
+    "rate": 1.0,
+    "fails": {}
+   },
+   "('P02', '060-090')": {
+    "n": 41,
+    "ok": 33,
+    "rate": 0.805,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 8
+    }
+   },
+   "('P02', '090-120')": {
+    "n": 55,
+    "ok": 43,
+    "rate": 0.782,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 9,
+     "reach_pregrasp/TIMEOUT": 2,
+     "reach_pregrasp/COLLISION": 1
+    }
+   },
+   "('P02', '150-180')": {
+    "n": 2,
+    "ok": 0,
+    "rate": 0.0,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 2
+    }
+   },
+   "('P03', '000-030')": {
+    "n": 2,
+    "ok": 2,
+    "rate": 1.0,
+    "fails": {}
+   },
+   "('P03', '060-090')": {
+    "n": 3,
+    "ok": 2,
+    "rate": 0.667,
+    "fails": {
+     "reach_pregrasp/COLLISION": 1
+    }
+   },
+   "('P03', '090-120')": {
+    "n": 6,
+    "ok": 5,
+    "rate": 0.833,
+    "fails": {
+     "reach_pregrasp/COLLISION": 1
+    }
+   },
+   "('P03', '150-180')": {
+    "n": 1,
+    "ok": 0,
+    "rate": 0.0,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 1
+    }
+   },
+   "('P04', '000-030')": {
+    "n": 29,
+    "ok": 20,
+    "rate": 0.69,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 9
+    }
+   },
+   "('P04', '030-060')": {
+    "n": 11,
+    "ok": 8,
+    "rate": 0.727,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 2,
+     "reach_pregrasp/IK_FAIL": 1
+    }
+   },
+   "('P04', '060-090')": {
+    "n": 13,
+    "ok": 8,
+    "rate": 0.615,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 3,
+     "reach_pregrasp/IK_FAIL": 2
+    }
+   },
+   "('P04', '090-120')": {
+    "n": 24,
+    "ok": 18,
+    "rate": 0.75,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 5,
+     "reach_pregrasp/IK_FAIL": 1
+    }
+   },
+   "('P04', '120-150')": {
+    "n": 18,
+    "ok": 12,
+    "rate": 0.667,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 4,
+     "reach_pregrasp/IK_FAIL": 2
+    }
+   },
+   "('P04', '150-180')": {
+    "n": 28,
+    "ok": 23,
+    "rate": 0.821,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 5
+    }
+   },
+   "('P04', '180-210')": {
+    "n": 6,
+    "ok": 4,
+    "rate": 0.667,
+    "fails": {
+     "reach_pregrasp/IK_FAIL": 1,
+     "grasp_lift/GRASP_SLIP": 1
+    }
+   },
+   "('P05', '000-030')": {
+    "n": 16,
+    "ok": 7,
+    "rate": 0.438,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 8,
+     "reach_pregrasp/IK_FAIL": 1
+    }
+   },
+   "('P05', '030-060')": {
+    "n": 5,
+    "ok": 4,
+    "rate": 0.8,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 1
+    }
+   },
+   "('P05', '060-090')": {
+    "n": 12,
+    "ok": 9,
+    "rate": 0.75,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 3
+    }
+   },
+   "('P05', '090-120')": {
+    "n": 14,
+    "ok": 10,
+    "rate": 0.714,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 4
+    }
+   },
+   "('P05', '120-150')": {
+    "n": 11,
+    "ok": 7,
+    "rate": 0.636,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 4
+    }
+   },
+   "('P05', '150-180')": {
+    "n": 15,
+    "ok": 12,
+    "rate": 0.8,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 3
+    }
+   },
+   "('P05', '180-210')": {
+    "n": 2,
+    "ok": 1,
+    "rate": 0.5,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 1
+    }
+   },
+   "('P06', '000-030')": {
+    "n": 1,
+    "ok": 1,
+    "rate": 1.0,
+    "fails": {}
+   },
+   "('P06', '030-060')": {
+    "n": 3,
+    "ok": 1,
+    "rate": 0.333,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 1,
+     "reach_pregrasp/COLLISION": 1
+    }
+   },
+   "('P06', '060-090')": {
+    "n": 2,
+    "ok": 2,
+    "rate": 1.0,
+    "fails": {}
+   },
+   "('P06', '090-120')": {
+    "n": 4,
+    "ok": 4,
+    "rate": 1.0,
+    "fails": {}
+   },
+   "('P06', '150-180')": {
+    "n": 1,
+    "ok": 1,
+    "rate": 1.0,
+    "fails": {}
+   }
+  },
+  "by_action": {
+   "pick": {
+    "n": 441,
+    "ok": 334,
+    "rate": 0.757,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 88,
+     "reach_pregrasp/IK_FAIL": 10,
+     "reach_pregrasp/COLLISION": 7,
+     "reach_pregrasp/TIMEOUT": 2
+    }
+   },
+   "pick-from-top": {
+    "n": 14,
+    "ok": 13,
+    "rate": 0.929,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 1
+    }
+   },
+   "pick-from-tray": {
+    "n": 23,
+    "ok": 16,
+    "rate": 0.696,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 5,
+     "reach_pregrasp/COLLISION": 2
+    }
+   }
+  },
+  "by_n_objects": {
+   "10": {
+    "n": 8,
+    "ok": 6,
+    "rate": 0.75,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 2
+    }
+   },
+   "4": {
+    "n": 219,
+    "ok": 175,
+    "rate": 0.799,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 33,
+     "reach_pregrasp/COLLISION": 6,
+     "reach_pregrasp/IK_FAIL": 4,
+     "reach_pregrasp/TIMEOUT": 1
+    }
+   },
+   "5": {
+    "n": 95,
+    "ok": 67,
+    "rate": 0.705,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 24,
+     "reach_pregrasp/IK_FAIL": 2,
+     "reach_pregrasp/TIMEOUT": 1,
+     "reach_pregrasp/COLLISION": 1
+    }
+   },
+   "6": {
+    "n": 64,
+    "ok": 52,
+    "rate": 0.812,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 11,
+     "reach_pregrasp/IK_FAIL": 1
+    }
+   },
+   "7": {
+    "n": 27,
+    "ok": 21,
+    "rate": 0.778,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 5,
+     "reach_pregrasp/IK_FAIL": 1
+    }
+   },
+   "8": {
+    "n": 41,
+    "ok": 25,
+    "rate": 0.61,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 15,
+     "reach_pregrasp/IK_FAIL": 1
+    }
+   },
+   "9": {
+    "n": 24,
+    "ok": 17,
+    "rate": 0.708,
+    "fails": {
+     "grasp_lift/GRASP_SLIP": 4,
+     "reach_pregrasp/COLLISION": 2,
+     "reach_pregrasp/IK_FAIL": 1
+    }
+   }
+  }
+ },
+ "attempts": [
+  {
+   "seed": 10001,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o4",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 83,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10002,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 87,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10002,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 143,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "120-150"
+  },
+  {
+   "seed": 10003,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o2",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 99,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10003,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick-from-top",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": "o0",
+   "yaw_deg": 103,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10003,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o3",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 129,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "120-150"
+  },
+  {
+   "seed": 10005,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P05",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 176,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10005,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P02",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 97,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10006,
+   "level": "L2",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 91,
+   "n_objects": 7,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10006,
+   "level": "L2",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 1,
+   "n_objects": 7,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10007,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o3",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 101,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10007,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 51,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "030-060"
+  },
+  {
+   "seed": 10007,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick-from-tray",
+   "arm": "left",
+   "oid": "o2",
+   "part": "P01",
+   "region": "tray",
+   "stacked_on": null,
+   "yaw_deg": 0,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "COLLISION"
+   },
+   "outcome": "reach_pregrasp/COLLISION",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10004,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P05",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 59,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "030-060"
+  },
+  {
+   "seed": 10004,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P02",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 76,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10004,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o2",
+   "part": "P03",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 89,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10004,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o3",
+   "part": "P06",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 63,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10000,
+   "level": "L2",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "center_zone",
+   "stacked_on": null,
+   "yaw_deg": 90,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10000,
+   "level": "L2",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "center_zone",
+   "stacked_on": null,
+   "yaw_deg": 0,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10000,
+   "level": "L2",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o4",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 180,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "180-210"
+  },
+  {
+   "seed": 10000,
+   "level": "L2",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o5",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 84,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10008,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P05",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 80,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10008,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick-from-top",
+   "arm": "left",
+   "oid": "o3",
+   "part": "P06",
+   "region": "left_zone",
+   "stacked_on": "o0",
+   "yaw_deg": 96,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10008,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 96,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "TIMEOUT"
+   },
+   "outcome": "reach_pregrasp/TIMEOUT",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10012,
+   "level": "L2",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 169,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10009,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 77,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10009,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 59,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "030-060"
+  },
+  {
+   "seed": 10009,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o2",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 147,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "IK_FAIL"
+   },
+   "outcome": "reach_pregrasp/IK_FAIL",
+   "yaw_bucket": "120-150"
+  },
+  {
+   "seed": 10010,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o3",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 82,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10010,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P02",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 83,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10014,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 86,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10011,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 28,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10011,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 77,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10011,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o4",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 80,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10013,
+   "level": "L2",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "center_zone",
+   "stacked_on": null,
+   "yaw_deg": 89,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10013,
+   "level": "L2",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P05",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 179,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10016,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 98,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10016,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o3",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 39,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "030-060"
+  },
+  {
+   "seed": 10016,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 104,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "IK_FAIL"
+   },
+   "outcome": "reach_pregrasp/IK_FAIL",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10015,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 83,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10015,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P05",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 168,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10015,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o2",
+   "part": "P03",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 81,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10018,
+   "level": "L2",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 91,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10018,
+   "level": "L2",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P05",
+   "region": "center_zone",
+   "stacked_on": null,
+   "yaw_deg": 0,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10020,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 93,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10021,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 104,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10021,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 18,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10019,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 100,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10019,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 3,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10019,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o2",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 122,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "120-150"
+  },
+  {
+   "seed": 10019,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o3",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 90,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "IK_FAIL"
+   },
+   "outcome": "reach_pregrasp/IK_FAIL",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10017,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o5",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 97,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10017,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 91,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10017,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick-from-tray",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P04",
+   "region": "tray",
+   "stacked_on": null,
+   "yaw_deg": 107,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10022,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 104,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10022,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick-from-tray",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "tray",
+   "stacked_on": null,
+   "yaw_deg": 31,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "030-060"
+  },
+  {
+   "seed": 10022,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o2",
+   "part": "P02",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 91,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10024,
+   "level": "L2",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 89,
+   "n_objects": 10,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10027,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 83,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10023,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 99,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10023,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick-from-top",
+   "arm": "left",
+   "oid": "o3",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": "o2",
+   "yaw_deg": 99,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10023,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o2",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 99,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10025,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 87,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10025,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 93,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10026,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o4",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 81,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10026,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P02",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 91,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10029,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 94,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10029,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 103,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10032,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o3",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 91,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10032,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P05",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 9,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10028,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 84,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10028,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick-from-top",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P05",
+   "region": "right_zone",
+   "stacked_on": "o3",
+   "yaw_deg": 79,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10028,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o2",
+   "part": "P05",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 85,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10028,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o3",
+   "part": "P02",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 79,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10031,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P05",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 180,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "180-210"
+  },
+  {
+   "seed": 10031,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P02",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 98,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10031,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o4",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 91,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10033,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 14,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10033,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o4",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 144,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "120-150"
+  },
+  {
+   "seed": 10036,
+   "level": "L2",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "center_zone",
+   "stacked_on": null,
+   "yaw_deg": 90,
+   "n_objects": 7,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10036,
+   "level": "L2",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o3",
+   "part": "P05",
+   "region": "center_zone",
+   "stacked_on": null,
+   "yaw_deg": 0,
+   "n_objects": 7,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10037,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P02",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 96,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10030,
+   "level": "L2",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 155,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10030,
+   "level": "L2",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 101,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10030,
+   "level": "L2",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o4",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 1,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10030,
+   "level": "L2",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o5",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 90,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10035,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o4",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 88,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10035,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 76,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10040,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P05",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 106,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10038,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 78,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10038,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o3",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 159,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10039,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 80,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10039,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P05",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 141,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "120-150"
+  },
+  {
+   "seed": 10034,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o4",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 102,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10034,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P02",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 86,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10034,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P05",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 42,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "030-060"
+  },
+  {
+   "seed": 10034,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o5",
+   "part": "P05",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 174,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10041,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 89,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10041,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 162,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10045,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 76,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10045,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 11,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10046,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 121,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "120-150"
+  },
+  {
+   "seed": 10044,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 69,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10044,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 88,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10044,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o4",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 88,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10048,
+   "level": "L2",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 89,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10047,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick-from-tray",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P04",
+   "region": "tray",
+   "stacked_on": null,
+   "yaw_deg": 18,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10043,
+   "level": "L2",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o4",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 90,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10043,
+   "level": "L2",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o5",
+   "part": "P05",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 1,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10043,
+   "level": "L2",
+   "situation": "stacked",
+   "action": "pick-from-top",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P05",
+   "region": "center_zone",
+   "stacked_on": "o0",
+   "yaw_deg": 91,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10043,
+   "level": "L2",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "center_zone",
+   "stacked_on": null,
+   "yaw_deg": 91,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10051,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 80,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10049,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o2",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 89,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10049,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P02",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 94,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10042,
+   "level": "L2",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 75,
+   "n_objects": 7,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10042,
+   "level": "L2",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o3",
+   "part": "P05",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 3,
+   "n_objects": 7,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10042,
+   "level": "L2",
+   "situation": "pretray",
+   "action": "pick-from-tray",
+   "arm": "left",
+   "oid": "o2",
+   "part": "P02",
+   "region": "tray",
+   "stacked_on": null,
+   "yaw_deg": 12,
+   "n_objects": 7,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10042,
+   "level": "L2",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o4",
+   "part": "P03",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 97,
+   "n_objects": 7,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10042,
+   "level": "L2",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o5",
+   "part": "P06",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 56,
+   "n_objects": 7,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "030-060"
+  },
+  {
+   "seed": 10054,
+   "level": "L2",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P04",
+   "region": "center_zone",
+   "stacked_on": null,
+   "yaw_deg": 180,
+   "n_objects": 9,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "180-210"
+  },
+  {
+   "seed": 10054,
+   "level": "L2",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 90,
+   "n_objects": 9,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10052,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 102,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10052,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o3",
+   "part": "P05",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 81,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10052,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick-from-tray",
+   "arm": "left",
+   "oid": "o2",
+   "part": "P02",
+   "region": "tray",
+   "stacked_on": null,
+   "yaw_deg": 178,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10055,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 91,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10050,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 17,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10050,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 102,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10050,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o2",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 77,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10050,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o3",
+   "part": "P05",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 105,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10056,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o3",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 81,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10056,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P02",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 86,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10053,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 81,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10053,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o4",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 24,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10053,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick-from-top",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": "o3",
+   "yaw_deg": 170,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10060,
+   "level": "L2",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 90,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10057,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 89,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10057,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P05",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 160,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10057,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick-from-tray",
+   "arm": "left",
+   "oid": "o3",
+   "part": "P02",
+   "region": "tray",
+   "stacked_on": null,
+   "yaw_deg": 173,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10059,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o2",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 121,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "120-150"
+  },
+  {
+   "seed": 10059,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 86,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10059,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o3",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 83,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10063,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 83,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10062,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 79,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10062,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o4",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 95,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10058,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o4",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 175,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10058,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 92,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10058,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick-from-top",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": "o2",
+   "yaw_deg": 95,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10064,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 77,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10064,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o2",
+   "part": "P05",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 35,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "030-060"
+  },
+  {
+   "seed": 10061,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 65,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10061,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o3",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 18,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10061,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 96,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10061,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o2",
+   "part": "P05",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 163,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10068,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 97,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10065,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 89,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10065,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 168,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10066,
+   "level": "L2",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o5",
+   "part": "P04",
+   "region": "center_zone",
+   "stacked_on": null,
+   "yaw_deg": 179,
+   "n_objects": 9,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10066,
+   "level": "L2",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 179,
+   "n_objects": 9,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10066,
+   "level": "L2",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o6",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 86,
+   "n_objects": 9,
+   "stages": {
+    "reach_pregrasp": "COLLISION"
+   },
+   "outcome": "reach_pregrasp/COLLISION",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10067,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 152,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10067,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick-from-tray",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "tray",
+   "stacked_on": null,
+   "yaw_deg": 14,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10067,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o2",
+   "part": "P02",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 81,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10071,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 99,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10069,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 90,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10069,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 0,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10069,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o2",
+   "part": "P02",
+   "region": "center_zone",
+   "stacked_on": null,
+   "yaw_deg": 91,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "TIMEOUT"
+   },
+   "outcome": "reach_pregrasp/TIMEOUT",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10074,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 99,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10074,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 39,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "030-060"
+  },
+  {
+   "seed": 10073,
+   "level": "L2",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P02",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 89,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10073,
+   "level": "L2",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P05",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 1,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "IK_FAIL"
+   },
+   "outcome": "reach_pregrasp/IK_FAIL",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10076,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 92,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10076,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P05",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 129,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "120-150"
+  },
+  {
+   "seed": 10077,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 90,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10070,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 82,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10070,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 109,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10070,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o4",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 98,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10070,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o2",
+   "part": "P03",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 93,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10070,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o3",
+   "part": "P06",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 11,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10072,
+   "level": "L2",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o4",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 98,
+   "n_objects": 7,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10072,
+   "level": "L2",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 94,
+   "n_objects": 7,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10072,
+   "level": "L2",
+   "situation": "pretray",
+   "action": "pick-from-tray",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P04",
+   "region": "tray",
+   "stacked_on": null,
+   "yaw_deg": 100,
+   "n_objects": 7,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10078,
+   "level": "L2",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "center_zone",
+   "stacked_on": null,
+   "yaw_deg": 86,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10078,
+   "level": "L2",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o4",
+   "part": "P05",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 180,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "180-210"
+  },
+  {
+   "seed": 10075,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 90,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10075,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 56,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "030-060"
+  },
+  {
+   "seed": 10075,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o4",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 11,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10079,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 93,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10079,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 140,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "120-150"
+  },
+  {
+   "seed": 10079,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o4",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 96,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10080,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 158,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10080,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 85,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10080,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o4",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 81,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10082,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P05",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 79,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10082,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o3",
+   "part": "P06",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 104,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10082,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick-from-tray",
+   "arm": "right",
+   "oid": "o2",
+   "part": "P03",
+   "region": "tray",
+   "stacked_on": null,
+   "yaw_deg": 4,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10081,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 90,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10081,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 145,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "120-150"
+  },
+  {
+   "seed": 10081,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o2",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 96,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10081,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o3",
+   "part": "P05",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 175,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10081,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o4",
+   "part": "P05",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 96,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10083,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P02",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 77,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10083,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick-from-top",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P05",
+   "region": "left_zone",
+   "stacked_on": "o2",
+   "yaw_deg": 85,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10083,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o2",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 85,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10085,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 95,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10085,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 80,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10085,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o4",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 74,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10084,
+   "level": "L2",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "center_zone",
+   "stacked_on": null,
+   "yaw_deg": 90,
+   "n_objects": 7,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10084,
+   "level": "L2",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 159,
+   "n_objects": 7,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10084,
+   "level": "L2",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o4",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 89,
+   "n_objects": 7,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10088,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 97,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10088,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o2",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 32,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "IK_FAIL"
+   },
+   "outcome": "reach_pregrasp/IK_FAIL",
+   "yaw_bucket": "030-060"
+  },
+  {
+   "seed": 10086,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 81,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10086,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P05",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 160,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10086,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o2",
+   "part": "P03",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 96,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10086,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o3",
+   "part": "P06",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 58,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "030-060"
+  },
+  {
+   "seed": 10091,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P05",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 94,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10089,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o2",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 100,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10089,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P02",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 104,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10089,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o3",
+   "part": "P05",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 80,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10087,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 85,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10087,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P05",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 104,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10087,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o3",
+   "part": "P06",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 75,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10087,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick-from-tray",
+   "arm": "left",
+   "oid": "o2",
+   "part": "P03",
+   "region": "tray",
+   "stacked_on": null,
+   "yaw_deg": 10,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10093,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 97,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10092,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 99,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10092,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o2",
+   "part": "P05",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 135,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "120-150"
+  },
+  {
+   "seed": 10095,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P05",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 1,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10094,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o3",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 78,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10094,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P02",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 95,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10090,
+   "level": "L2",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 82,
+   "n_objects": 9,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10090,
+   "level": "L2",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o5",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 89,
+   "n_objects": 9,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10090,
+   "level": "L2",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 179,
+   "n_objects": 9,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10096,
+   "level": "L2",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 124,
+   "n_objects": 9,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "120-150"
+  },
+  {
+   "seed": 10096,
+   "level": "L2",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o5",
+   "part": "P04",
+   "region": "center_zone",
+   "stacked_on": null,
+   "yaw_deg": 1,
+   "n_objects": 9,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10099,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 96,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10101,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 94,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10101,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o3",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 97,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10097,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 84,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10097,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o4",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 164,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10097,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o3",
+   "part": "P06",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 95,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10097,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick-from-tray",
+   "arm": "left",
+   "oid": "o2",
+   "part": "P03",
+   "region": "tray",
+   "stacked_on": null,
+   "yaw_deg": 168,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10098,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 88,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10098,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o4",
+   "part": "P02",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 100,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10098,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P05",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 114,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10100,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o2",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 141,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "120-150"
+  },
+  {
+   "seed": 10100,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 104,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10100,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o3",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 103,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10105,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o2",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 102,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10105,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 103,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10104,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 99,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10104,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 155,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10104,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o2",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 118,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10104,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o3",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 87,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "COLLISION"
+   },
+   "outcome": "reach_pregrasp/COLLISION",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10107,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 101,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10103,
+   "level": "L2",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P05",
+   "region": "center_zone",
+   "stacked_on": null,
+   "yaw_deg": 179,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10103,
+   "level": "L2",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o4",
+   "part": "P02",
+   "region": "center_zone",
+   "stacked_on": null,
+   "yaw_deg": 90,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10103,
+   "level": "L2",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o5",
+   "part": "P05",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 1,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10106,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 80,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10106,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o4",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 82,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10106,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 96,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10109,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 86,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10108,
+   "level": "L2",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o4",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 86,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10108,
+   "level": "L2",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 104,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10110,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o2",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 94,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10110,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 99,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10102,
+   "level": "L2",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P04",
+   "region": "center_zone",
+   "stacked_on": null,
+   "yaw_deg": 180,
+   "n_objects": 10,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "180-210"
+  },
+  {
+   "seed": 10102,
+   "level": "L2",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 88,
+   "n_objects": 10,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10102,
+   "level": "L2",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o6",
+   "part": "P04",
+   "region": "center_zone",
+   "stacked_on": null,
+   "yaw_deg": 179,
+   "n_objects": 10,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10102,
+   "level": "L2",
+   "situation": "pretray",
+   "action": "pick-from-tray",
+   "arm": "left",
+   "oid": "o2",
+   "part": "P02",
+   "region": "tray",
+   "stacked_on": null,
+   "yaw_deg": 14,
+   "n_objects": 10,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10111,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 76,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10111,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 8,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10115,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 92,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10115,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o2",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 75,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10112,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o2",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 58,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "030-060"
+  },
+  {
+   "seed": 10112,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o3",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 85,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10112,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick-from-tray",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "tray",
+   "stacked_on": null,
+   "yaw_deg": 171,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10117,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 21,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10114,
+   "level": "L2",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "center_zone",
+   "stacked_on": null,
+   "yaw_deg": 88,
+   "n_objects": 10,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10114,
+   "level": "L2",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "center_zone",
+   "stacked_on": null,
+   "yaw_deg": 179,
+   "n_objects": 10,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10114,
+   "level": "L2",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o8",
+   "part": "P04",
+   "region": "center_zone",
+   "stacked_on": null,
+   "yaw_deg": 0,
+   "n_objects": 10,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10113,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 82,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10113,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick-from-top",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": "o2",
+   "yaw_deg": 92,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10113,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o2",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 92,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10113,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o3",
+   "part": "P05",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 144,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "120-150"
+  },
+  {
+   "seed": 10118,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o4",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 96,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10118,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 84,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10116,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 13,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10116,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 99,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10116,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o3",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 145,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "120-150"
+  },
+  {
+   "seed": 10121,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o3",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 95,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10119,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o5",
+   "part": "P01",
+   "region": "center_zone",
+   "stacked_on": null,
+   "yaw_deg": 91,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10119,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 90,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10122,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 80,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10120,
+   "level": "L2",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o4",
+   "part": "P01",
+   "region": "center_zone",
+   "stacked_on": null,
+   "yaw_deg": 89,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10120,
+   "level": "L2",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 104,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10125,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 92,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10124,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 87,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10124,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 71,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10128,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o4",
+   "part": "P05",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 61,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10129,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P05",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 8,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10126,
+   "level": "L2",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o3",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 103,
+   "n_objects": 7,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10126,
+   "level": "L2",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 162,
+   "n_objects": 7,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10126,
+   "level": "L2",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o4",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 64,
+   "n_objects": 7,
+   "stages": {
+    "reach_pregrasp": "IK_FAIL"
+   },
+   "outcome": "reach_pregrasp/IK_FAIL",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10123,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o3",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 45,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "030-060"
+  },
+  {
+   "seed": 10123,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 75,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10123,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick-from-top",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": "o2",
+   "yaw_deg": 93,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10123,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o2",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 93,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10127,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P05",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 85,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10127,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P02",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 103,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10127,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick-from-tray",
+   "arm": "left",
+   "oid": "o4",
+   "part": "P02",
+   "region": "tray",
+   "stacked_on": null,
+   "yaw_deg": 7,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10130,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o2",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 78,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10130,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P02",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 91,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10133,
+   "level": "L2",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P05",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 0,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10131,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 78,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10131,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 149,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "120-150"
+  },
+  {
+   "seed": 10132,
+   "level": "L2",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 4,
+   "n_objects": 7,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10132,
+   "level": "L2",
+   "situation": "pretray",
+   "action": "pick-from-tray",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "tray",
+   "stacked_on": null,
+   "yaw_deg": 179,
+   "n_objects": 7,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10137,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 81,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10137,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 25,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10136,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 78,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10136,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P05",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 123,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "120-150"
+  },
+  {
+   "seed": 10135,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P05",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 32,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "030-060"
+  },
+  {
+   "seed": 10135,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P02",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 95,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10134,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 99,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10134,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o2",
+   "part": "P02",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 89,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10134,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P05",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 117,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10139,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 90,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10139,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P05",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 139,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "120-150"
+  },
+  {
+   "seed": 10141,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 100,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10142,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 79,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10140,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 99,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10140,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 1,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10140,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o4",
+   "part": "P01",
+   "region": "center_zone",
+   "stacked_on": null,
+   "yaw_deg": 94,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "IK_FAIL"
+   },
+   "outcome": "reach_pregrasp/IK_FAIL",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10143,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 103,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10143,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick-from-top",
+   "arm": "right",
+   "oid": "o2",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": "o3",
+   "yaw_deg": 84,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10145,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 94,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10145,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o2",
+   "part": "P05",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 151,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10138,
+   "level": "L2",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 81,
+   "n_objects": 9,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10138,
+   "level": "L2",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 133,
+   "n_objects": 9,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "120-150"
+  },
+  {
+   "seed": 10138,
+   "level": "L2",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o6",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 91,
+   "n_objects": 9,
+   "stages": {
+    "reach_pregrasp": "COLLISION"
+   },
+   "outcome": "reach_pregrasp/COLLISION",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10148,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o2",
+   "part": "P05",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 12,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10144,
+   "level": "L2",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 101,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10144,
+   "level": "L2",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 180,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "180-210"
+  },
+  {
+   "seed": 10144,
+   "level": "L2",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o6",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 102,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10146,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 84,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10146,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 118,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10146,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o3",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 87,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10146,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o2",
+   "part": "P02",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 102,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10151,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 89,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10151,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 110,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10149,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P05",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 42,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "030-060"
+  },
+  {
+   "seed": 10149,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P02",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 103,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10149,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o4",
+   "part": "P05",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 99,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10149,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o2",
+   "part": "P03",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 99,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10149,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o3",
+   "part": "P06",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 32,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "COLLISION"
+   },
+   "outcome": "reach_pregrasp/COLLISION",
+   "yaw_bucket": "030-060"
+  },
+  {
+   "seed": 10150,
+   "level": "L2",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "center_zone",
+   "stacked_on": null,
+   "yaw_deg": 90,
+   "n_objects": 9,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10150,
+   "level": "L2",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 131,
+   "n_objects": 9,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "120-150"
+  },
+  {
+   "seed": 10150,
+   "level": "L2",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o6",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 93,
+   "n_objects": 9,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10152,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o2",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 102,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10152,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o3",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 114,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10152,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick-from-tray",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "tray",
+   "stacked_on": null,
+   "yaw_deg": 10,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10147,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 150,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10147,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick-from-tray",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "tray",
+   "stacked_on": null,
+   "yaw_deg": 3,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10147,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o4",
+   "part": "P05",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 115,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10147,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o2",
+   "part": "P02",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 104,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10147,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o3",
+   "part": "P05",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 123,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "120-150"
+  },
+  {
+   "seed": 10153,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 79,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10153,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick-from-top",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P05",
+   "region": "right_zone",
+   "stacked_on": "o2",
+   "yaw_deg": 93,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10153,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o2",
+   "part": "P03",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 93,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "COLLISION"
+   },
+   "outcome": "reach_pregrasp/COLLISION",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10154,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "center_zone",
+   "stacked_on": null,
+   "yaw_deg": 89,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10154,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 0,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10154,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o5",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 99,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10154,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o2",
+   "part": "P02",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 99,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10157,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 89,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10157,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick-from-tray",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "tray",
+   "stacked_on": null,
+   "yaw_deg": 145,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "120-150"
+  },
+  {
+   "seed": 10157,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o3",
+   "part": "P05",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 148,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "120-150"
+  },
+  {
+   "seed": 10155,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 104,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10155,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P05",
+   "region": "center_zone",
+   "stacked_on": null,
+   "yaw_deg": 1,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10155,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o4",
+   "part": "P05",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 179,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10160,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 149,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "IK_FAIL"
+   },
+   "outcome": "reach_pregrasp/IK_FAIL",
+   "yaw_bucket": "120-150"
+  },
+  {
+   "seed": 10159,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 102,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10156,
+   "level": "L2",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 90,
+   "n_objects": 7,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10156,
+   "level": "L2",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o3",
+   "part": "P02",
+   "region": "center_zone",
+   "stacked_on": null,
+   "yaw_deg": 89,
+   "n_objects": 7,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10156,
+   "level": "L2",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P05",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 179,
+   "n_objects": 7,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10161,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P05",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 88,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10163,
+   "level": "L2",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P04",
+   "region": "center_zone",
+   "stacked_on": null,
+   "yaw_deg": 179,
+   "n_objects": 9,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10163,
+   "level": "L2",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o6",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 180,
+   "n_objects": 9,
+   "stages": {
+    "reach_pregrasp": "IK_FAIL"
+   },
+   "outcome": "reach_pregrasp/IK_FAIL",
+   "yaw_bucket": "180-210"
+  },
+  {
+   "seed": 10158,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 102,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10158,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick-from-top",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P05",
+   "region": "right_zone",
+   "stacked_on": "o2",
+   "yaw_deg": 80,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10158,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o3",
+   "part": "P05",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 29,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10158,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o2",
+   "part": "P02",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 80,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10166,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 45,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "030-060"
+  },
+  {
+   "seed": 10162,
+   "level": "L2",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P04",
+   "region": "center_zone",
+   "stacked_on": null,
+   "yaw_deg": 179,
+   "n_objects": 9,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10162,
+   "level": "L2",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 78,
+   "n_objects": 9,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10162,
+   "level": "L2",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o4",
+   "part": "P01",
+   "region": "center_zone",
+   "stacked_on": null,
+   "yaw_deg": 91,
+   "n_objects": 9,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10168,
+   "level": "L2",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P05",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 0,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10164,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 26,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10164,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 83,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10164,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o2",
+   "part": "P03",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 100,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10164,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o3",
+   "part": "P06",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 112,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10165,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 83,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10165,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 52,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "030-060"
+  },
+  {
+   "seed": 10165,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o3",
+   "part": "P05",
+   "region": "center_zone",
+   "stacked_on": null,
+   "yaw_deg": 82,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10169,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o4",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 93,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10169,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 80,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10172,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick-from-tray",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "tray",
+   "stacked_on": null,
+   "yaw_deg": 8,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "COLLISION"
+   },
+   "outcome": "reach_pregrasp/COLLISION",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10173,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 96,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10171,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P05",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 25,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10171,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P02",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 92,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10171,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o2",
+   "part": "P03",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 76,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "COLLISION"
+   },
+   "outcome": "reach_pregrasp/COLLISION",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10167,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 86,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10167,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o5",
+   "part": "P02",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 91,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10167,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick-from-tray",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P05",
+   "region": "tray",
+   "stacked_on": null,
+   "yaw_deg": 127,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "120-150"
+  },
+  {
+   "seed": 10174,
+   "level": "L2",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "center_zone",
+   "stacked_on": null,
+   "yaw_deg": 90,
+   "n_objects": 7,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10174,
+   "level": "L2",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 1,
+   "n_objects": 7,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10175,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 83,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10175,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 114,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10170,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o4",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 99,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10170,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P02",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 93,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10170,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o5",
+   "part": "P05",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 161,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10177,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o3",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 95,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10177,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o2",
+   "part": "P05",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 158,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10178,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o3",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 99,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10178,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o2",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 106,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10179,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P05",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 121,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "120-150"
+  },
+  {
+   "seed": 10179,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P02",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 75,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10179,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o2",
+   "part": "P05",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 132,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "120-150"
+  },
+  {
+   "seed": 10182,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 93,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10180,
+   "level": "L2",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 85,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10180,
+   "level": "L2",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 179,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10180,
+   "level": "L2",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o5",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 179,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10181,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 91,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10181,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o3",
+   "part": "P02",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 105,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10181,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P05",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 109,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10184,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 75,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10176,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 78,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10176,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 98,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10176,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o3",
+   "part": "P05",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 90,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10176,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o2",
+   "part": "P02",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 96,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10185,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 104,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10185,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 19,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10186,
+   "level": "L2",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "center_zone",
+   "stacked_on": null,
+   "yaw_deg": 89,
+   "n_objects": 7,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10186,
+   "level": "L2",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P05",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 0,
+   "n_objects": 7,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10187,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o2",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 90,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10187,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 65,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10188,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 87,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10188,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 140,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "120-150"
+  },
+  {
+   "seed": 10183,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 94,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10183,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick-from-top",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": "o3",
+   "yaw_deg": 92,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10183,
+   "level": "L1",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o2",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 75,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10190,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 86,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10193,
+   "level": "L2",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P04",
+   "region": "center_zone",
+   "stacked_on": null,
+   "yaw_deg": 180,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "180-210"
+  },
+  {
+   "seed": 10191,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o3",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 101,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10191,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 86,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10191,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o4",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 78,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "IK_FAIL"
+   },
+   "outcome": "reach_pregrasp/IK_FAIL",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10192,
+   "level": "L2",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "center_zone",
+   "stacked_on": null,
+   "yaw_deg": 91,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10192,
+   "level": "L2",
+   "situation": "pretray",
+   "action": "pick-from-tray",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P05",
+   "region": "tray",
+   "stacked_on": null,
+   "yaw_deg": 114,
+   "n_objects": 8,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10189,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P02",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 91,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10189,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P05",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 167,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10189,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o4",
+   "part": "P02",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 86,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10194,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 95,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10194,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 161,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10194,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o4",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 72,
+   "n_objects": 6,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10195,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 178,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10195,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 86,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10195,
+   "level": "L1",
+   "situation": "standard",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o4",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 101,
+   "n_objects": 5,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10196,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 93,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10196,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o3",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 14,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10196,
+   "level": "L1",
+   "situation": "missing",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 16,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10197,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o1",
+   "part": "P04",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 9,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "000-030"
+  },
+  {
+   "seed": 10197,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick-from-tray",
+   "arm": "right",
+   "oid": "o0",
+   "part": "P01",
+   "region": "tray",
+   "stacked_on": null,
+   "yaw_deg": 173,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10197,
+   "level": "L1",
+   "situation": "pretray",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o3",
+   "part": "P06",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 178,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10199,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o0",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 77,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10199,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 162,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10199,
+   "level": "L1",
+   "situation": "reach",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o2",
+   "part": "P02",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 103,
+   "n_objects": 4,
+   "stages": {
+    "reach_pregrasp": "COLLISION"
+   },
+   "outcome": "reach_pregrasp/COLLISION",
+   "yaw_bucket": "090-120"
+  },
+  {
+   "seed": 10198,
+   "level": "L2",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "left",
+   "oid": "o6",
+   "part": "P01",
+   "region": "left_zone",
+   "stacked_on": null,
+   "yaw_deg": 89,
+   "n_objects": 9,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "060-090"
+  },
+  {
+   "seed": 10198,
+   "level": "L2",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o1",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 179,
+   "n_objects": 9,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "OK"
+   },
+   "outcome": "OK",
+   "yaw_bucket": "150-180"
+  },
+  {
+   "seed": 10198,
+   "level": "L2",
+   "situation": "stacked",
+   "action": "pick",
+   "arm": "right",
+   "oid": "o5",
+   "part": "P04",
+   "region": "right_zone",
+   "stacked_on": null,
+   "yaw_deg": 179,
+   "n_objects": 9,
+   "stages": {
+    "reach_pregrasp": "OK",
+    "grasp_lift": "GRASP_SLIP"
+   },
+   "outcome": "grasp_lift/GRASP_SLIP",
+   "yaw_bucket": "150-180"
+  }
+ ]
+}
