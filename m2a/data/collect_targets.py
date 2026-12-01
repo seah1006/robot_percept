@@ -3,7 +3,7 @@ import argparse
 from collections import Counter
 import json
 from pathlib import Path
-from time import sleep
+from time import sleep, perf_counter
 import numpy as np
 from .auto_demo import prepare
 from .ee_target import ACTION_ENCODING, GATE_MODES, apply_target
@@ -55,6 +55,7 @@ def main():
     p.add_argument('source',type=Path);p.add_argument('dest',type=Path)
     p.add_argument('--part',required=True,choices=TASKS);p.add_argument('--grasp-mode',required=True,choices=GATE_MODES)
     p.add_argument('--resume',action='store_true')
+    p.add_argument('--budget',type=float,default=float('inf'))
     p.add_argument('--count',type=int,default=100);p.add_argument('--commit',required=True)
     a=p.parse_args(); a.dest.mkdir(parents=True,exist_ok=True); env=G1ManipEnv(); counts=Counter()
     done=set()
@@ -75,6 +76,7 @@ def main():
                 try: row=json.loads(line)
                 except json.JSONDecodeError: continue
                 if not row['ok']: done.add(row['seed'])
+    started=perf_counter()
     try:
         if counts[None]>=a.count: return
         with log_path.open('a' if a.resume else 'x',buffering=1) as log:
@@ -88,6 +90,7 @@ def main():
                     if case[3]!=m['scene_digest']: raise ValueError('scene digest mismatch')
                     yield case,base
                 for seed in range(5000):
+                    if perf_counter()-started>=a.budget: return
                     if seed in old or seed in done: continue
                     try: case=case_for(seed,'train')
                     except ValueError: continue
@@ -96,6 +99,7 @@ def main():
                     if not result['ok'] or not rows: continue
                     yield case,recover_targets(np.stack([r[STATE] for r in rows]),np.stack([r['action'] for r in rows]))
             for case,base in plans():
+                if perf_counter()-started>=a.budget: break
                 spec,oid,arm,digest,part=case; seed=spec['seed']
                 for variant,action in candidates(base):
                     _,result=execute(env,case,action,a.grasp_mode)

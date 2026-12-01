@@ -56,6 +56,8 @@ def dataset_stats(root, cache, manifest):
 
 def run(a):
     import torch
+    from .lab_integrity import sha, source_state
+    gate_sha = sha(a.gate_marker) if a.gate_marker else None
     from torch.utils.data import default_collate
     torch.set_num_threads(2)
     torch.manual_seed(41)
@@ -66,6 +68,7 @@ def run(a):
     manifest_path = a.root/'meta'/'m2a_arms.json'
     manifest = json.loads(manifest_path.read_text())
     identity = sha256(manifest_path.read_bytes() + (a.root/'meta'/'info.json').read_bytes() + a.policy.encode()).hexdigest()
+    if gate_sha is not None: identity = sha256((identity + gate_sha).encode()).hexdigest()
     encodings = {r.get('action_encoding') for r in manifest}
     if len(encodings)!=1: raise ValueError('mixed dataset action encoding')
     encoding=next(iter(encodings))
@@ -177,7 +180,7 @@ def run(a):
     policy_path = a.output/'policy'
     model.save_pretrained(policy_path); pre.save_pretrained(policy_path); post.save_pretrained(policy_path)
     torch.save({k:{n:torch.as_tensor(v) for n,v in d.items()} for k,d in stats.items()},policy_path/'m2a_stats.pt')
-    (policy_path/'m2a_run.json').write_text(json.dumps(dict(action_encoding=encoding,grasp_mode=grasp_mode,identity=identity)))
+    (policy_path/'m2a_run.json').write_text(json.dumps(dict(action_encoding=encoding,grasp_mode=grasp_mode,identity=identity,steps=len(losses),batch=a.batch,chunk=a.chunk,completed=len(losses)==a.steps,gate_sha256=gate_sha,source=source_state(Path.cwd()))))
     emit(event='summary',steps=len(losses),first_loss=losses[0],last_loss=losses[-1],
          first10_mean=statistics.mean(losses[:10]),last10_mean=statistics.mean(losses[-10:]),
          step_median_s=statistics.median(compute),elapsed_s=perf_counter()-t0,
@@ -192,6 +195,7 @@ def main():
     p.add_argument('--steps',type=int,default=100); p.add_argument('--budget',type=float,default=240)
     p.add_argument('--require-absolute',action='store_true')
     p.add_argument('--resume',action='store_true')
+    p.add_argument('--gate-marker',type=Path)
     p.add_argument("--cache",type=Path)
     p.add_argument("--episodes",type=int)
     p.add_argument("--min-available-gib",type=int,default=0)

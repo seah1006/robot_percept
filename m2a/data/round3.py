@@ -154,6 +154,8 @@ def main():
     p.add_argument('--grasp-mode',required=True,choices=('P-gate','P-gate-strict'))
     p.add_argument('--count', type=int, default=100)
     p.add_argument('--commit', default=None)
+    p.add_argument('--resume', action='store_true')
+    p.add_argument('--budget', type=float, default=float('inf'))
     p.add_argument('--start', type=int, default=0)
     p.add_argument('--end', type=int, default=4999)
     a = p.parse_args()
@@ -162,9 +164,25 @@ def main():
     a.output.mkdir(parents=True, exist_ok=True)
     env = G1ManipEnv()
     counts = Counter()
+    done = set()
+    if a.resume:
+        for path in a.output.glob('*.npz'):
+            with np.load(path, allow_pickle=False) as ep:
+                m = json.loads(ep['metadata'].item())
+            if m['target_part'] == int(a.part[1:]):
+                done.add(m['scene_seed']); counts[None] += 1
+        for path in a.output.glob(f'attempts_{a.part}_*.jsonl'):
+            for line in path.read_text().splitlines():
+                try:
+                    row=json.loads(line)
+                    if not row['ok']: done.add(row['seed'])
+                except json.JSONDecodeError: pass
+    started = perf_counter()
     try:
-        with (a.output/f'attempts_{a.part}_{a.start}_{a.end}.jsonl').open('x', buffering=1) as log:
+        with (a.output/f'attempts_{a.part}_{a.start}_{a.end}.jsonl').open('a' if a.resume else 'x', buffering=1) as log:
             for seed in range(a.start, a.end+1):
+                if counts[None] >= a.count or perf_counter()-started >= a.budget: break
+                if seed in done: continue
                 try: case = case_for(seed, 'train')
                 except ValueError: continue
                 if case is None or case[4] != a.part: continue
