@@ -93,6 +93,8 @@ def main():
             q.add_argument('--part',choices=TASKS,action='append');q.add_argument('--count',type=int,default=10)
             q.add_argument('--grasp-mode',choices=GATE_MODES,required=True)
     a=p.parse_args()
+    if a.cmd=='gate' and (a.source.parents[1]/'reload_after_collect.json').exists():
+        raise SystemExit('F5_RELOAD_REQUIRED: collection finished; restart pipeline with patched driver')
     if a.cmd=='migrate': migrate(a.source,a.dest)
     elif a.count<10: p.error('at least 10 expert successes per part')
     elif not gate(a.source,a.dest,a.part or list(TASKS),a.count,a.grasp_mode): raise SystemExit(2)

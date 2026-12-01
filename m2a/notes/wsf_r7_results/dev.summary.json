@@ -1,0 +1,434 @@
+{
+  "overall": {
+    "n": 80,
+    "methods": {
+      "IK": {
+        "success": 64,
+        "wilson95": [
+          0.6995375627182917,
+          0.8729715595603921
+        ],
+        "failure_types": {
+          "GRASP_SLIP": 15,
+          "IK_FAIL": 1
+        },
+        "bridge_ms_p50_p95": null,
+        "bridge_samples": 0
+      },
+      "ACT": {
+        "success": 0,
+        "wilson95": [
+          0,
+          0.0458181295355271
+        ],
+        "failure_types": {
+          "TIMEOUT": 7,
+          "GRASP_SLIP": 72,
+          "WRONG_OBJECT": 1
+        },
+        "bridge_ms_p50_p95": [
+          28.501298000264796,
+          51.93638689916042
+        ],
+        "bridge_samples": 1680
+      },
+      "SmolVLA": {
+        "success": 0,
+        "wilson95": [
+          0,
+          0.0458181295355271
+        ],
+        "failure_types": {
+          "GRASP_SLIP": 24,
+          "IK_FAIL": 27,
+          "TIMEOUT": 29
+        },
+        "bridge_ms_p50_p95": [
+          621.3735154988171,
+          803.5830312503094
+        ],
+        "bridge_samples": 1680
+      }
+    },
+    "paired": {
+      "ACT-IK": {
+        "diff": -0.8,
+        "bootstrap95": [
+          -0.8875,
+          -0.7125
+        ],
+        "only_base": 64,
+        "only_model": 0,
+        "conclusion": "차이 입증"
+      },
+      "SmolVLA-IK": {
+        "diff": -0.8,
+        "bootstrap95": [
+          -0.8875,
+          -0.7125
+        ],
+        "only_base": 64,
+        "only_model": 0,
+        "conclusion": "차이 입증"
+      },
+      "SmolVLA-ACT": {
+        "diff": 0.0,
+        "bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "only_base": 0,
+        "only_model": 0,
+        "conclusion": "차이 입증 안 됨"
+      }
+    }
+  },
+  "P06": {
+    "n": 20,
+    "methods": {
+      "IK": {
+        "success": 18,
+        "wilson95": [
+          0.6989663547715128,
+          0.9721335187862319
+        ],
+        "failure_types": {
+          "GRASP_SLIP": 2
+        },
+        "bridge_ms_p50_p95": null,
+        "bridge_samples": 0
+      },
+      "ACT": {
+        "success": 0,
+        "wilson95": [
+          0,
+          0.16112515805281938
+        ],
+        "failure_types": {
+          "GRASP_SLIP": 17,
+          "TIMEOUT": 3
+        },
+        "bridge_ms_p50_p95": [
+          29.73796700098319,
+          53.25055719977172
+        ],
+        "bridge_samples": 420
+      },
+      "SmolVLA": {
+        "success": 0,
+        "wilson95": [
+          0,
+          0.16112515805281938
+        ],
+        "failure_types": {
+          "IK_FAIL": 12,
+          "GRASP_SLIP": 3,
+          "TIMEOUT": 5
+        },
+        "bridge_ms_p50_p95": [
+          637.7037055008259,
+          810.2460771496226
+        ],
+        "bridge_samples": 420
+      }
+    },
+    "paired": {
+      "ACT-IK": {
+        "diff": -0.9,
+        "bootstrap95": [
+          -1.0,
+          -0.75
+        ],
+        "only_base": 18,
+        "only_model": 0,
+        "conclusion": "차이 입증"
+      },
+      "SmolVLA-IK": {
+        "diff": -0.9,
+        "bootstrap95": [
+          -1.0,
+          -0.75
+        ],
+        "only_base": 18,
+        "only_model": 0,
+        "conclusion": "차이 입증"
+      },
+      "SmolVLA-ACT": {
+        "diff": 0.0,
+        "bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "only_base": 0,
+        "only_model": 0,
+        "conclusion": "차이 입증 안 됨"
+      }
+    }
+  },
+  "P03": {
+    "n": 20,
+    "methods": {
+      "IK": {
+        "success": 16,
+        "wilson95": [
+          0.5839825677481064,
+          0.919342337420202
+        ],
+        "failure_types": {
+          "GRASP_SLIP": 4
+        },
+        "bridge_ms_p50_p95": null,
+        "bridge_samples": 0
+      },
+      "ACT": {
+        "success": 0,
+        "wilson95": [
+          0,
+          0.16112515805281938
+        ],
+        "failure_types": {
+          "GRASP_SLIP": 19,
+          "TIMEOUT": 1
+        },
+        "bridge_ms_p50_p95": [
+          27.481844001158606,
+          47.96562835008443
+        ],
+        "bridge_samples": 420
+      },
+      "SmolVLA": {
+        "success": 0,
+        "wilson95": [
+          0,
+          0.16112515805281938
+        ],
+        "failure_types": {
+          "TIMEOUT": 12,
+          "GRASP_SLIP": 7,
+          "IK_FAIL": 1
+        },
+        "bridge_ms_p50_p95": [
+          577.4964504998934,
+          751.5056808498229
+        ],
+        "bridge_samples": 420
+      }
+    },
+    "paired": {
+      "ACT-IK": {
+        "diff": -0.8,
+        "bootstrap95": [
+          -0.95,
+          -0.6
+        ],
+        "only_base": 16,
+        "only_model": 0,
+        "conclusion": "차이 입증"
+      },
+      "SmolVLA-IK": {
+        "diff": -0.8,
+        "bootstrap95": [
+          -0.95,
+          -0.6
+        ],
+        "only_base": 16,
+        "only_model": 0,
+        "conclusion": "차이 입증"
+      },
+      "SmolVLA-ACT": {
+        "diff": 0.0,
+        "bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "only_base": 0,
+        "only_model": 0,
+        "conclusion": "차이 입증 안 됨"
+      }
+    }
+  },
+  "P05": {
+    "n": 20,
+    "methods": {
+      "IK": {
+        "success": 11,
+        "wilson95": [
+          0.34208534245034233,
+          0.7418021417443759
+        ],
+        "failure_types": {
+          "GRASP_SLIP": 8,
+          "IK_FAIL": 1
+        },
+        "bridge_ms_p50_p95": null,
+        "bridge_samples": 0
+      },
+      "ACT": {
+        "success": 0,
+        "wilson95": [
+          0,
+          0.16112515805281938
+        ],
+        "failure_types": {
+          "TIMEOUT": 2,
+          "GRASP_SLIP": 17,
+          "WRONG_OBJECT": 1
+        },
+        "bridge_ms_p50_p95": [
+          29.39313349997974,
+          59.33807040046302
+        ],
+        "bridge_samples": 420
+      },
+      "SmolVLA": {
+        "success": 0,
+        "wilson95": [
+          0,
+          0.16112515805281938
+        ],
+        "failure_types": {
+          "GRASP_SLIP": 6,
+          "TIMEOUT": 8,
+          "IK_FAIL": 6
+        },
+        "bridge_ms_p50_p95": [
+          643.468121499609,
+          823.9256895987635
+        ],
+        "bridge_samples": 420
+      }
+    },
+    "paired": {
+      "ACT-IK": {
+        "diff": -0.55,
+        "bootstrap95": [
+          -0.75,
+          -0.35
+        ],
+        "only_base": 11,
+        "only_model": 0,
+        "conclusion": "차이 입증"
+      },
+      "SmolVLA-IK": {
+        "diff": -0.55,
+        "bootstrap95": [
+          -0.75,
+          -0.35
+        ],
+        "only_base": 11,
+        "only_model": 0,
+        "conclusion": "차이 입증"
+      },
+      "SmolVLA-ACT": {
+        "diff": 0.0,
+        "bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "only_base": 0,
+        "only_model": 0,
+        "conclusion": "차이 입증 안 됨"
+      }
+    }
+  },
+  "P04": {
+    "n": 20,
+    "methods": {
+      "IK": {
+        "success": 19,
+        "wilson95": [
+          0.763868806553258,
+          0.9911185511992047
+        ],
+        "failure_types": {
+          "GRASP_SLIP": 1
+        },
+        "bridge_ms_p50_p95": null,
+        "bridge_samples": 0
+      },
+      "ACT": {
+        "success": 0,
+        "wilson95": [
+          0,
+          0.16112515805281938
+        ],
+        "failure_types": {
+          "GRASP_SLIP": 19,
+          "TIMEOUT": 1
+        },
+        "bridge_ms_p50_p95": [
+          27.999971499411913,
+          48.32187755118863
+        ],
+        "bridge_samples": 420
+      },
+      "SmolVLA": {
+        "success": 0,
+        "wilson95": [
+          0,
+          0.16112515805281938
+        ],
+        "failure_types": {
+          "IK_FAIL": 8,
+          "TIMEOUT": 4,
+          "GRASP_SLIP": 8
+        },
+        "bridge_ms_p50_p95": [
+          607.3200624996389,
+          787.0220923484338
+        ],
+        "bridge_samples": 420
+      }
+    },
+    "paired": {
+      "ACT-IK": {
+        "diff": -0.95,
+        "bootstrap95": [
+          -1.0,
+          -0.85
+        ],
+        "only_base": 19,
+        "only_model": 0,
+        "conclusion": "차이 입증"
+      },
+      "SmolVLA-IK": {
+        "diff": -0.95,
+        "bootstrap95": [
+          -1.0,
+          -0.85
+        ],
+        "only_base": 19,
+        "only_model": 0,
+        "conclusion": "차이 입증"
+      },
+      "SmolVLA-ACT": {
+        "diff": 0.0,
+        "bootstrap95": [
+          0.0,
+          0.0
+        ],
+        "only_base": 0,
+        "only_model": 0,
+        "conclusion": "차이 입증 안 됨"
+      }
+    }
+  },
+  "target_selection_first_weld": {
+    "SmolVLA_baseline_probe": {
+      "none": 9
+    },
+    "SmolVLA_language_only": {
+      "none": 9
+    },
+    "SmolVLA_conflicting_language": {
+      "none": 9
+    },
+    "SmolVLA_conflicting_mask": {
+      "none": 9
+    }
+  },
+  "scene_failures": [],
+  "expected_paired_scenes": 80,
+  "missing_paired_scenes": 0,
+  "probe_retry_policy": "2 attempts; retry without probes after timeout/error; failed scenes excluded and explicitly listed"
+}

@@ -1,6 +1,8 @@
 """10 Hz episode bridge: sim-side NPZ, then local LeRobot v3 in m2a_lerobot."""
 from __future__ import annotations
 import argparse
+from contextlib import contextmanager
+import fcntl
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -82,7 +84,20 @@ def dataset_class():
     return LeRobotDataset
 
 
-def convert(spool, root, limit=None):
+@contextmanager
+def episode_measurement_lock(enabled):
+    if not enabled:
+        yield
+        return
+    with open('/tmp/rp_measure.lock', 'a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(lock, fcntl.LOCK_UN)
+
+
+def convert(spool, root, limit=None, measure_lock=False):
     ds_type = dataset_class()
     attempts = sorted(Path(spool).glob('*.npz'))[:limit]
     if not attempts:
@@ -95,7 +110,7 @@ def convert(spool, root, limit=None):
     episode_arms = []
     try:
         for path in attempts:
-            with np.load(path,allow_pickle=False) as ep:
+            with episode_measurement_lock(measure_lock), np.load(path,allow_pickle=False) as ep:
                 meta = json.loads(ep['metadata'].item())
                 if meta.get('action_encoding') != encoding: raise ValueError('mixed action semantics')
                 cols = {k:ep[k] for k in (WRIST,MASK,STATE,'action')}
@@ -129,8 +144,9 @@ def main():
     p.add_argument('spool',type=Path)
     p.add_argument('root',type=Path)
     p.add_argument('--limit',type=int)
+    p.add_argument('--measure-lock-per-episode',action='store_true')
     a = p.parse_args()
-    convert(a.spool,a.root,a.limit)
+    convert(a.spool,a.root,a.limit,a.measure_lock_per_episode)
 
 
 if __name__ == '__main__':

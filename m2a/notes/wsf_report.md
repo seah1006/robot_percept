@@ -145,3 +145,144 @@ act: 전체 데이터 체크포인트 완료치 없음.
 - CPU 회귀: `pytest tests/m2a -q` 154 passed, 2 skipped (`robot_percept`, `~/m2a_data/logs/f4_tests.log`). 캐시 왕복·손상 감지·스트리밍 검사 2 passed (`m2a_lerobot`, `~/m2a_data/logs/f4_tests_cache.log`); 후자는 PyArrow가 없는 `robot_percept`에서 스킵된다.
 - 전체 캐시·훈련 및 dev 평가 진행 상태는 아래에 기록한다. IK/ACT/SmolVLA 쌍체 Wilson 95%, 차이의 쌍체 부트스트랩 95%, 언어↔마스크 충돌 첫 파지 표와 추론 지연은 전체 dev 원자료가 생성되기 전에는 미실측이다. 예정 경로: `~/m2a_data/f3/absolute/f4_dev/dev.summary.json`.
 - SmolVLA 체크포인트 재개 스모크: `resume_step=8`, 새 최적화 step 없이 재개·재저장 완료. 최대 RSS 5,659,888 KiB (약 5.40 GiB), wall 39.45초. 원자료 `~/m2a_data/logs/f4_pilot_smolvla_20261128T005812_0.{log,time}`. 최초 기동과 재개 RSS를 별도로 비교해야 한다.
+
+## 7라운드(연구실 PC) - F5 재생성·CUDA 학습 파이프라인 (2026-12-01, 진행 중)
+
+### 구현·고정 조건
+- 실제 HEAD `ef486e0b6ffb31880dfe0a3294ef5391c14a528f`(R7 명세 추가); `git diff dcfbc07 -- m2a/sim`은 비어 있음. 시작 때 dcfbc07와 스킬 코드 동일성 검증. A7 코드는 병합하지 않음.
+- `m2a/data/pipeline_lab.{py,sh}`: 단계별 collect/gate/convert/cache/gallery_data/gallery/train_smolvla/train_act/eval 및 cpu/all 재개 CLI. 각 산출 마커·실행 로그에 commit/config/driver SHA256 기록. 루트 .gitignore의 data/ 때문에 신규 파일은 메인 병합 시 `git add -f` 필요. 커밋·설치 없음.
+- R3와 같은 오른팔, P-gate(**GT 보조 weld 파지 근사**), GT 투영 마스크, 10Hz, train0~4999, dev10000~10199. P03/04/05/06 원본 전문가 각100개, P04/05/06 절대 EE 복원, P03은 기존 고정 후보의 10Hz 절대서보 재수집. 부품별 최초10개 개루프 재생≥8/10 및 전체400개 확인 전 학습 차단. test 미사용.
+- round3/collect_targets에 resume/budget 추가. 기존 CLI 기본 budget은 무한으로 호환 유지; 드라이버는230초 청크(임의 지정, 락5분 규칙용), CPU/GPU 측정은 timeout285초. 변환은 recorder의 `--measure-lock-per-episode`로 에피소드별 락. 캐시는 기존 streaming/mmap 사용.
+- 단일 systemd 유닛 수집 MemoryMax6G, CPUQuota300%(임의 지정, A7 공유), BLAS/OMP2 threads; 훈련 직전에 같은 유닛 MemoryMax7G로 변경. 수집·훈련 동시 실행 없음. GPU 학습은 GPU 전용 락,240초 budget 체크포인트 반복. F4 fp32 설정 그대로: SmolVLA b1/chunk50/1200step/vision freeze/expert only; ACT b4/chunk20/3500step. VRAM·step 시간은 학습 JSONL, RSS는 time -v. 추가 step 실험 없음.
+- dev 각 부품20개 총80장면, 같은 장면의 IK/ACT/SmolVLA. 한 장면씩 락을 취득하고 최종 eval_f3.summarize로 Wilson95%, 쌍체 bootstrap10000회(seed41,기존R3), 첫 weld의 언어/마스크 대상 선택과 추론 지연 합산. 첫4장면/부품에 언어/마스크 탐색 대조.
+
+### 실측 진행·환경 장애
+- 초기 신규 드라이버 안전성 테스트3 passed(0.06초), compileall 및 git diff --check 성공. 전체 pytest 미실시.
+- 10:35 KST 원본 P03 시연6개 저장 확인(예 seed106/123,81프레임). 최종 절대 시연이나 재생 성공률이 아니다.
+- 이후 WSL I/O 실패로 첫 보고서 append도 실패. 부모 확인 원인은 **Windows C: 용량0**, WSL 디스크를 D:로 이동해 복구. F5 메모리초과가 원인이라고 주장하지 않는다. 부모가 모든 m2a 유닛 중지 확인 후 재개 요청. 복구 후 기존6개 NPZ가 남아 있음을 확인했고, 재개 시 모든 저장 NPZ 배열을 실제 로드(CRC 포함)하여 shape/finite/right/train/P-gate를 검증하도록 보강했다.
+- 설치 로그 DONE 및 메인이 SmolVLA revision `5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6`, SmolVLM2-500M-Video-Instruct 캐시 준비 완료 통보. 고정revision snapshot 디렉터리 확인. `/usr/lib/wsl/lib` PATH/LD_LIBRARY_PATH 반영.
+- 수집/게이트/변환/캐시/갤러리/각 학습/dev는 아직 완료 수치 없음. 집PC400ep/31903프레임과의 최종 비교는 생성 후 갱신해야 한다.
+
+| 부품 | 집PC R3 절대 저장/시도 | 연구실PC 최종 절대 저장/시도 | 집PC 게이트 | 연구실PC 게이트 |
+|---|---:|---|---:|---|
+| P03 |100/104|진행 중|10/10|미실측|
+| P04 |100/112|미실측|10/10|미실측|
+| P05 |100/123|미실측|9/10|미실측|
+| P06 |100/107|미실측|10/10|미실측|
+
+원자료 `~/m2a_data/f5/{raw,absolute,spool,logs,lerobot,frame_cache,smolvla,act,dev}`. 갤러리 `~/m2a_data/percept_v2/train_dinov2_gallery.npz` 예정. 단계 완료는 journal의 `### STAGE DONE`과 `~/m2a_data/f5/<stage>.json` 참조. 부모에게 단계별 상태와 장애/복구를 알렸고, 자식10분 제한 뒤 실행 유닛은 계속 유지한다.
+
+### 재개 명령
+실행 중인 F5 유닛이 없을 때만 실행. `all` 대신 collect/gate/convert/cache/gallery_data/gallery/train_smolvla/train_act/eval로 단일 단계 재개도 가능.
+```bash
+systemctl --user status m2a-f5-resume --no-pager
+journalctl --user -u m2a-f5-resume -n 40 --no-pager
+systemd-run --user --unit=m2a-f5-resume -p MemoryMax=6G -p CPUQuota=300% \
+  -p WorkingDirectory=/home/user/work/rp_m2a_f5 \
+  --setenv=M2A_F5_UNIT=m2a-f5-resume.service \
+  bash /home/user/work/rp_m2a_f5/m2a/data/pipeline_lab.sh all
+```
+중단된 변환의 `lerobot.building`은 자동 삭제하지 않는다. 원자료 검사 후 임시 변환본만 다른 이름으로 옮기고 convert 재실행. 학습 체크포인트는 --resume 자동 적용. 저장된 NPZ 재사용, .tmp는 완료 시연으로 세지 않는다.
+
+
+### 복구 후 무결성 실측 (10:50 KST)
+- 기존6개 중5개 배열/CRC 정상. `raw/P03/00123.npz`는 디스크용량 소진 시점 손상(zip이 아닌 data)으로 판명되어 `quarantine/raw/P03/00123.npz`로 옮겨 원본 보존. 무결성 로그 `resume_integrity.json`에 오류·경로 기록. `allow_pickle=True`로 우회하지 않음.
+- resume 시 성공 로그만 있고 실제 NPZ가 없거나 격리된 경우 해당 시드를 재수집하도록 round3를 보강했다. 정상5개는 그대로 재사용.
+- 10:49:54 재개 `m2a-f5-resume.service`: 무결성 단계 완료, measure 락 대기 후 수집 계속. 신규 테스트는 손상격리·정상원본보존까지 추가하여 **4 passed**(0.19초), git diff --check 성공.
+### 최종 인계 시점 (10:52:09 KST)
+- `m2a-f5-resume.service` active/running, MemoryCurrent631042048B(약602MiB), MemoryMax6442450944B(6GiB).
+- P03 원본 시연21개, 손상 격리했던 seed123은 정상 파일로 재수집 확인. 최종 절대시연·재생 게이트·변환·학습·평가는 계속 미완료이며 수치가 없다.
+- 현재 all 유닛은 끄지 않고 유지한다. 부모가 `### STAGE DONE collect`, `gate`, `convert`, `train_smolvla`, `train_act`, `eval` 마커를 확인해 단계별 알림 및 최종 표를 보완해야 한다. 자식10분 제한 시 재개 명령은 위 절에 기재.
+
+### V-F5 독립 검증 후 보강 (2026-12-01 11시)
+1. provenance에 HEAD 외 dirty/git status, 추적 diff SHA256, 수정 추적파일 및 data Python 모듈별 SHA256 추가(`lab_integrity.py`).
+2. 학습 완료는 로그 문자열이 아니라 policy/m2a_run.json의 steps/batch/chunk/completed, gate.json SHA256 일치, 게이트 마커 이후 mtime으로 판정. 학습 identity에도 gate SHA를 넣어 오래된 데이터 체크포인트를 거부. gate 인자 없는 기존 CLI 체크포인트 identity는 유지.
+3. gate.json은 절대파일 목록(path/size/mtime_ns)의 SHA256 및 부품별 summary SHA256을 보관. require_gate는 목록 재계산, 각100개, spool 정확400개/경로 일치/깨진 symlink 거부, 각10회·성공8 이상을 재검증. 부분 게이트 summary는 데이터 목록 binding이 같은 경우만 재사용. 기존 LeRobot 결과도 convert.json의 gate SHA가 다르면 자동 재사용하지 않음. 이 목록 해시는 파일 내용 전체의 암호학적 무결성 인증은 아니며 일반적인 수정/교체를 검출하는 출처 연결이다.
+4. dev는 장면당 최대2회, 두번째에는 프로브 생략. timeout124/정책실패를 scene_failures.jsonl에 기록하고 다음 장면 계속. 전체 summary에 missing_paired_scenes/failed scenes와 프로브 생략 정책 명시. 중단된 부분 JSONL은 별도 이름으로 보존해 성공률 분모에 섞지 않음.
+5. M2A_F5_UNIT 누락 시 학습 전 RuntimeError로 중단. 긴 학습만 GPU 전용 락(공통규칙 예외), 측정/평가는 measure→GPU.
+6. CUDA 갤러리 스모크 `m2a-f5-gallery-smoke.service`는 MemoryMax3G, measure→GPU 락으로 실제 DinoSmall(112) 임베딩 및 gallery() 빌더를 실행. 정식 train RGB-D가 아직 없으면 격리된 합성1crop으로 실행하며 production gallery로 사용하지 않음. 결과 `~/m2a_data/f5/gallery_smoke_result.json`, 스크립트 `m2a/notes/wsf_gallery_smoke.{py,sh}`.
+7. validate_existing은 raw/absolute action_encoding, 폴더의 target_part, train case_for의 scene_digest를 검사. RGB/mask 전체 디코딩 대신 npy 헤더만 읽고 state/action finite 검사. 초기 디스크 장애에서 이미 손상 격리한 사실은 앞 절 참조.
+
+**실행 중 수집 유지 및 코드 로딩 확인:** PID2603은 기존 pipeline 함수를 메모리에 로드하고 하위 CLI만 새 프로세스로 실행한다. 수집 동작/프로세스는 변경·중지하지 않았다. 후속 함수는 자동 갱신되지 않으므로 `~/m2a_data/f5/reload_after_collect.json`을 남겼다. 수집 완료 후 첫 replay_f3 gate subprocess는 이 마커를 확인해 **F5_RELOAD_REQUIRED**로 작업 전 중단한다(회귀 테스트 확인). 기존 유닛은 이 안전 경계에서 스스로 종료되므로 구버전 변환/학습으로 진행하지 않는다. 부모는 수집 완료를 확인한 뒤 다음을 실행한다. 현재 수집 중에는 실행하지 않는다.
+```bash
+journalctl --user -u m2a-f5-resume -n 40 --no-pager
+# ### STAGE DONE collect 및 F5_RELOAD_REQUIRED 확인 후, 기존 유닛 inactive/failed일 때만:
+systemd-run --user --unit=m2a-f5-v2 -p MemoryMax=6G -p CPUQuota=300% \
+ -p WorkingDirectory=/home/user/work/rp_m2a_f5 \
+ --setenv=M2A_F5_UNIT=m2a-f5-v2.service \
+ bash /home/user/work/rp_m2a_f5/m2a/data/pipeline_lab.sh all
+```
+새 main은 reload 마커를 제거하고, 저장 시연을 재검증·재사용한 뒤 강화된 후속 단계로 진입한다. 신규/수정 `test_f_lab.py` **13 passed**(0.38초): 출처 해시, stale gate/data, 깨진 symlink, stale checkpoint/config/시각, unit 누락, dev bounded retry, 메타3종 변조, 구버전 안전차단 검증. 전체 pytest 및 실제 학습/dev 수치는 아직 없다. 커밋 없음.
+### 갤러리 스모크 실제 결과 (11:01:34 KST)
+- [blocked] measure→GPU 락 획득 후 `robot_percept_rocm`에서 torch.cuda.is_available() assert 통과. 이후 DinoSmall 생성이 local-only 가중치 누락으로 실패했다. 이는 갤러리 성공이 아니다.
+- 정확한 누락 경로: `~/m2a_data/models/hf/hub/models--facebook--dinov2-small/snapshots/ed25f3a31f01632728cabb09d1542f84ab7b0056/model.safetensors`(config/preprocessor도 필요). `m2a/percept/models.py`는 이 경로를 하드코딩하며 ~/.cache/huggingface를 검색하지 않는다. 메인에게 준비 요청 전달. 소유 밖 코드 수정/설치 없음.
+- 캐시 준비 후 기존 수집 유닛을 중지하지 않고 `systemd-run --user --unit=m2a-f5-gallery-smoke-v2 -p MemoryMax=3G -p CPUQuota=100% bash /home/user/work/rp_m2a_f5/m2a/notes/wsf_gallery_smoke.sh` 실행. 스모크는 락 내에서 격리된 합성1crop 빌더를 검사하며 production 갤러리는 200 train으로 별도 생성한다.
+- 검증 후 최종 상태: `test_f_lab.py`13 passed, compileall/diff --check 성공. 수집 PID2603 유지, 강제 stop/restart 미실행. 미완료 6번(갤러리 전체 로드/빌드)은 캐시 준비에 막혔음을 명시한다.
+### 캐시 준비 후 스모크 재시도 (11:03:17 KST)
+부모가 DINOv2 고정revision 캐시를 준비했다고 통보했고 `m2a-f5-gallery-smoke-v2.service`로 같은 스모크를 재실행했다. 11:03:48 현재 기존 수집의 measure 락 대기 중이며, 모델 로드/빌드 성공으로 아직 보고하지 않는다. 자식10분 제한 이후에도 스모크 유닛은 지속된다. 부모는 `journalctl --user -u m2a-f5-gallery-smoke-v2 -n 40 --no-pager` 및 `~/m2a_data/f5/gallery_smoke_result.json`을 확인해 최종 결과를 보완한다. 캐시 누락 자체는 준비 통보로 해소됐으나 실제 CUDA 갤러리 빌드 판정은 재시도 결과에 따른다.
+### 캐시 285초 timeout 수정 (2026-12-01 12시)
+- 부모가 확인한 v2 실패: cache 로그 `cache_1796095359419737448.log`, 350/400ep·27982/31899프레임 뒤 exit124. 최종 캐시를 공개하지 않은 것은 정상이나, 매번 전체를 재시도하면 같은 지점에서 멈추는 운영 결함이었다.
+- `frame_cache.py`를 **영속 staging + 에피소드 청크 재개**로 변경. `.frame_cache.building/progress.json`에 source signature/선택/예상프레임/완료ep/프레임과 청크별 배열 sampled SHA256 저장. 각25ep(임의 지정:최대5분 락 내 충분한 진행분을 남기기 위한 운영 단위), budget 경계, 마지막ep에서 flush→progress.tmp fsync→atomic replace. 중간 .tmp나 미완료 청크를 완료 처리하지 않는다.
+- 다음 실행은 완료 청크의 shape/dtype, 샘플 SHA, index 경계를 재검증하고 해당 wrist/mask/state/action을 재사용. 기존 순차 Parquet/영상 reader는 prefix를 다시 읽어 cursor만 재정렬하므로 영상 seek의 프레임 정합 문제를 새로 만들지 않는다. prefix의 영상/마스크를 다시 캐시에 쓰지 않는 회귀 테스트 추가.
+- 각 실행 budget220초(임의 지정,검증·저장·종료를 포함한285초 한도에 여유 제공) 후 CacheIncomplete/exit75. 드라이버는75만 재시도하며 매번 measure 락을 해제·재획득한다. 다른 실패는 숨기지 않는다. 락 밖 I/O 예외는 사용하지 않았다. 기존 최종 캐시 형식/version1과 학습 mmap API는 유지한다.
+- 테스트 `m2a_lerobot`에서 `test_f_frame_cache.py + test_f_lab.py` **16 passed(4.05초)**. 중단/재개/완료prefix재사용/최종atomic publish/partial손상검출/원본signature변경거부 포함. compileall·git diff --check 통과. 첫10초 도구 제한 테스트는 중단됐고, 이후 락을 사용한 충분한 시간의 실행으로 다시 확인했다.
+- 이전 v2의350ep 임시 결과는 검증 manifest가 없어 재사용으로 주장하지 않는다. 새 영속 캐시로 재생성한다. 과거 임시 디렉터리를 임의 일괄 삭제하지 않았다.
+- 12:35:50 `m2a-f5-v3.service`를 all로 시작. MemoryMax6G/CPUQuota300%, M2A_F5_UNIT 지정, PATH/LD_LIBRARY_PATH에 /usr/lib/wsl/lib 명시. 같은 유닛이 학습 전7G로 전환한다. 기존 수집/게이트/변환은 재검증·재사용한다. 갤러리는 학습과 독립이므로 all의 순서를 cache→SmolVLA→ACT→gallery_data/gallery→dev로 바꿔, 아직 없는 RGB-D200개 생성 때문에 학습 진입이 지연되지 않게 했다. 모델/데이터/평가 정의 변경 없음.
+```bash
+journalctl --user -u m2a-f5-v3 -n 40 --no-pager
+systemctl --user status m2a-f5-v3 --no-pager
+# 유닛이 없을 때 재개:
+systemd-run --user --unit=m2a-f5-v3 -p MemoryMax=6G -p CPUQuota=300% \
+ -p WorkingDirectory=/home/user/work/rp_m2a_f5 \
+ --setenv=M2A_F5_UNIT=m2a-f5-v3.service \
+ --setenv=PATH=/usr/lib/wsl/lib:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+ --setenv=LD_LIBRARY_PATH=/usr/lib/wsl/lib \
+ bash /home/user/work/rp_m2a_f5/m2a/data/pipeline_lab.sh all
+```
+학습 진입 및 캐시 최종 수치는 실제 로그 확인 후 아래에 갱신한다. 커밋 없음.
+### v3 실측 확인 (12:41 KST)
+- 첫 캐시 worker `cache_1796096176167445010.log`:293/400ep·23441프레임에서 budget checkpoint, exit75. 다음 `cache_1796096378206025087.log`에서 **resuming verified cache:293/400 episodes,23441 frames** 확인 후 나머지107개 완료, exit0.
+- **12:40:27 `### STAGE DONE cache`**. 최종 `~/m2a_data/f5/frame_cache/manifest.json`:400에피소드/31899프레임/version1, source b9b00e9de54c20f2f46d9174bc860a0ae73bc6e76c0a372fa1617b39bb522be7. 검증 통과 후 최종 경로로 atomic publish. 집PC31903과4프레임 차이는 관측 사실이며 원인/성능 인과효과를 주장하지 않음.
+- 12:41:19 `m2a-f5-v3.service` active, MemoryMax7516192768B(7GiB) 전환, SmolVLA worker PID69969 및 rp_gpu.lock 보유 확인. 실제 약4.6GiB 메모리로 모델 초기화/학습 단계에 진입했다. 로그 `~/m2a_data/f5/logs/train_smolvla_1796096427598979688.log`, b1/chunk50/1200step/fp32. 이 확인 시점에는 최적화 step 완료나 학습 성능을 주장하지 않는다.
+- 에피소드마다 전체5개 mmap flush하던 비용을 청크 경계로 모았으며 shared file-backed dirty page는 최종 checkpoint flush 전에 완료 처리하지 않는다. 두번째 worker가 수정분을 읽었고, 최종 수정본 회귀테스트 **16 passed(4.13초)**. compileall/diff --check 재확인. 부모에게 캐시 완료/학습 진입을 알렸다. 유닛은 종료하지 않고 후속 단계까지 지속.
+12:42:17 추가 확인: 위 SmolVLA 로그에 실제 optimizer step **117**까지 완료(실행 elapsed108.26초), GPU 학습 진행을 확인했다. 전체1200step 완료나 평가 성능이 아닌 진입/진행 검증이다.
+
+### 면접 설명
+1. 저장소 밖 재현 드라이버를 코드화하고 데이터·게이트·모델 단계의 설정과 커밋을 남겼습니다.
+2. 독립 개루프 재생을 통과하기 전에 학습하지 못하게 하고 메모리·락 사용을 격리했습니다.
+3. 현재 재수집 진행 단계이므로 아직 없는 학습·평가 결과로 성능 개선을 주장하지 않습니다.
+## 8라운드(집 PC, 2026-12-01) - F5 "loss는 내려갔는데 dev 0%" 원인 분석
+- 조건: 집 PC(WSL Ubuntu-24.04, RX 7600 ROCm, fp32), 데이터는 집 PC F4 절대 EE 400 에피소드/31,903 프레임(`~/m2a_data/f3/absolute`, F5와 같은 정의: 오른팔·P-gate·GT 투영 마스크·10Hz). 연구실 F5 체크포인트는 이 PC에 없어 **같은 설정으로 다시 학습**했다(ACT b4/chunk20/fp32, 사전학습 backbone 없음, lr 1e-5). 모든 성공률은 P-gate(GT 보조 weld 파지 근사) 시뮬레이션이다.
+- 스크립트·원자료: `m2a/notes/wsf_r8/`(진단 스크립트, `results/*.json`), 체크포인트 `~/m2a_data/f6_home/act_{3500,30k}/`(git 밖). 학습 루프 `wsf_r8/train_home.sh`(240초 budget 재개, GPU 락).
+
+### 배제한 원인 (파이프라인 버그 없음)
+|가설|검사|결과|
+|---|---|---|
+|평가 관측 ≠ 학습 관측|t=0 실시간 관측 vs 기록 NPZ vs 학습 캐시 (`diag_obs.py`)|state 차이 0, 마스크 0/255·면적 동일, 손목 RGB 평균 픽셀차 1.5(렌더)·2.7(영상 압축)|
+|평가 루프 결함|기록 행동을 `eval_f3.rollout`에 오라클로 주입|`replay_f3.replay`와 4부품 결과 동일(단, rollout 110틱이 에피소드 약 80틱보다 길어 끝 행동 반복 → 동등성 "증명"이 아닌 보조 증거, V 검증 지적)|
+|행동-관측 오프바이원|기록 순서·`chunk_indices` 코드 대조(독립 검증자 GPT-5.6 Sol)|발견 안 됨|
+|ACT VAE 잠재 누설(학습=사후 z, 추론=z=0)|같은 학습 입력에서 두 경로 L1 (`diag_latent.py`)|30k: 0.071 vs 0.079, 위치 9.8 vs 9.4 mm, KL 0.0004 → 누설 없음|
+|영상 압축(학습) vs 원본 렌더(평가)|같은 프레임 두 이미지로 예측 (`diag_codec.py`)|원본 쪽 오차가 오히려 작음(30k: 13.0 vs 15.0 mm). 단 픽셀차 2.7에 예측 8.9 mm 이동 → 시각 특징 불안정|
+
+### 학습량에 따른 변화 (같은 데이터·설정, step만 증가)
+|step (에폭 추정)|loss 마지막10|첫5 행동 위치오차(학습 프레임)|정지 기준선|학습 장면 폐루프|dev 폐루프|
+|---|---:|---:|---:|---:|---:|
+|3,500 (0.44, F5와 동일)|1.28|20.2 mm|14.8 mm|0/12|0/8|
+|7,912|0.39|15.5 mm|14.8 mm|1/12|0/8|
+|15,514|0.17|14.3 mm|14.8 mm|0/12|1/8|
+|23,038|0.09|11.8 mm|14.8 mm|1/12|0/8|
+|30,000 (3.8)|0.084|11.3 mm|14.8 mm|2/12|4/8|
+- 정지 기준선 = 현재 EE에 머무를 때 오차(정지 구간이 많아 유리한 기준이라 "과소적합 지표"로만 사용, 검증 지적). 에폭 = step×4/31,903.
+- **dev 쌍체 40장면(부품별 dev_cases 앞 10개, F5 dev와 같은 장면의 앞 절반)**: IK 35/40 [Wilson .739,.945] vs ACT(30k) 15/40 [.242,.530]. 차이 −0.50, 쌍체 부트스트랩 95% [−0.65, −0.35](10000회, seed 41), IK만 성공 20 / ACT만 0. 부품별 ACT/IK: P03 8/10, 10/10; P04 1/10, 10/10; P05 4/10, 7/10; P06 2/10, 8/10. ACT 실패 GRASP_SLIP 18, LIFT_SHORT 3, WRONG_OBJECT 2, TIMEOUT 2; 평균 최대 상승 43 mm(3.5k 때 0 mm). 원자료 `results/dev40_act30k.json`, `results/pair40_ik_act30k.json`.
+- 시각 의존(30k, `diag_vision.py`): 손목 RGB를 지우면 예측 25.6 mm 이동(오차 29.6 mm), 다른 장면 RGB+마스크로 바꾸면 16.6 mm, **마스크만 지우면 2.9 mm** → 대상 지정 마스크를 거의 쓰지 않는다. 현재 EE +10 mm 교란에 9.3 mm 이동(상태 의존 큼).
+
+### 결론
+1. F5 dev 0/80의 주원인은 **학습량 부족**이다(3,500 step × batch 4 = 데이터 0.44회). 파이프라인 버그 후보 5개는 위 검사에서 발견되지 않았다. 같은 설정에서 step만 30k로 늘리자 dev 0 → 15/40이 됐다.
+2. 그래도 IK보다 유의하게 낮다(쌍체 차 −0.50). d_eval2 15.3 G2 규칙("dev 성공률이 IK보다 현저히 낮으면 음성 결과로 보고, 학습 정책 구성은 test에서 제외 가능")에 따라 **봉인 test 구성 4(학습 정책/O3)는 제외**하고, 학습 정책은 dev L0 결과로 보고한다(M-min 요건 "ACT grasp_lift 학습 + dev L0 평가" 충족).
+3. 한계: 단일 학습 seed, dev n=40(부품당 10), 집 PC 데이터로 재학습(연구실 F5 데이터·체크포인트와 별개), SmolVLA는 재학습하지 않음(1,200 step 결과 그대로 0/80). 마스크 무시는 언어/마스크 대상 지정 비교(F5 프로브)를 여전히 무정보로 만든다.
+4. 다음 후보(미실행): 더 긴 학습·큰 batch, ImageNet 사전학습 ResNet18(ACT 원 설정), 마스크 의존 유도(입력 결합 방식 변경), SmolVLA 장기 학습.
+
+### 면접 설명
+- "loss는 내려가는데 성공 0%"를 관측·평가 루프·라벨 정렬·VAE 잠재·영상 압축 순서로 하나씩 배제하고, 남은 가설(학습량)을 step만 바꾼 학습 곡선으로 확인했다.
+- 오라클 재생과 오프라인 행동 오차로 "평가기가 맞는지"와 "정책이 맞는지"를 분리했다.
+- 개선 후에도 IK와 쌍체 비교해 열세를 수치로 남기고, 사전 등록 규칙대로 test 구성에서 제외했다.

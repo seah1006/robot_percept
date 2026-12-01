@@ -1,0 +1,61 @@
+{
+  "stage": "train_smolvla",
+  "commit": "482aa56cc46fac36ec18514b8ad159c40f046639",
+  "driver_sha256": "63157773afd797e8b606566ab957edfea7faf0dc4090b10b9fddbaf53bccea2d",
+  "config": {
+    "parts": [
+      "P03",
+      "P04",
+      "P05",
+      "P06"
+    ],
+    "count": 100,
+    "train_seeds": [
+      0,
+      4999
+    ],
+    "dev_seeds": [
+      10000,
+      10199
+    ],
+    "arm": "right",
+    "hz": 10,
+    "grasp_mode": "P-gate",
+    "action": "ee_target_table_rotvec_v1",
+    "gate_count": 10,
+    "gate_minimum": 0.8,
+    "smolvla": [
+      1,
+      50,
+      1200
+    ],
+    "act": [
+      4,
+      20,
+      3500
+    ],
+    "dtype": "fp32"
+  },
+  "observed_unix": 1796097153.0471895,
+  "dirty": true,
+  "git_status": " M m2a/data/frame_cache.py\n M m2a/data/pipeline_lab.py\n M m2a/notes/wsf_report.md\n M tests/m2a/test_f_frame_cache.py\n",
+  "tracked_diff_sha256": "1eefa2ad27e7fc8f147297d6408ce291cad989259152ece9bcb64899078afa27",
+  "source_sha256": {
+    "m2a/data/__init__.py": "4910e4cac94dabef1c66bc9f427f01f5192ac836ab2216a3b6472155a69c3cda",
+    "m2a/data/act_executor.py": "070df7d72d408387912480c6e18490cf328afce5fc691aa588063a44d34c9c10",
+    "m2a/data/auto_demo.py": "5a0e61c511e3b88859aba145d96584df1627cfc0e6d3385e92dc4c459dfd7a1e",
+    "m2a/data/collect_targets.py": "0f4744701f3a12c04f94f1f41ae42525ed55fd503eb527e235dfbb75c8633ab8",
+    "m2a/data/ee_target.py": "8885fa6eaf6b6787595cf4fe00850f957c148ffc910bce18171704a30b9bdfdd",
+    "m2a/data/eval_f3.py": "67a63be5ce503414dc9872aa1d0e979bdd03eb64cc695856b7d95f4e689fd737",
+    "m2a/data/frame_cache.py": "2e80d3c778bdbdc43ba1e9435c354600a1dbd197db1a431cb848f842194776d8",
+    "m2a/data/lab_integrity.py": "844e48cc3b6a32c6eeaa00b5a4f258e49bfc112d208987b6542f693ed0d75adb",
+    "m2a/data/mask.py": "a9460ac05cc685421d17f849e17c671a4d303adb24184ceb3b1214d599e46288",
+    "m2a/data/pipeline_lab.py": "63157773afd797e8b606566ab957edfea7faf0dc4090b10b9fddbaf53bccea2d",
+    "m2a/data/recorder.py": "df9f1b03074295feb828f811eefcdc6107de6fefa8344ab72a17a61ea789472d",
+    "m2a/data/replay_f3.py": "3979e011938172f3e368c0fb54e890fe44e90adf3f2e87042370f2e9875bd855",
+    "m2a/data/round3.py": "0e0b6253fba8192eef2fba66b342c117c5cb9723c64558cc70085da6fbb1f633",
+    "m2a/data/train_act.py": "2d7ff6df4d27e0cc566f8e75f4d1b4d3992eb2182be208453ff508094a83cb0a",
+    "m2a/notes/wsf_report.md": "b6c2ad6c7b748f694cd58d47440f44c9706ec30a8b5266115a13e103a31829c7",
+    "tests/m2a/test_f_frame_cache.py": "6f6e15e2f6e8c0dbb4c1fa7e9e8af9c933c1a7f9ae774029aa8d51fe38bb77f8"
+  }
+}

@@ -1,0 +1,8 @@
+{
+ "err_raw": 12.96,
+ "err_cache": 15.02,
+ "d_raw_vs_cache": 8.91,
+ "pix_absdiff": 2.72,
+ "frames": 72,
+ "policy": "/home/my/m2a_data/f6_home/act_30k/policy_30000"
+}
