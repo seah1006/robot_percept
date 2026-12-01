@@ -1,0 +1,12 @@
+{
+ "l1_posterior": 0.1509,
+ "kld": 0.0174,
+ "l1_prior": 0.1765,
+ "pos_mm_prior_first5": 18.5839,
+ "pos_mm_posterior_first5": 18.4243,
+ "policy": "/home/my/m2a_data/f6_home/act_3500/policy",
+ "batches": 20,
+ "batch_size": 8,
+ "kl_weight": 10.0,
+ "use_vae": true
+}

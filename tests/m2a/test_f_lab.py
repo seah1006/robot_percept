@@ -95,12 +95,21 @@ def test_dev_timeout_is_bounded_and_recorded(tmp_path,monkeypatch):
     assert result2['failed'] and len(calls)==4
 
 
-def test_dirty_and_source_hashes():
+def test_dirty_and_source_hashes(tmp_path):
+    # Real repo: hashes for data modules regardless of tree state (dirty depends on the checkout, so not asserted).
+    import subprocess
     from m2a.data.lab_integrity import source_state
     s=source_state(p.REPO)
-    assert s['dirty']
+    assert isinstance(s['dirty'],bool)
     for name in ('round3.py','recorder.py','collect_targets.py'):
         assert len(s['source_sha256']['m2a/data/'+name])==64
+    # Throwaway repo: clean -> not dirty, tracked edit -> dirty and diff hash changes.
+    run=lambda *a: subprocess.run(['git',*a],cwd=tmp_path,check=True,capture_output=True)
+    (tmp_path/'m2a/data').mkdir(parents=True); mod=tmp_path/'m2a/data/x.py'; mod.write_text('a=1\n')
+    run('init','-q'); run('add','.'); run('-c','user.email=t@t','-c','user.name=t','commit','-qm','init')
+    clean=source_state(tmp_path); assert not clean['dirty']
+    mod.write_text('a=2\n'); dirty=source_state(tmp_path)
+    assert dirty['dirty'] and dirty['tracked_diff_sha256']!=clean['tracked_diff_sha256']
 
 @pytest.mark.parametrize('field,value',[('action_encoding','wrong'),('target_part',4),('scene_digest','wrong')])
 def test_meta_mismatch_is_quarantined(tmp_path,monkeypatch,field,value):
