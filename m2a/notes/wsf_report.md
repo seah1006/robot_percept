@@ -292,3 +292,8 @@ systemd-run --user --unit=m2a-f5-v3 -p MemoryMax=6G -p CPUQuota=300% \
 - **dev 쌍체 40장면(30k와 같은 장면)**: IK 35/40 vs ACT 19/40 [Wilson .329,.625]. 차이 −0.40, 쌍체 부트스트랩 95% [−0.55, −0.225], IK만 17 / ACT만 1. 부품별 ACT/IK: P03 9/10, P04 2/10, P05 3/10, P06 5/10. ACT 실패 LIFT_SHORT 12, GRASP_SLIP 5, TIMEOUT 4; 평균 최대 상승 50 mm.
 - 시각 진단: 마스크만 지우면 예측 11.0 mm 이동(30k 2.9 mm) → 학습이 길어지며 마스크 의존이 생기기 시작. RGB 제거 20.7 mm, 다른 장면 시각 21.4 mm, EE +10 mm 교란 9.2 mm.
 - 결론 갱신: 학습량을 늘릴수록 개선이 이어지지만 IK와의 차이는 여전히 유의하다. G2 제외 판단은 그대로(봉인 test는 이미 실행됨). 원자료 `wsf_r8/results/{dev40,pair40_ik,vision}_act60k.json`.
+### 120k step 추가 (2026-12-02 18:20)
+- 60k에서 이어 120,000 step(에폭 추정 15), 마지막10 loss 0.038. 학습 프레임 첫5 위치오차 6.4 mm, 학습 장면 폐루프 8/12.
+- **dev 쌍체 40장면**: IK 35/40 vs ACT 21/40 [Wilson .375,.671], 차 −0.35 [−0.50, −0.20], IK만 15 / ACT만 1. 부품별 ACT/IK: P03 7/10, P04 4/10, P05 4/10, P06 6/10. 실패 LIFT_SHORT 9, GRASP_SLIP 7, IK_FAIL 2, WRONG_OBJECT 1.
+- 마스크만 지우면 예측 19.6 mm 이동(30k 2.9 → 60k 11.0 → 120k 19.6): 학습이 길어질수록 대상 지정 마스크 의존이 커짐.
+- 학습 곡선(dev /40): 30k 15 → 60k 19 → 120k 21로 포화 추세. 추가 학습은 중단. 원자료 `wsf_r8/results/{dev40,pair40_ik,vision}_act_120k.json`.
