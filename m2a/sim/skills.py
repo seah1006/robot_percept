@@ -966,3 +966,7 @@ class _CarryBridgeRunner(_VerticalExitRunner):
                     return [(q, .40)]  # imposed; usual collision/tracking checks
         self.events['r7_carry_bridge'] = None
         return []
+
+
+class _R9BridgeRunner(_HoldOnAttachD10NoP05Runner, _CarryBridgeRunner):
+    """Combine R9's P05-scoped hold with the unchanged carry_bridge hook."""
