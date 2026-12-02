@@ -1,0 +1,3030 @@
+{
+ "seeds": [
+  10005,
+  10010,
+  10015,
+  10020,
+  10025,
+  10035,
+  10040,
+  10045,
+  10050,
+  10055,
+  10065,
+  10070,
+  10075,
+  10080,
+  10085,
+  10095,
+  10100,
+  10105,
+  10110,
+  10115
+ ],
+ "by_instruction": {
+  "None": {
+   "n": 20,
+   "success": 1,
+   "progress": 0.223,
+   "fails": {
+    "GRASP_SLIP": 10,
+    "IK_FAIL": 8,
+    "FALSE_COMPLETION": 1
+   },
+   "final_differs": 0
+  },
+  "2단계만": {
+   "n": 20,
+   "success": 10,
+   "progress": 0.512,
+   "fails": {
+    "GRASP_SLIP": 9,
+    "IK_FAIL": 1
+   },
+   "final_differs": 9
+  },
+  "다월은 빼고": {
+   "n": 20,
+   "success": 0,
+   "progress": 0.259,
+   "fails": {
+    "GRASP_SLIP": 8,
+    "IK_FAIL": 9,
+    "FALSE_COMPLETION": 3
+   },
+   "final_differs": 10
+  },
+  "오른손만 써": {
+   "n": 20,
+   "success": 0,
+   "progress": 0.0,
+   "fails": {
+    "PLAN_VIOLATION": 20
+   },
+   "final_differs": 11
+  },
+  "왼손만 써": {
+   "n": 20,
+   "success": 0,
+   "progress": 0.0,
+   "fails": {
+    "PLAN_VIOLATION": 20
+   },
+   "final_differs": 11
+  },
+  "왼쪽 트레이 쓰지 마": {
+   "n": 20,
+   "success": 7,
+   "progress": 0.388,
+   "fails": {
+    "GRASP_SLIP": 11,
+    "IK_FAIL": 2
+   },
+   "final_differs": 9
+  },
+  "긴 판재부터": {
+   "n": 20,
+   "success": 1,
+   "progress": 0.226,
+   "fails": {
+    "GRASP_SLIP": 9,
+    "IK_FAIL": 9,
+    "FALSE_COMPLETION": 1
+   },
+   "final_differs": 6
+  }
+ },
+ "rows": [
+  {
+   "seed": 10005,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 1509.363,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10005,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "2단계만",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 1504.58,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10005,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "다월은 빼고",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 1466.919,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10005,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "오른손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 288.089,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10005,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 160.045,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10005,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼쪽 트레이 쓰지 마",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 1328.409,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10005,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "긴 판재부터",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 1416.829,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10010,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.25,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {},
+    "T2": {
+     "P02": 1
+    },
+    "T3": {}
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 2693.232,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10010,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "2단계만",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.25,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {},
+    "T2": {
+     "P02": 1
+    },
+    "T3": {}
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 2881.166,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10010,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "다월은 빼고",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.25,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {},
+    "T2": {
+     "P02": 1
+    },
+    "T3": {}
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 2667.8,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10010,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "오른손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o3",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 101.556,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10010,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 77.738,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10010,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼쪽 트레이 쓰지 마",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.25,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {},
+    "T2": {
+     "P02": 1
+    },
+    "T3": {}
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 2859.608,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10010,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "긴 판재부터",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.25,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {},
+    "T2": {
+     "P02": 1
+    },
+    "T3": {}
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 2916.996,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10015,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.5,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {},
+    "T2": {
+     "P02": 1,
+     "P05": 1
+    },
+    "T3": {}
+   },
+   "events": 2,
+   "replans": 0,
+   "episode_ms": 4239.51,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10015,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "2단계만",
+   "arm_mode": "auto",
+   "success": true,
+   "progress": 1.0,
+   "fail": null,
+   "termination": "completed",
+   "actual": {
+    "T1": {},
+    "T2": {
+     "P02": 1,
+     "P05": 1
+    },
+    "T3": {}
+   },
+   "events": 2,
+   "replans": 0,
+   "episode_ms": 3026.669,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10015,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "다월은 빼고",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.5,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {},
+    "T2": {
+     "P02": 1,
+     "P05": 1
+    },
+    "T3": {}
+   },
+   "events": 2,
+   "replans": 0,
+   "episode_ms": 4116.503,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10015,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "오른손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 102.207,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10015,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o2",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 68.865,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10015,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼쪽 트레이 쓰지 마",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.5,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {},
+    "T2": {
+     "P02": 1,
+     "P05": 1
+    },
+    "T3": {}
+   },
+   "events": 2,
+   "replans": 0,
+   "episode_ms": 4185.829,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10015,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "긴 판재부터",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.5,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {},
+    "T2": {
+     "P02": 1,
+     "P05": 1
+    },
+    "T3": {}
+   },
+   "events": 2,
+   "replans": 0,
+   "episode_ms": 4182.786,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10020,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 821.784,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10020,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "2단계만",
+   "arm_mode": "auto",
+   "success": true,
+   "progress": 1.0,
+   "fail": null,
+   "termination": "completed",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 166.422,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10020,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "다월은 빼고",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 854.442,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10020,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "오른손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 109.688,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10020,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o3",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 134.173,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10020,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼쪽 트레이 쓰지 마",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 1771.583,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10020,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "긴 판재부터",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 865.599,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10025,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.25,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {
+     "P01": 1
+    },
+    "T2": {},
+    "T3": {}
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 3230.817,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10025,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "2단계만",
+   "arm_mode": "auto",
+   "success": true,
+   "progress": 1.0,
+   "fail": null,
+   "termination": "completed",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 65.48,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10025,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "다월은 빼고",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.5,
+   "fail": "IK_FAIL",
+   "termination": "IK_FAIL",
+   "actual": {
+    "T1": {
+     "P01": 1
+    },
+    "T2": {},
+    "T3": {
+     "P06": 1
+    }
+   },
+   "events": 2,
+   "replans": 0,
+   "episode_ms": 4711.263,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10025,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "오른손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 41.359,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10025,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 58.484,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10025,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼쪽 트레이 쓰지 마",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {
+     "P06": 1
+    },
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 1920.043,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10025,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "긴 판재부터",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.25,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {
+     "P01": 1
+    },
+    "T2": {},
+    "T3": {}
+   },
+   "events": 2,
+   "replans": 0,
+   "episode_ms": 3891.803,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10035,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.2,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {
+     "P01": 1
+    },
+    "T2": {},
+    "T3": {}
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 3135.687,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10035,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "2단계만",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 587.644,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10035,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "다월은 빼고",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.2,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {
+     "P01": 1
+    },
+    "T2": {},
+    "T3": {}
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 3213.608,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10035,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "오른손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o2",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 75.343,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10035,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 98.686,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10035,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼쪽 트레이 쓰지 마",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 572.318,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10035,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "긴 판재부터",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.2,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {
+     "P01": 1
+    },
+    "T2": {},
+    "T3": {}
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 3153.248,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10040,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 675.045,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10040,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "2단계만",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 587.893,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10040,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "다월은 빼고",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 617.839,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10040,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "오른손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 84.567,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10040,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 99.238,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10040,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼쪽 트레이 쓰지 마",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 539.474,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10040,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "긴 판재부터",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 525.297,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10045,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 1736.187,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10045,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "2단계만",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 684.825,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10045,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "다월은 빼고",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.6,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {
+     "P01": 1
+    },
+    "T2": {
+     "P02": 1,
+     "P05": 1
+    },
+    "T3": {}
+   },
+   "events": 3,
+   "replans": 0,
+   "episode_ms": 5461.32,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10045,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "오른손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 82.241,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10045,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 77.64,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10045,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼쪽 트레이 쓰지 마",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 596.641,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10045,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "긴 판재부터",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.2,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {
+     "P01": 1
+    },
+    "T2": {},
+    "T3": {}
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 2439.001,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10050,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": true,
+   "progress": 1.0,
+   "fail": null,
+   "termination": "completed",
+   "actual": {
+    "T1": {
+     "P01": 1,
+     "P04": 1
+    },
+    "T2": {
+     "P02": 1,
+     "P05": 1
+    },
+    "T3": {}
+   },
+   "events": 4,
+   "replans": 0,
+   "episode_ms": 6014.541,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10050,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "2단계만",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 1258.142,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10050,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "다월은 빼고",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.75,
+   "fail": "FALSE_COMPLETION",
+   "termination": "completed",
+   "actual": {
+    "T1": {
+     "P01": 1
+    },
+    "T2": {
+     "P02": 1,
+     "P05": 1
+    },
+    "T3": {}
+   },
+   "events": 3,
+   "replans": 0,
+   "episode_ms": 4442.746,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10050,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "오른손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 75.832,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10050,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 43.515,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10050,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼쪽 트레이 쓰지 마",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 1190.869,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10050,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "긴 판재부터",
+   "arm_mode": "auto",
+   "success": true,
+   "progress": 1.0,
+   "fail": null,
+   "termination": "completed",
+   "actual": {
+    "T1": {
+     "P01": 1,
+     "P04": 1
+    },
+    "T2": {
+     "P02": 1,
+     "P05": 1
+    },
+    "T3": {}
+   },
+   "events": 4,
+   "replans": 0,
+   "episode_ms": 5906.657,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10055,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 534.173,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10055,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "2단계만",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 582.82,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10055,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "다월은 빼고",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 549.182,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10055,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "오른손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 50.14,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10055,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 52.486,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10055,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼쪽 트레이 쓰지 마",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 561.84,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10055,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "긴 판재부터",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 524.758,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10065,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.25,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {
+     "P01": 1
+    },
+    "T2": {},
+    "T3": {}
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 3291.582,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10065,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "2단계만",
+   "arm_mode": "auto",
+   "success": true,
+   "progress": 1.0,
+   "fail": null,
+   "termination": "completed",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 53.371,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10065,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "다월은 빼고",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.75,
+   "fail": "FALSE_COMPLETION",
+   "termination": "completed",
+   "actual": {
+    "T1": {
+     "P01": 1
+    },
+    "T2": {},
+    "T3": {
+     "P03": 1,
+     "P06": 1
+    }
+   },
+   "events": 3,
+   "replans": 0,
+   "episode_ms": 5028.779,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10065,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "오른손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 72.259,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10065,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 67.619,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10065,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼쪽 트레이 쓰지 마",
+   "arm_mode": "auto",
+   "success": true,
+   "progress": 1.0,
+   "fail": null,
+   "termination": "completed",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {
+     "P03": 1,
+     "P06": 1
+    }
+   },
+   "events": 2,
+   "replans": 0,
+   "episode_ms": 3171.622,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10065,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "긴 판재부터",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.25,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {
+     "P01": 1
+    },
+    "T2": {},
+    "T3": {}
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 2886.221,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10070,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.8,
+   "fail": "FALSE_COMPLETION",
+   "termination": "completed",
+   "actual": {
+    "T1": {
+     "P01": 1,
+     "P04": 1
+    },
+    "T2": {},
+    "T3": {
+     "P03": 1,
+     "P06": 1
+    }
+   },
+   "events": 5,
+   "replans": 0,
+   "episode_ms": 7744.731,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10070,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "2단계만",
+   "arm_mode": "auto",
+   "success": true,
+   "progress": 1.0,
+   "fail": null,
+   "termination": "completed",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 74.462,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10070,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "다월은 빼고",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.6,
+   "fail": "FALSE_COMPLETION",
+   "termination": "completed",
+   "actual": {
+    "T1": {
+     "P01": 1
+    },
+    "T2": {},
+    "T3": {
+     "P03": 1,
+     "P06": 1
+    }
+   },
+   "events": 3,
+   "replans": 0,
+   "episode_ms": 5076.871,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10070,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "오른손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 46.182,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10070,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o2",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 64.774,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10070,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼쪽 트레이 쓰지 마",
+   "arm_mode": "auto",
+   "success": true,
+   "progress": 1.0,
+   "fail": null,
+   "termination": "completed",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {
+     "P03": 1,
+     "P06": 1
+    }
+   },
+   "events": 2,
+   "replans": 0,
+   "episode_ms": 3340.206,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10070,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "긴 판재부터",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.8,
+   "fail": "FALSE_COMPLETION",
+   "termination": "completed",
+   "actual": {
+    "T1": {
+     "P01": 1,
+     "P04": 1
+    },
+    "T2": {},
+    "T3": {
+     "P03": 1,
+     "P06": 1
+    }
+   },
+   "events": 5,
+   "replans": 0,
+   "episode_ms": 7732.395,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10075,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.16666666666666666,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {
+     "P01": 1
+    },
+    "T2": {},
+    "T3": {
+     "P04": 1
+    }
+   },
+   "events": 2,
+   "replans": 0,
+   "episode_ms": 5186.895,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10075,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "2단계만",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 628.207,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10075,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "다월은 빼고",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.3333333333333333,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {
+     "P01": 1
+    },
+    "T2": {
+     "P02": 1
+    },
+    "T3": {}
+   },
+   "events": 2,
+   "replans": 0,
+   "episode_ms": 5182.955,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10075,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "오른손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 109.736,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10075,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 79.929,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10075,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼쪽 트레이 쓰지 마",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 723.25,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10075,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "긴 판재부터",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.16666666666666666,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {
+     "P01": 1
+    },
+    "T2": {},
+    "T3": {}
+   },
+   "events": 2,
+   "replans": 0,
+   "episode_ms": 4300.842,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10080,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.3333333333333333,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {
+     "P04": 1,
+     "P01": 1
+    },
+    "T2": {},
+    "T3": {}
+   },
+   "events": 2,
+   "replans": 0,
+   "episode_ms": 5617.32,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10080,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "2단계만",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 619.627,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10080,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "다월은 빼고",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 640.369,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10080,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "오른손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 50.527,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10080,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 58.572,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10080,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼쪽 트레이 쓰지 마",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 644.342,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10080,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "긴 판재부터",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 768.033,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10085,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.2,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {
+     "P04": 1
+    },
+    "T2": {},
+    "T3": {}
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 3207.014,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10085,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "2단계만",
+   "arm_mode": "auto",
+   "success": true,
+   "progress": 1.0,
+   "fail": null,
+   "termination": "completed",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 94.094,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10085,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "다월은 빼고",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.2,
+   "fail": "IK_FAIL",
+   "termination": "IK_FAIL",
+   "actual": {
+    "T1": {
+     "P01": 1
+    },
+    "T2": {},
+    "T3": {}
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 2263.846,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10085,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "오른손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 82.301,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10085,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 39.256,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10085,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼쪽 트레이 쓰지 마",
+   "arm_mode": "auto",
+   "success": true,
+   "progress": 1.0,
+   "fail": null,
+   "termination": "completed",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {
+     "P03": 1,
+     "P06": 1
+    }
+   },
+   "events": 2,
+   "replans": 0,
+   "episode_ms": 3499.252,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10085,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "긴 판재부터",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.4,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {
+     "P01": 1,
+     "P04": 1
+    },
+    "T2": {},
+    "T3": {}
+   },
+   "events": 2,
+   "replans": 0,
+   "episode_ms": 3668.813,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10095,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 715.836,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10095,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "2단계만",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 700.98,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10095,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "다월은 빼고",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 726.883,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10095,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "오른손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 121.322,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10095,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 152.82,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10095,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼쪽 트레이 쓰지 마",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 750.776,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10095,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "긴 판재부터",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 817.606,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10100,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.5,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {
+     "P04": 1,
+     "P01": 1
+    },
+    "T2": {},
+    "T3": {}
+   },
+   "events": 2,
+   "replans": 0,
+   "episode_ms": 4506.836,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10100,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "2단계만",
+   "arm_mode": "auto",
+   "success": true,
+   "progress": 1.0,
+   "fail": null,
+   "termination": "completed",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 80.458,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10100,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "다월은 빼고",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.25,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {
+     "P01": 1
+    },
+    "T2": {},
+    "T3": {}
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 2606.121,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10100,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "오른손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o2",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 58.778,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10100,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 70.363,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10100,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼쪽 트레이 쓰지 마",
+   "arm_mode": "auto",
+   "success": true,
+   "progress": 1.0,
+   "fail": null,
+   "termination": "completed",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 51.099,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10100,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "긴 판재부터",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.25,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {
+     "P01": 1
+    },
+    "T2": {},
+    "T3": {}
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 2602.559,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10105,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 1946.005,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10105,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "2단계만",
+   "arm_mode": "auto",
+   "success": true,
+   "progress": 1.0,
+   "fail": null,
+   "termination": "completed",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 41.337,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10105,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "다월은 빼고",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 2369.136,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10105,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "오른손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o2",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 48.38,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10105,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 65.695,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10105,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼쪽 트레이 쓰지 마",
+   "arm_mode": "auto",
+   "success": true,
+   "progress": 1.0,
+   "fail": null,
+   "termination": "completed",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 77.009,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10105,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "긴 판재부터",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 2309.932,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10110,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 1376.235,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10110,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "2단계만",
+   "arm_mode": "auto",
+   "success": true,
+   "progress": 1.0,
+   "fail": null,
+   "termination": "completed",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 50.28,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10110,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "다월은 빼고",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 1316.334,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10110,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "오른손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o2",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 91.095,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10110,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 53.906,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10110,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼쪽 트레이 쓰지 마",
+   "arm_mode": "auto",
+   "success": true,
+   "progress": 1.0,
+   "fail": null,
+   "termination": "completed",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 80.625,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10110,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "긴 판재부터",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 1174.97,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10115,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 1327.075,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10115,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "2단계만",
+   "arm_mode": "auto",
+   "success": true,
+   "progress": 1.0,
+   "fail": null,
+   "termination": "completed",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 82.143,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10115,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "다월은 빼고",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.25,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {
+     "P01": 1
+    },
+    "T2": {},
+    "T3": {}
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 2715.097,
+   "final_differs_from_no_instr": true
+  },
+  {
+   "seed": 10115,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "오른손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 37.107,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10115,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼손만 써",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o2",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 46.533,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10115,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "왼쪽 트레이 쓰지 마",
+   "arm_mode": "auto",
+   "success": true,
+   "progress": 1.0,
+   "fail": null,
+   "termination": "completed",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 62.453,
+   "final_differs_from_no_instr": false
+  },
+  {
+   "seed": 10115,
+   "level": "L1",
+   "situation": "standard",
+   "instr": "긴 판재부터",
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.25,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {
+     "P01": 1
+    },
+    "T2": {},
+    "T3": {}
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 2545.596,
+   "final_differs_from_no_instr": true
+  }
+ ]
+}

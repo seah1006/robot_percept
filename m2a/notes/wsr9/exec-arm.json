@@ -1,0 +1,3698 @@
+{
+ "range": [
+  10000,
+  10059
+ ],
+ "by_arm": {
+  "auto": {
+   "n": 60,
+   "success": 2,
+   "progress": 0.266,
+   "fails": {
+    "IK_FAIL": 23,
+    "GRASP_SLIP": 34,
+    "TIMEOUT": 1
+   }
+  },
+  "left": {
+   "n": 60,
+   "success": 0,
+   "progress": 0.043,
+   "fails": {
+    "PLAN_VIOLATION": 59,
+    "GRASP_SLIP": 1
+   },
+   "paired_only_auto": 2,
+   "paired_only_one_arm": 0,
+   "progress_diff_vs_auto": -0.223,
+   "plan_infeasible": 59
+  },
+  "right": {
+   "n": 60,
+   "success": 0,
+   "progress": 0.047,
+   "fails": {
+    "PLAN_VIOLATION": 59,
+    "GRASP_SLIP": 1
+   },
+   "paired_only_auto": 2,
+   "paired_only_one_arm": 0,
+   "progress_diff_vs_auto": -0.219,
+   "plan_infeasible": 59
+  }
+ },
+ "rows": [
+  {
+   "seed": 10000,
+   "level": "L2",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.5,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {
+     "P01": 1,
+     "P04": 2
+    },
+    "T2": {},
+    "T3": {}
+   },
+   "events": 3,
+   "replans": 0,
+   "episode_ms": 7544.687
+  },
+  {
+   "seed": 10000,
+   "level": "L2",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o4",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 289.983
+  },
+  {
+   "seed": 10000,
+   "level": "L2",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o2",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 300.74
+  },
+  {
+   "seed": 10001,
+   "level": "L1",
+   "situation": "missing",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 706.048
+  },
+  {
+   "seed": 10001,
+   "level": "L1",
+   "situation": "missing",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 112.877
+  },
+  {
+   "seed": 10001,
+   "level": "L1",
+   "situation": "missing",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o2",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 108.018
+  },
+  {
+   "seed": 10002,
+   "level": "L1",
+   "situation": "pretray",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.2,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {
+     "P02": 1
+    },
+    "T2": {
+     "P05": 1
+    },
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 1796.949
+  },
+  {
+   "seed": 10002,
+   "level": "L1",
+   "situation": "pretray",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.2,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {
+     "P02": 1
+    },
+    "T2": {
+     "P05": 1
+    },
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 88.811
+  },
+  {
+   "seed": 10002,
+   "level": "L1",
+   "situation": "pretray",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.2,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {
+     "P02": 1
+    },
+    "T2": {
+     "P05": 1
+    },
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 81.416
+  },
+  {
+   "seed": 10003,
+   "level": "L1",
+   "situation": "stacked",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.25,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {
+     "P01": 1
+    },
+    "T2": {},
+    "T3": {}
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 2595.867
+  },
+  {
+   "seed": 10003,
+   "level": "L1",
+   "situation": "stacked",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 99.272
+  },
+  {
+   "seed": 10003,
+   "level": "L1",
+   "situation": "stacked",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o2",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 66.926
+  },
+  {
+   "seed": 10004,
+   "level": "L1",
+   "situation": "reach",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": true,
+   "progress": 1.0,
+   "fail": null,
+   "termination": "completed",
+   "actual": {
+    "T1": {},
+    "T2": {
+     "P02": 1,
+     "P05": 1
+    },
+    "T3": {
+     "P03": 1,
+     "P06": 1
+    }
+   },
+   "events": 4,
+   "replans": 0,
+   "episode_ms": 6457.972
+  },
+  {
+   "seed": 10004,
+   "level": "L1",
+   "situation": "reach",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 80.728
+  },
+  {
+   "seed": 10004,
+   "level": "L1",
+   "situation": "reach",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 76.461
+  },
+  {
+   "seed": 10005,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 1238.31
+  },
+  {
+   "seed": 10005,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 41.995
+  },
+  {
+   "seed": 10005,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 72.293
+  },
+  {
+   "seed": 10006,
+   "level": "L2",
+   "situation": "missing",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.16666666666666666,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {
+     "P01": 1
+    },
+    "T2": {},
+    "T3": {}
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 2076.163
+  },
+  {
+   "seed": 10006,
+   "level": "L2",
+   "situation": "missing",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 127.109
+  },
+  {
+   "seed": 10006,
+   "level": "L2",
+   "situation": "missing",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o2",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 115.85
+  },
+  {
+   "seed": 10007,
+   "level": "L1",
+   "situation": "pretray",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.5,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {
+     "P01": 1,
+     "P04": 1
+    },
+    "T2": {},
+    "T3": {
+     "P01": 1
+    }
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 2900.241
+  },
+  {
+   "seed": 10007,
+   "level": "L1",
+   "situation": "pretray",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.25,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {
+     "P01": 1
+    },
+    "T2": {},
+    "T3": {
+     "P01": 1
+    }
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 44.873
+  },
+  {
+   "seed": 10007,
+   "level": "L1",
+   "situation": "pretray",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.25,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o3",
+   "actual": {
+    "T1": {
+     "P01": 1
+    },
+    "T2": {},
+    "T3": {
+     "P01": 1
+    }
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 56.882
+  },
+  {
+   "seed": 10008,
+   "level": "L1",
+   "situation": "stacked",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.25,
+   "fail": "TIMEOUT",
+   "termination": "TIMEOUT",
+   "actual": {
+    "T1": {},
+    "T2": {
+     "P05": 1
+    },
+    "T3": {}
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 3424.4
+  },
+  {
+   "seed": 10008,
+   "level": "L1",
+   "situation": "stacked",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 65.852
+  },
+  {
+   "seed": 10008,
+   "level": "L1",
+   "situation": "stacked",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 68.771
+  },
+  {
+   "seed": 10009,
+   "level": "L1",
+   "situation": "reach",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.5,
+   "fail": "IK_FAIL",
+   "termination": "IK_FAIL",
+   "actual": {
+    "T1": {
+     "P01": 1,
+     "P04": 1
+    },
+    "T2": {},
+    "T3": {}
+   },
+   "events": 2,
+   "replans": 0,
+   "episode_ms": 3235.686
+  },
+  {
+   "seed": 10009,
+   "level": "L1",
+   "situation": "reach",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 54.719
+  },
+  {
+   "seed": 10009,
+   "level": "L1",
+   "situation": "reach",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 63.28
+  },
+  {
+   "seed": 10010,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.25,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {},
+    "T2": {
+     "P02": 1
+    },
+    "T3": {}
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 2414.76
+  },
+  {
+   "seed": 10010,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 158.621
+  },
+  {
+   "seed": 10010,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o3",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 76.709
+  },
+  {
+   "seed": 10011,
+   "level": "L1",
+   "situation": "missing",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.4,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {
+     "P04": 2
+    },
+    "T2": {},
+    "T3": {}
+   },
+   "events": 2,
+   "replans": 0,
+   "episode_ms": 4134.012
+  },
+  {
+   "seed": 10011,
+   "level": "L1",
+   "situation": "missing",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 74.128
+  },
+  {
+   "seed": 10011,
+   "level": "L1",
+   "situation": "missing",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 38.997
+  },
+  {
+   "seed": 10012,
+   "level": "L2",
+   "situation": "pretray",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.16666666666666666,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {
+     "P04": 1
+    },
+    "T2": {
+     "P01": 1
+    },
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 974.953
+  },
+  {
+   "seed": 10012,
+   "level": "L2",
+   "situation": "pretray",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.16666666666666666,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o2",
+   "actual": {
+    "T1": {
+     "P04": 1
+    },
+    "T2": {
+     "P01": 1
+    },
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 138.313
+  },
+  {
+   "seed": 10012,
+   "level": "L2",
+   "situation": "pretray",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.16666666666666666,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {
+     "P04": 1
+    },
+    "T2": {
+     "P01": 1
+    },
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 111.592
+  },
+  {
+   "seed": 10013,
+   "level": "L2",
+   "situation": "stacked",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.16666666666666666,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {
+     "P02": 1
+    },
+    "T3": {}
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 2642.198
+  },
+  {
+   "seed": 10013,
+   "level": "L2",
+   "situation": "stacked",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o2",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 138.575
+  },
+  {
+   "seed": 10013,
+   "level": "L2",
+   "situation": "stacked",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 139.168
+  },
+  {
+   "seed": 10014,
+   "level": "L1",
+   "situation": "reach",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 482.7
+  },
+  {
+   "seed": 10014,
+   "level": "L1",
+   "situation": "reach",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 41.649
+  },
+  {
+   "seed": 10014,
+   "level": "L1",
+   "situation": "reach",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 37.101
+  },
+  {
+   "seed": 10015,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.5,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {},
+    "T2": {
+     "P02": 1,
+     "P05": 1
+    },
+    "T3": {}
+   },
+   "events": 2,
+   "replans": 0,
+   "episode_ms": 3410.429
+  },
+  {
+   "seed": 10015,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o2",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 48.383
+  },
+  {
+   "seed": 10015,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 47.904
+  },
+  {
+   "seed": 10016,
+   "level": "L1",
+   "situation": "missing",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.2,
+   "fail": "IK_FAIL",
+   "termination": "IK_FAIL",
+   "actual": {
+    "T1": {
+     "P01": 1
+    },
+    "T2": {},
+    "T3": {}
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 2439.474
+  },
+  {
+   "seed": 10016,
+   "level": "L1",
+   "situation": "missing",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o2",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 76.69
+  },
+  {
+   "seed": 10016,
+   "level": "L1",
+   "situation": "missing",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 63.404
+  },
+  {
+   "seed": 10017,
+   "level": "L1",
+   "situation": "pretray",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.5,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {
+     "P04": 1,
+     "P01": 1
+    },
+    "T2": {},
+    "T3": {
+     "P03": 1
+    }
+   },
+   "events": 2,
+   "replans": 0,
+   "episode_ms": 5569.874
+  },
+  {
+   "seed": 10017,
+   "level": "L1",
+   "situation": "pretray",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.16666666666666666,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {
+     "P04": 1
+    },
+    "T3": {
+     "P03": 1
+    }
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 82.454
+  },
+  {
+   "seed": 10017,
+   "level": "L1",
+   "situation": "pretray",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.16666666666666666,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o5",
+   "actual": {
+    "T1": {},
+    "T2": {
+     "P04": 1
+    },
+    "T3": {
+     "P03": 1
+    }
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 65.489
+  },
+  {
+   "seed": 10018,
+   "level": "L2",
+   "situation": "stacked",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 1903.736
+  },
+  {
+   "seed": 10018,
+   "level": "L2",
+   "situation": "stacked",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o5",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 127.788
+  },
+  {
+   "seed": 10018,
+   "level": "L2",
+   "situation": "stacked",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 103.147
+  },
+  {
+   "seed": 10019,
+   "level": "L1",
+   "situation": "reach",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.75,
+   "fail": "IK_FAIL",
+   "termination": "IK_FAIL",
+   "actual": {
+    "T1": {
+     "P01": 1,
+     "P04": 2
+    },
+    "T2": {},
+    "T3": {}
+   },
+   "events": 3,
+   "replans": 0,
+   "episode_ms": 4651.715
+  },
+  {
+   "seed": 10019,
+   "level": "L1",
+   "situation": "reach",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 48.202
+  },
+  {
+   "seed": 10019,
+   "level": "L1",
+   "situation": "reach",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 61.983
+  },
+  {
+   "seed": 10020,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 691.508
+  },
+  {
+   "seed": 10020,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o3",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 124.775
+  },
+  {
+   "seed": 10020,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 116.745
+  },
+  {
+   "seed": 10021,
+   "level": "L1",
+   "situation": "missing",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.4,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {
+     "P01": 1,
+     "P04": 1
+    },
+    "T2": {},
+    "T3": {}
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 2119.164
+  },
+  {
+   "seed": 10021,
+   "level": "L1",
+   "situation": "missing",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o2",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 78.477
+  },
+  {
+   "seed": 10021,
+   "level": "L1",
+   "situation": "missing",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 66.117
+  },
+  {
+   "seed": 10022,
+   "level": "L1",
+   "situation": "pretray",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.6,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {
+     "P01": 1,
+     "P04": 1
+    },
+    "T2": {
+     "P05": 1
+    },
+    "T3": {}
+   },
+   "events": 2,
+   "replans": 0,
+   "episode_ms": 3964.343
+  },
+  {
+   "seed": 10022,
+   "level": "L1",
+   "situation": "pretray",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.2,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o2",
+   "actual": {
+    "T1": {},
+    "T2": {
+     "P05": 1
+    },
+    "T3": {
+     "P04": 1
+    }
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 76.073
+  },
+  {
+   "seed": 10022,
+   "level": "L1",
+   "situation": "pretray",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.2,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {
+     "P05": 1
+    },
+    "T3": {
+     "P04": 1
+    }
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 88.032
+  },
+  {
+   "seed": 10023,
+   "level": "L1",
+   "situation": "stacked",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.5,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {
+     "P01": 1,
+     "P04": 1
+    },
+    "T2": {},
+    "T3": {}
+   },
+   "events": 2,
+   "replans": 0,
+   "episode_ms": 3893.952
+  },
+  {
+   "seed": 10023,
+   "level": "L1",
+   "situation": "stacked",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 57.912
+  },
+  {
+   "seed": 10023,
+   "level": "L1",
+   "situation": "stacked",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o2",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 51.379
+  },
+  {
+   "seed": 10024,
+   "level": "L2",
+   "situation": "reach",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 931.304
+  },
+  {
+   "seed": 10024,
+   "level": "L2",
+   "situation": "reach",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 128.804
+  },
+  {
+   "seed": 10024,
+   "level": "L2",
+   "situation": "reach",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 136.25
+  },
+  {
+   "seed": 10025,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.25,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {
+     "P01": 1
+    },
+    "T2": {},
+    "T3": {}
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 2904.119
+  },
+  {
+   "seed": 10025,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 62.934
+  },
+  {
+   "seed": 10025,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 43.14
+  },
+  {
+   "seed": 10026,
+   "level": "L1",
+   "situation": "missing",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.2,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {},
+    "T2": {
+     "P02": 1
+    },
+    "T3": {}
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 2708.249
+  },
+  {
+   "seed": 10026,
+   "level": "L1",
+   "situation": "missing",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 54.318
+  },
+  {
+   "seed": 10026,
+   "level": "L1",
+   "situation": "missing",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o4",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 63.919
+  },
+  {
+   "seed": 10027,
+   "level": "L1",
+   "situation": "pretray",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.2,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {
+     "P02": 1
+    },
+    "T3": {
+     "P05": 1
+    }
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 550.994
+  },
+  {
+   "seed": 10027,
+   "level": "L1",
+   "situation": "pretray",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.2,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o2",
+   "actual": {
+    "T1": {},
+    "T2": {
+     "P02": 1
+    },
+    "T3": {
+     "P05": 1
+    }
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 46.331
+  },
+  {
+   "seed": 10027,
+   "level": "L1",
+   "situation": "pretray",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.2,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {
+     "P02": 1
+    },
+    "T3": {
+     "P05": 1
+    }
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 56.754
+  },
+  {
+   "seed": 10028,
+   "level": "L1",
+   "situation": "stacked",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.5,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {
+     "P05": 2
+    },
+    "T3": {
+     "P02": 1
+    }
+   },
+   "events": 3,
+   "replans": 0,
+   "episode_ms": 4678.925
+  },
+  {
+   "seed": 10028,
+   "level": "L1",
+   "situation": "stacked",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 43.811
+  },
+  {
+   "seed": 10028,
+   "level": "L1",
+   "situation": "stacked",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 47.483
+  },
+  {
+   "seed": 10029,
+   "level": "L1",
+   "situation": "reach",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 1513.328
+  },
+  {
+   "seed": 10029,
+   "level": "L1",
+   "situation": "reach",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 68.906
+  },
+  {
+   "seed": 10029,
+   "level": "L1",
+   "situation": "reach",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 49.064
+  },
+  {
+   "seed": 10030,
+   "level": "L2",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.3333333333333333,
+   "fail": "IK_FAIL",
+   "termination": "IK_FAIL",
+   "actual": {
+    "T1": {
+     "P04": 2
+    },
+    "T2": {},
+    "T3": {}
+   },
+   "events": 2,
+   "replans": 0,
+   "episode_ms": 7558.245
+  },
+  {
+   "seed": 10030,
+   "level": "L2",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 150.555
+  },
+  {
+   "seed": 10030,
+   "level": "L2",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 172.133
+  },
+  {
+   "seed": 10031,
+   "level": "L1",
+   "situation": "missing",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.4,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {},
+    "T2": {
+     "P05": 1,
+     "P02": 1
+    },
+    "T3": {}
+   },
+   "events": 2,
+   "replans": 0,
+   "episode_ms": 4352.026
+  },
+  {
+   "seed": 10031,
+   "level": "L1",
+   "situation": "missing",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 100.458
+  },
+  {
+   "seed": 10031,
+   "level": "L1",
+   "situation": "missing",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 135.561
+  },
+  {
+   "seed": 10032,
+   "level": "L1",
+   "situation": "pretray",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.25,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {
+     "P05": 1
+    },
+    "T2": {
+     "P02": 1
+    },
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 1343.91
+  },
+  {
+   "seed": 10032,
+   "level": "L1",
+   "situation": "pretray",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.25,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {
+     "P05": 1
+    },
+    "T2": {
+     "P02": 1
+    },
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 38.618
+  },
+  {
+   "seed": 10032,
+   "level": "L1",
+   "situation": "pretray",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.25,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o3",
+   "actual": {
+    "T1": {
+     "P05": 1
+    },
+    "T2": {
+     "P02": 1
+    },
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 69.219
+  },
+  {
+   "seed": 10033,
+   "level": "L1",
+   "situation": "stacked",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.16666666666666666,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {
+     "P04": 1
+    },
+    "T2": {},
+    "T3": {}
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 2312.104
+  },
+  {
+   "seed": 10033,
+   "level": "L1",
+   "situation": "stacked",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 51.338
+  },
+  {
+   "seed": 10033,
+   "level": "L1",
+   "situation": "stacked",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 64.076
+  },
+  {
+   "seed": 10034,
+   "level": "L1",
+   "situation": "reach",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.5,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {},
+    "T2": {
+     "P02": 2,
+     "P05": 1
+    },
+    "T3": {}
+   },
+   "events": 3,
+   "replans": 0,
+   "episode_ms": 7626.29
+  },
+  {
+   "seed": 10034,
+   "level": "L1",
+   "situation": "reach",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 139.218
+  },
+  {
+   "seed": 10034,
+   "level": "L1",
+   "situation": "reach",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o2",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 130.884
+  },
+  {
+   "seed": 10035,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.2,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {
+     "P01": 1
+    },
+    "T2": {},
+    "T3": {}
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 3339.844
+  },
+  {
+   "seed": 10035,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 71.172
+  },
+  {
+   "seed": 10035,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o2",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 62.48
+  },
+  {
+   "seed": 10036,
+   "level": "L2",
+   "situation": "missing",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 2296.653
+  },
+  {
+   "seed": 10036,
+   "level": "L2",
+   "situation": "missing",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 109.56
+  },
+  {
+   "seed": 10036,
+   "level": "L2",
+   "situation": "missing",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.2,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {
+     "P02": 1
+    },
+    "T3": {}
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 2810.37
+  },
+  {
+   "seed": 10037,
+   "level": "L1",
+   "situation": "pretray",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.25,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {
+     "P03": 1
+    },
+    "T2": {
+     "P05": 1
+    },
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 592.799
+  },
+  {
+   "seed": 10037,
+   "level": "L1",
+   "situation": "pretray",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.25,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {
+     "P03": 1
+    },
+    "T2": {
+     "P05": 1
+    },
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 42.508
+  },
+  {
+   "seed": 10037,
+   "level": "L1",
+   "situation": "pretray",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.25,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o3",
+   "actual": {
+    "T1": {
+     "P03": 1
+    },
+    "T2": {
+     "P05": 1
+    },
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 40.113
+  },
+  {
+   "seed": 10038,
+   "level": "L1",
+   "situation": "stacked",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 1286.917
+  },
+  {
+   "seed": 10038,
+   "level": "L1",
+   "situation": "stacked",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 44.162
+  },
+  {
+   "seed": 10038,
+   "level": "L1",
+   "situation": "stacked",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 45.477
+  },
+  {
+   "seed": 10039,
+   "level": "L1",
+   "situation": "reach",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 1274.71
+  },
+  {
+   "seed": 10039,
+   "level": "L1",
+   "situation": "reach",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 43.713
+  },
+  {
+   "seed": 10039,
+   "level": "L1",
+   "situation": "reach",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 66.891
+  },
+  {
+   "seed": 10040,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 601.895
+  },
+  {
+   "seed": 10040,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 71.337
+  },
+  {
+   "seed": 10040,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 60.299
+  },
+  {
+   "seed": 10041,
+   "level": "L1",
+   "situation": "missing",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.2,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {
+     "P01": 1
+    },
+    "T2": {},
+    "T3": {}
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 3235.95
+  },
+  {
+   "seed": 10041,
+   "level": "L1",
+   "situation": "missing",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 101.296
+  },
+  {
+   "seed": 10041,
+   "level": "L1",
+   "situation": "missing",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 65.205
+  },
+  {
+   "seed": 10042,
+   "level": "L2",
+   "situation": "pretray",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.6666666666666666,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {
+     "P01": 1
+    },
+    "T2": {
+     "P02": 1,
+     "P05": 1
+    },
+    "T3": {
+     "P03": 1
+    }
+   },
+   "events": 4,
+   "replans": 0,
+   "episode_ms": 9073.796
+  },
+  {
+   "seed": 10042,
+   "level": "L2",
+   "situation": "pretray",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.16666666666666666,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {
+     "P04": 1
+    },
+    "T2": {},
+    "T3": {
+     "P02": 1
+    }
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 65.138
+  },
+  {
+   "seed": 10042,
+   "level": "L2",
+   "situation": "pretray",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.16666666666666666,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o4",
+   "actual": {
+    "T1": {
+     "P04": 1
+    },
+    "T2": {},
+    "T3": {
+     "P02": 1
+    }
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 60.276
+  },
+  {
+   "seed": 10043,
+   "level": "L2",
+   "situation": "stacked",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.3333333333333333,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {
+     "P05": 1,
+     "P02": 1
+    },
+    "T3": {}
+   },
+   "events": 2,
+   "replans": 0,
+   "episode_ms": 6899.314
+  },
+  {
+   "seed": 10043,
+   "level": "L2",
+   "situation": "stacked",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o2",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 105.762
+  },
+  {
+   "seed": 10043,
+   "level": "L2",
+   "situation": "stacked",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o4",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 141.122
+  },
+  {
+   "seed": 10044,
+   "level": "L1",
+   "situation": "reach",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.2,
+   "fail": "IK_FAIL",
+   "termination": "IK_FAIL",
+   "actual": {
+    "T1": {
+     "P04": 1
+    },
+    "T2": {},
+    "T3": {}
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 4041.497
+  },
+  {
+   "seed": 10044,
+   "level": "L1",
+   "situation": "reach",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 69.498
+  },
+  {
+   "seed": 10044,
+   "level": "L1",
+   "situation": "reach",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 50.684
+  },
+  {
+   "seed": 10045,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 1444.954
+  },
+  {
+   "seed": 10045,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 46.508
+  },
+  {
+   "seed": 10045,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 64.142
+  },
+  {
+   "seed": 10046,
+   "level": "L1",
+   "situation": "missing",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 647.354
+  },
+  {
+   "seed": 10046,
+   "level": "L1",
+   "situation": "missing",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 74.861
+  },
+  {
+   "seed": 10046,
+   "level": "L1",
+   "situation": "missing",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 78.303
+  },
+  {
+   "seed": 10047,
+   "level": "L1",
+   "situation": "pretray",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.5,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {
+     "P01": 1,
+     "P04": 1
+    },
+    "T2": {},
+    "T3": {}
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 1222.704
+  },
+  {
+   "seed": 10047,
+   "level": "L1",
+   "situation": "pretray",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.25,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o2",
+   "actual": {
+    "T1": {
+     "P01": 1
+    },
+    "T2": {
+     "P04": 1
+    },
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 37.052
+  },
+  {
+   "seed": 10047,
+   "level": "L1",
+   "situation": "pretray",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.25,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o3",
+   "actual": {
+    "T1": {
+     "P01": 1
+    },
+    "T2": {
+     "P04": 1
+    },
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 37.982
+  },
+  {
+   "seed": 10048,
+   "level": "L2",
+   "situation": "stacked",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 729.399
+  },
+  {
+   "seed": 10048,
+   "level": "L2",
+   "situation": "stacked",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 719.499
+  },
+  {
+   "seed": 10048,
+   "level": "L2",
+   "situation": "stacked",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 124.186
+  },
+  {
+   "seed": 10049,
+   "level": "L1",
+   "situation": "reach",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.25,
+   "fail": "IK_FAIL",
+   "termination": "COLLISION",
+   "actual": {
+    "T1": {},
+    "T2": {
+     "P02": 1
+    },
+    "T3": {}
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 2522.55
+  },
+  {
+   "seed": 10049,
+   "level": "L1",
+   "situation": "reach",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 48.615
+  },
+  {
+   "seed": 10049,
+   "level": "L1",
+   "situation": "reach",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o2",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 39.66
+  },
+  {
+   "seed": 10050,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": true,
+   "progress": 1.0,
+   "fail": null,
+   "termination": "completed",
+   "actual": {
+    "T1": {
+     "P01": 1,
+     "P04": 1
+    },
+    "T2": {
+     "P02": 1,
+     "P05": 1
+    },
+    "T3": {}
+   },
+   "events": 4,
+   "replans": 0,
+   "episode_ms": 6333.358
+  },
+  {
+   "seed": 10050,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 63.525
+  },
+  {
+   "seed": 10050,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 51.705
+  },
+  {
+   "seed": 10051,
+   "level": "L1",
+   "situation": "missing",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 569.281
+  },
+  {
+   "seed": 10051,
+   "level": "L1",
+   "situation": "missing",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o3",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 65.535
+  },
+  {
+   "seed": 10051,
+   "level": "L1",
+   "situation": "missing",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 73.091
+  },
+  {
+   "seed": 10052,
+   "level": "L1",
+   "situation": "pretray",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.5,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {
+     "P01": 1,
+     "P04": 1
+    },
+    "T2": {},
+    "T3": {
+     "P02": 1
+    }
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 3812.347
+  },
+  {
+   "seed": 10052,
+   "level": "L1",
+   "situation": "pretray",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.25,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o3",
+   "actual": {
+    "T1": {
+     "P04": 1
+    },
+    "T2": {},
+    "T3": {
+     "P02": 1
+    }
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 48.228
+  },
+  {
+   "seed": 10052,
+   "level": "L1",
+   "situation": "pretray",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.25,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {
+     "P04": 1
+    },
+    "T2": {},
+    "T3": {
+     "P02": 1
+    }
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 63.696
+  },
+  {
+   "seed": 10053,
+   "level": "L1",
+   "situation": "stacked",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.16666666666666666,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {
+     "P01": 1
+    },
+    "T2": {},
+    "T3": {}
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 4585.695
+  },
+  {
+   "seed": 10053,
+   "level": "L1",
+   "situation": "stacked",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o2",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 90.895
+  },
+  {
+   "seed": 10053,
+   "level": "L1",
+   "situation": "stacked",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 63.514
+  },
+  {
+   "seed": 10054,
+   "level": "L2",
+   "situation": "reach",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 2342.602
+  },
+  {
+   "seed": 10054,
+   "level": "L2",
+   "situation": "reach",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 157.336
+  },
+  {
+   "seed": 10054,
+   "level": "L2",
+   "situation": "reach",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o3",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 120.411
+  },
+  {
+   "seed": 10055,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 593.44
+  },
+  {
+   "seed": 10055,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 63.021
+  },
+  {
+   "seed": 10055,
+   "level": "L1",
+   "situation": "standard",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 55.724
+  },
+  {
+   "seed": 10056,
+   "level": "L1",
+   "situation": "missing",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.0,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 1250.859
+  },
+  {
+   "seed": 10056,
+   "level": "L1",
+   "situation": "missing",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 70.053
+  },
+  {
+   "seed": 10056,
+   "level": "L1",
+   "situation": "missing",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o2",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 74.331
+  },
+  {
+   "seed": 10057,
+   "level": "L1",
+   "situation": "pretray",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.5,
+   "fail": "GRASP_SLIP",
+   "termination": "GRASP_SLIP",
+   "actual": {
+    "T1": {
+     "P02": 1
+    },
+    "T2": {
+     "P02": 1,
+     "P05": 1
+    },
+    "T3": {}
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 4007.678
+  },
+  {
+   "seed": 10057,
+   "level": "L1",
+   "situation": "pretray",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.25,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {
+     "P02": 1
+    },
+    "T2": {
+     "P05": 1
+    },
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 54.254
+  },
+  {
+   "seed": 10057,
+   "level": "L1",
+   "situation": "pretray",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.25,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {
+     "P02": 1
+    },
+    "T2": {
+     "P05": 1
+    },
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 76.165
+  },
+  {
+   "seed": 10058,
+   "level": "L1",
+   "situation": "stacked",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.3333333333333333,
+   "fail": "IK_FAIL",
+   "termination": "IK_FAIL",
+   "actual": {
+    "T1": {
+     "P04": 2
+    },
+    "T2": {},
+    "T3": {}
+   },
+   "events": 2,
+   "replans": 0,
+   "episode_ms": 5660.005
+  },
+  {
+   "seed": 10058,
+   "level": "L1",
+   "situation": "stacked",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 47.61
+  },
+  {
+   "seed": 10058,
+   "level": "L1",
+   "situation": "stacked",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o1",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 78.409
+  },
+  {
+   "seed": 10059,
+   "level": "L1",
+   "situation": "reach",
+   "instr": null,
+   "arm_mode": "auto",
+   "success": false,
+   "progress": 0.25,
+   "fail": "IK_FAIL",
+   "termination": "IK_FAIL",
+   "actual": {
+    "T1": {
+     "P04": 1
+    },
+    "T2": {},
+    "T3": {}
+   },
+   "events": 1,
+   "replans": 0,
+   "episode_ms": 4502.723
+  },
+  {
+   "seed": 10059,
+   "level": "L1",
+   "situation": "reach",
+   "instr": null,
+   "arm_mode": "left",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o0",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 74.968
+  },
+  {
+   "seed": 10059,
+   "level": "L1",
+   "situation": "reach",
+   "instr": null,
+   "arm_mode": "right",
+   "success": false,
+   "progress": 0.0,
+   "fail": "PLAN_VIOLATION",
+   "termination": "unreachable:o2",
+   "actual": {
+    "T1": {},
+    "T2": {},
+    "T3": {}
+   },
+   "events": 0,
+   "replans": 0,
+   "episode_ms": 60.448
+  }
+ ]
+}
