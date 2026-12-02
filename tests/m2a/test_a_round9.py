@@ -4,10 +4,13 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
+from m2a.run import batch
 from m2a.sim.skill_bench import make_trial, run_trial
 from m2a.sim.skills import (
-    SkillRunner, _P05M15Zm5Runner, _P05M15Zp5Runner,
-    _P05M25Zm5Runner, _P05M25Zp5Runner, _SettleCloseRunner, _SlowLiftRunner,
+    SkillRunner, _HoldOnAttachRunner, _HoldOnAttachD02Runner, _HoldOnAttachD10Runner,
+    _HoldOnAttachD10NoP05Runner,
+    _P05M15Zm5Runner, _P05M15Zp5Runner, _P05M25Zm5Runner, _P05M25Zp5Runner,
+    _SettleCloseRunner, _SlowLiftRunner,
 )
 
 
@@ -56,6 +59,61 @@ def test_slow_lift_only_changes_enabled_p_gate_timing():
     calls.clear()
     assert runner._execute_lift('right', [1], 0) is None
     assert calls == [(('right', 1, .24), {})]
+
+
+@pytest.mark.parametrize('cls,delta', (
+    (_HoldOnAttachD02Runner, .02), (_HoldOnAttachRunner, .05), (_HoldOnAttachD10Runner, .10)))
+def test_hold_on_attach_targets_current_q_plus_closing_delta(cls, delta):
+    q = np.array([.1, .2, .3, -.4, -.5, -.6, -.7])
+    model = SimpleNamespace(
+        actuator_trnid=np.column_stack((np.arange(7), np.zeros(7, dtype=int))),
+        jnt_qposadr=np.arange(7),
+        actuator_ctrlrange=np.array([[-2., 2.]] * 7),
+    )
+    env = SimpleNamespace(hand_act={'left': np.arange(7)}, model=model,
+                          data=SimpleNamespace(qpos=q.copy()))
+    runner = cls(env, 'P-gate'); runner.legacy_place = False
+    profile = {'close': [0, .64, 1.32, -1.05, -1.3, -1.05, -1.3],
+               'close_from_open': False}
+    expected = q + delta * np.array([0, 1, 1, -1, -1, -1, -1])
+    assert np.allclose(runner._ctrl_on_attach('left', 'o0', profile), expected)
+    runner.mode = 'P-phys'
+    assert runner._ctrl_on_attach('left', 'o0', profile) is None
+
+
+def test_hold_on_attach_d10_no_p05_is_part_scoped():
+    profile = {'close': [0, .64, 1.32, -1.05, -1.3, -1.05, -1.3],
+               'close_from_open': False}
+    model = SimpleNamespace(
+        actuator_trnid=np.column_stack((np.arange(7), np.zeros(7, dtype=int))),
+        jnt_qposadr=np.arange(7), actuator_ctrlrange=np.array([[-2., 2.]] * 7))
+    env = SimpleNamespace(hand_act={'left': np.arange(7)}, model=model,
+                          data=SimpleNamespace(qpos=np.zeros(7)), object_parts={'p05': 'P05', 'p01': 'P01'})
+    runner = _HoldOnAttachD10NoP05Runner(env, 'P-gate'); runner.legacy_place = False
+    assert runner._ctrl_on_attach('left', 'p05', profile) is None
+    assert runner._ctrl_on_attach('left', 'p01', profile) is not None
+
+
+def test_batch_skill_variant_is_dev_only(monkeypatch, capsys):
+    monkeypatch.setenv(batch.SKILL_VARIANT_ENV, 'hold_on_attach_d10_noP05')
+    assert batch._skill_runner_factory() is _HoldOnAttachD10NoP05Runner
+    with pytest.raises(SystemExit):
+        batch.main(['--final-test', '--start', '90000', '--end', '90099'])
+    assert '--final-test does not allow M2A_SKILL_VARIANT' in capsys.readouterr().err
+
+
+def test_batch_default_skill_factory_is_unchanged(monkeypatch):
+    monkeypatch.delenv(batch.SKILL_VARIANT_ENV, raising=False)
+    assert batch._skill_runner_factory() is None
+
+
+def test_hold_on_attach_ctrl_is_not_overwritten_after_weld():
+    trial = make_trial('P01', 'left_zone', 'T2', 0, 0)
+    row = run_trial(trial, variant='hold_on_attach', trace=True)
+    assert row['skills']['grasp_lift']['ok'], row
+    events = row['skills']['grasp_lift']['events']
+    held = [s['hand_ctrl'] for s in events['r9_grasp_steps'] if s['weld_active']]
+    assert held and all(np.allclose(ctrl, events['hold_on_attach_ctrl']) for ctrl in held)
 
 
 def test_settle_close_is_opt_in_hook():

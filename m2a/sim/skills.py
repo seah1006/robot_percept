@@ -329,7 +329,7 @@ class SkillRunner:
         sign = 1 if arm == 'left' else -1
         candidate = None if predicted else oid
         h = e.hand_act[arm]; steps = math.ceil(.4/e.model.opt.timestep)
-        attached = False; peak = []; selected = None
+        attached = False; peak = []; selected = None; attached_ctrl = None
         slips = e.grasp_slips[arm]
         if self._r9_trace:
             self.events['r9_grasp_steps'] = []
@@ -337,7 +337,7 @@ class SkillRunner:
             self._r9_trace_context = (arm, candidate, 'closure')
         for i in range(1, steps+1, 4):
             end = min(i+3, steps); f = min(1., end / (steps*.7))
-            e.data.ctrl[h] = hand_command(profile, f, sign)
+            e.data.ctrl[h] = (hand_command(profile, f, sign) if attached_ctrl is None else attached_ctrl)
             e.closed[arm] = f >= .85
             if self._r9_trace:
                 self._r9_trace_context = (arm, candidate, 'closure') if candidate is not None else None
@@ -355,6 +355,9 @@ class SkillRunner:
                 attached = e.attach(arm, candidate, oracle=self.mode == 'P-oracle')
                 if attached:
                     selected = contacts
+                    attached_ctrl = self._ctrl_on_attach(arm, candidate, profile)
+                    if attached_ctrl is not None:
+                        e.data.ctrl[h] = attached_ctrl
         if self.mode == 'P-phys':
             thumb = candidate is not None and 'thumb' in e.contact_fingers(arm, candidate)
         else:
@@ -387,6 +390,9 @@ class SkillRunner:
         if e.get_gt_objects()[oid]['xyz'][2] < at[2] + .055 or not self.is_attached(arm, oid):
             return 'GRASP_SLIP'
         self.held[arm] = (oid, R)
+        return None
+
+    def _ctrl_on_attach(self, arm, oid, profile):
         return None
 
     def _after_close(self, arm, oid, slips):
@@ -732,6 +738,44 @@ class SkillRunner:
         reason = self._move(arm, q, .4)
         e.step(math.ceil(.35/e.model.opt.timestep))
         return reason
+
+
+class _HoldOnAttachRunner(SkillRunner):
+    """R9 candidate: freeze a light closing target at P-gate attachment."""
+    attach_delta = .05  # imposed
+
+    def _ctrl_on_attach(self, arm, oid, profile):
+        if self.mode != 'P-gate' or getattr(self, 'legacy_place', False):
+            return None
+        e = self.env
+        acts = np.asarray(e.hand_act[arm], dtype=int)
+        joints = e.model.actuator_trnid[acts, 0]
+        q = e.data.qpos[e.model.jnt_qposadr[joints]].copy()
+        sign = 1 if arm == 'left' else -1
+        close = hand_command(profile, 1., sign)
+        direction = np.sign(close)
+        ctrl = q + self.attach_delta * direction
+        ctrl = np.clip(ctrl, e.model.actuator_ctrlrange[acts, 0], e.model.actuator_ctrlrange[acts, 1])
+        self.events.update(hold_on_attach_delta=float(self.attach_delta),
+                           hold_on_attach_q=q.tolist(), hold_on_attach_ctrl=ctrl.tolist())
+        return ctrl
+
+
+class _HoldOnAttachD02Runner(_HoldOnAttachRunner):
+    attach_delta = .02  # imposed
+
+
+class _HoldOnAttachD10Runner(_HoldOnAttachRunner):
+    attach_delta = .10  # imposed
+
+
+class _HoldOnAttachD10NoP05Runner(_HoldOnAttachD10Runner):
+    """Apply D10 to every part except P05, whose tuning result regressed."""
+
+    def _ctrl_on_attach(self, arm, oid, profile):
+        if self.env.object_parts.get(oid) == 'P05':
+            return None
+        return super()._ctrl_on_attach(arm, oid, profile)
 
 
 class _SettleCloseRunner(SkillRunner):

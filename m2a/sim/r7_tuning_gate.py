@@ -1,7 +1,7 @@
 """Check complete, paired R7 tuning results before opening the holdout."""
+import argparse
 from collections import Counter
 import json
-import sys
 
 from m2a.common import M2A
 from .skill_bench import PARTS
@@ -26,13 +26,19 @@ def compare(before, after, clutter):
     return sum(wins.values()), {p: wins[p] - old[p] for p in PARTS}
 
 
-def main():
-    variant, = sys.argv[1:]
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('variant')
+    ap.add_argument('--base-tag', help='complete bench tag without the bench_ prefix')
+    ap.add_argument('--candidate-tag', help='complete bench tag without the bench_ prefix')
+    args = ap.parse_args(argv)
+    base_tag = args.base_tag or 'r7_base'
+    candidate_tag = args.candidate_tag or f'r7_{args.variant}'
     raw = M2A / 'notes' / 'wsa_gate_raw'
     passed = True
     for clutter, target in TARGETS.items():
-        before, after = ([json.loads(line) for line in (raw / f'bench_r7_{tag}_{clutter}.jsonl').read_text(encoding='utf-8').splitlines()]
-                         for tag in ('base', variant))
+        before, after = ([json.loads(line) for line in (raw / f'bench_{tag}_{clutter}.jsonl').read_text(encoding='utf-8').splitlines()]
+                         for tag in (base_tag, candidate_tag))
         success, deltas = compare(before, after, clutter)
         ok = success >= target and min(deltas.values()) >= -1
         print(f'clutter={clutter}: {success}/192 (target {target}); deltas {deltas}; passed={ok}')

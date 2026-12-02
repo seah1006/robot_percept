@@ -1,0 +1,2 @@
+clutter=0: 140/192 (target 140); deltas {'P01': 6, 'P02': 7, 'P03': 2, 'P04': 1, 'P05': 0, 'P06': 4}; passed=True
+clutter=3: 118/192 (target 115); deltas {'P01': 3, 'P02': 6, 'P03': 4, 'P04': 5, 'P05': 0, 'P06': 2}; passed=True

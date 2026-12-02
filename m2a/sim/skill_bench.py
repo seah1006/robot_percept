@@ -149,14 +149,20 @@ def run_trial(trial, mode='P-gate', legacy=False, continuous_lift=False, variant
                          _LowerCarryFallbackRunner, _SupportedUprightRunner,
                          _VerticalExitRunner, _VerticalUprightRunner, _CarryBridgeRunner,
                          _SettleCloseRunner, _SlowLiftRunner, _P05M15Zm5Runner,
-                         _P05M15Zp5Runner, _P05M25Zm5Runner, _P05M25Zp5Runner)
+                         _P05M15Zp5Runner, _P05M25Zm5Runner, _P05M25Zp5Runner,
+                         _HoldOnAttachRunner, _HoldOnAttachD02Runner, _HoldOnAttachD10Runner,
+                         _HoldOnAttachD10NoP05Runner)
     runners = {'baseline': SkillRunner, 'continuous': _ContinuousLiftRunner,
                'short_hold': _ShortFirstHoldRunner, 'lower_carry': _LowerCarryFallbackRunner,
                'supported_upright': _SupportedUprightRunner, 'vertical_exit': _VerticalExitRunner,
                'vertical_upright': _VerticalUprightRunner, 'carry_bridge': _CarryBridgeRunner,
                'settle_close': _SettleCloseRunner, 'slow_lift': _SlowLiftRunner,
                'p05_m15_zm5': _P05M15Zm5Runner, 'p05_m15_zp5': _P05M15Zp5Runner,
-               'p05_m25_zm5': _P05M25Zm5Runner, 'p05_m25_zp5': _P05M25Zp5Runner}
+               'p05_m25_zm5': _P05M25Zm5Runner, 'p05_m25_zp5': _P05M25Zp5Runner,
+               'hold_on_attach_d02': _HoldOnAttachD02Runner,
+               'hold_on_attach': _HoldOnAttachRunner,
+               'hold_on_attach_d10': _HoldOnAttachD10Runner,
+               'hold_on_attach_d10_noP05': _HoldOnAttachD10NoP05Runner}
     runner = runners['continuous' if continuous_lift else variant]
     if legacy:
         from . import grasp_profiles
@@ -248,7 +254,8 @@ def main():
     ap.add_argument('--variant', choices=('baseline', 'continuous', 'short_hold', 'lower_carry', 'supported_upright',
                                         'vertical_exit', 'vertical_upright', 'carry_bridge', 'settle_close',
                                         'slow_lift', 'p05_m15_zm5', 'p05_m15_zp5', 'p05_m25_zm5',
-                                        'p05_m25_zp5'), default='baseline')
+                                        'p05_m25_zp5', 'hold_on_attach_d02', 'hold_on_attach',
+                                        'hold_on_attach_d10', 'hold_on_attach_d10_noP05'), default='baseline')
     ap.add_argument('--screen', action='store_true', help='48 tuning trials (four per part and clutter)')
     ap.add_argument('--tuning-ik-screen', action='store_true', help='replay baseline tuning placement IK failures')
     ap.add_argument('--trace-seeds', help='text file of tuning seeds for read-only tracing')

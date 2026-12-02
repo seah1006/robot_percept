@@ -32,3 +32,11 @@
 ## 한계
 - 진단 표본 26개로 전체 tuning 분포를 추정하지 않는다.
 - 성공 대조와 실패의 peak 비교 구간이 다르므로 가속도·오차 수치는 인과 추정이 아니라 반례 확인용이다.
+
+## 후속 후보: hold_on_attach δ=0.10
+
+- 기존 lift-slip trace 10개를 같은 seed로 재실행했다. 원자료 `wsa_gate_raw/bench_r9_trace_hold_d10.jsonl`.
+- P-gate weld가 붙은 다음 제어 주기부터 각 closing 관절 ctrl을 `현재 q + closing 방향×0.10 rad`로 고정했다. δ는 **(임의 지정)**이며 gain, effort, gate, grace는 그대로다.
+- lift 중 0-contact 발생은 기준선 10/10 → 후보 2/10으로 감소했다.
+- 두 0-contact도 0.2 s grace 안에 회복해 grasp_lift는 10/10 성공했다. 최종 cycle은 9/10 성공했고 나머지 1건은 후속 `place/COLLISION`이었다.
+- 이 결과는 weld 후 계속 최종 closure 목표로 밀던 제어가 접촉 상실에 기여했다는 가설과 일치하지만, 후속 배치 자세 변화까지 안전하다는 뜻은 아니다.
