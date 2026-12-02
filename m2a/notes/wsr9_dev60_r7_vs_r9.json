@@ -1,0 +1,193 @@
+{
+ "B0-script/O3-knn": {
+  "n": 60,
+  "r7": 3,
+  "r9": 2,
+  "r7_wilson": [
+   0.017,
+   0.137
+  ],
+  "r9_wilson": [
+   0.009,
+   0.114
+  ],
+  "succ_diff_boot": [
+   -0.067,
+   0.033
+  ],
+  "prog_r7": 0.233,
+  "prog_r9": 0.307,
+  "prog_diff_boot": [
+   0.018,
+   0.131
+  ],
+  "by_level": {
+   "L1": [
+    3,
+    1,
+    48
+   ],
+   "L2": [
+    0,
+    1,
+    12
+   ]
+  },
+  "fails_r7": {
+   "IK_FAIL": 17,
+   "TIMEOUT": 4,
+   "MISID": 7,
+   "GRASP_SLIP": 29
+  },
+  "fails_r9": {
+   "IK_FAIL": 32,
+   "TIMEOUT": 4,
+   "MISID": 8,
+   "FALSE_COMPLETION": 2,
+   "GRASP_SLIP": 12
+  }
+ },
+ "B1/O3-knn": {
+  "n": 60,
+  "r7": 1,
+  "r9": 4,
+  "r7_wilson": [
+   0.003,
+   0.089
+  ],
+  "r9_wilson": [
+   0.026,
+   0.159
+  ],
+  "succ_diff_boot": [
+   0.0,
+   0.117
+  ],
+  "prog_r7": 0.189,
+  "prog_r9": 0.327,
+  "prog_diff_boot": [
+   0.08,
+   0.205
+  ],
+  "by_level": {
+   "L1": [
+    1,
+    4,
+    48
+   ],
+   "L2": [
+    0,
+    0,
+    12
+   ]
+  },
+  "fails_r7": {
+   "IK_FAIL": 14,
+   "TIMEOUT": 4,
+   "MISID": 4,
+   "GRASP_SLIP": 37
+  },
+  "fails_r9": {
+   "IK_FAIL": 24,
+   "TIMEOUT": 4,
+   "MISID": 4,
+   "GRASP_SLIP": 23,
+   "FALSE_COMPLETION": 1
+  }
+ },
+ "B4/O3-knn": {
+  "n": 60,
+  "r7": 0,
+  "r9": 0,
+  "r7_wilson": [
+   0,
+   0.06
+  ],
+  "r9_wilson": [
+   0,
+   0.06
+  ],
+  "succ_diff_boot": [
+   0.0,
+   0.0
+  ],
+  "prog_r7": 0.138,
+  "prog_r9": 0.2,
+  "prog_diff_boot": [
+   0.031,
+   0.093
+  ],
+  "by_level": {
+   "L1": [
+    0,
+    0,
+    48
+   ],
+   "L2": [
+    0,
+    0,
+    12
+   ]
+  },
+  "fails_r7": {
+   "PERCEPT_MISS": 13,
+   "GRASP_SLIP": 37,
+   "IK_FAIL": 1,
+   "MISID": 3,
+   "PLAN_VIOLATION": 5,
+   "TIMEOUT": 1
+  },
+  "fails_r9": {
+   "PERCEPT_MISS": 23,
+   "GRASP_SLIP": 20,
+   "PLAN_VIOLATION": 10,
+   "MISID": 3,
+   "IK_FAIL": 3,
+   "TIMEOUT": 1
+  }
+ },
+ "B1/O0": {
+  "n": 60,
+  "r7": 2,
+  "r9": 8,
+  "r7_wilson": [
+   0.009,
+   0.114
+  ],
+  "r9_wilson": [
+   0.069,
+   0.242
+  ],
+  "succ_diff_boot": [
+   0.033,
+   0.183
+  ],
+  "prog_r7": 0.266,
+  "prog_r9": 0.407,
+  "prog_diff_boot": [
+   0.081,
+   0.205
+  ],
+  "by_level": {
+   "L1": [
+    2,
+    8,
+    48
+   ],
+   "L2": [
+    0,
+    0,
+    12
+   ]
+  },
+  "fails_r7": {
+   "IK_FAIL": 23,
+   "GRASP_SLIP": 34,
+   "TIMEOUT": 1
+  },
+  "fails_r9": {
+   "IK_FAIL": 33,
+   "GRASP_SLIP": 19
+  }
+ }
+}

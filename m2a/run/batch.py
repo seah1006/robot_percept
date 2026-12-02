@@ -24,6 +24,18 @@ PERCEPTIONS = ('O0', 'fake-O3', 'O3-depth', 'O3-knn')
 from .o3_config import CROP_SIZE, GALLERY, GALLERY_SHA256, GALLERY_VERSION, load_gallery
 _ENV = _LAYOUT = _O3 = None
 SEAL_RUNS_DIR = Path('m2a/notes/wse_seal_runs')
+SKILL_VARIANT_ENV = 'M2A_SKILL_VARIANT'
+DEV_SKILL_VARIANTS = ('hold_on_attach_d10_noP05',)
+
+
+def _skill_runner_factory():
+    variant = os.environ.get(SKILL_VARIANT_ENV)
+    if not variant:
+        return None
+    if variant not in DEV_SKILL_VARIANTS:
+        raise ValueError(f'unsupported {SKILL_VARIANT_ENV}: {variant}')
+    from m2a.sim.skills import _HoldOnAttachD10NoP05Runner
+    return _HoldOnAttachD10NoP05Runner
 
 
 def _init(mode='O0'):
@@ -60,7 +72,8 @@ def _job(args):
                 capacity.update(step['parts'])
         perception = O3Perception(o3=_O3, board_capacity=capacity, reobserve_missing=reobserve)
     return run_episode(seed, split, level, situation, config, R=R, perturb=perturb, prune_reach=prune, perception=perception,
-                       grasp_mode=grasp_mode, env=_ENV, layout=_LAYOUT, final_test=final_test)
+                       grasp_mode=grasp_mode, env=_ENV, layout=_LAYOUT, final_test=final_test,
+                       runner_factory=_skill_runner_factory())
 
 
 def wilson(successes, total):
@@ -186,6 +199,11 @@ def main(argv=None):
     p.add_argument('--final-test', action='store_true', help='run the one-time sealed test set')
     p.add_argument('--seal', type=Path, help='sealed-test manifest')
     args = p.parse_args(argv)
+    skill_variant = os.environ.get(SKILL_VARIANT_ENV)
+    if skill_variant and skill_variant not in DEV_SKILL_VARIANTS:
+        p.error(f'unsupported {SKILL_VARIANT_ENV}: {skill_variant}')
+    if args.final_test and skill_variant:
+        p.error(f'--final-test does not allow {SKILL_VARIANT_ENV}')
     if args.final_test:
         if (args.start, args.end) != (90000, 90099):
             p.error('final test requires the complete seed range 90000..90099')
@@ -247,6 +265,7 @@ def main(argv=None):
         cli_config.pop('seal')
     config = cli_config | {'runs_dir': str(args.runs_dir), 'observation': args.perception, 'split': split,
                            'commit': commit, 'layout_sha256': layout_sha, 'jobs': jobs, 'retry_per_object': RETRY_LIMIT,
+                           'skill_variant': skill_variant,
                            'evaluation_label': 'DEBUG: P-oracle, 성능 아님' if args.grasp_mode == 'P-oracle'
                            else f"{'O0(GT 인식)' if args.perception == 'O0' else args.perception + '(시뮬 렌더 예측 인식(무질감))' if args.perception.startswith('O3') else args.perception}; "
                            + (f'P-gate(GT 보조 weld 파지 근사); 스킬 {args.skill_label}' if args.grasp_mode == 'P-gate' else args.grasp_mode)}

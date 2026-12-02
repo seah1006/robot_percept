@@ -1,0 +1,169 @@
+{
+ "P01|0": {
+  "n": 2,
+  "ok": 2,
+  "fails": {}
+ },
+ "ALL|0": {
+  "n": 5,
+  "ok": 5,
+  "fails": {}
+ },
+ "P01|src:right_zone": {
+  "n": 2,
+  "ok": 1,
+  "fails": {
+   "place/COLLISION": 1
+  }
+ },
+ "P01|dst:T2": {
+  "n": 2,
+  "ok": 2,
+  "fails": {}
+ },
+ "ALL|src:right_zone": {
+  "n": 3,
+  "ok": 2,
+  "fails": {
+   "place/COLLISION": 1
+  }
+ },
+ "ALL|dst:T2": {
+  "n": 4,
+  "ok": 4,
+  "fails": {}
+ },
+ "P01|src:tray": {
+  "n": 1,
+  "ok": 1,
+  "fails": {}
+ },
+ "P01|dst:T1": {
+  "n": 1,
+  "ok": 1,
+  "fails": {}
+ },
+ "ALL|src:tray": {
+  "n": 2,
+  "ok": 2,
+  "fails": {}
+ },
+ "ALL|dst:T1": {
+  "n": 3,
+  "ok": 3,
+  "fails": {}
+ },
+ "P01|3": {
+  "n": 2,
+  "ok": 1,
+  "fails": {
+   "place/COLLISION": 1
+  }
+ },
+ "ALL|3": {
+  "n": 5,
+  "ok": 4,
+  "fails": {
+   "place/COLLISION": 1
+  }
+ },
+ "P01|src:left_zone": {
+  "n": 1,
+  "ok": 1,
+  "fails": {}
+ },
+ "ALL|src:left_zone": {
+  "n": 5,
+  "ok": 5,
+  "fails": {}
+ },
+ "P01|dst:T3": {
+  "n": 1,
+  "ok": 0,
+  "fails": {
+   "place/COLLISION": 1
+  }
+ },
+ "ALL|dst:T3": {
+  "n": 3,
+  "ok": 2,
+  "fails": {
+   "place/COLLISION": 1
+  }
+ },
+ "P02|0": {
+  "n": 2,
+  "ok": 2,
+  "fails": {}
+ },
+ "P02|src:left_zone": {
+  "n": 2,
+  "ok": 2,
+  "fails": {}
+ },
+ "P02|dst:T2": {
+  "n": 2,
+  "ok": 2,
+  "fails": {}
+ },
+ "P02|src:tray": {
+  "n": 1,
+  "ok": 1,
+  "fails": {}
+ },
+ "P02|3": {
+  "n": 1,
+  "ok": 1,
+  "fails": {}
+ },
+ "P02|dst:T1": {
+  "n": 1,
+  "ok": 1,
+  "fails": {}
+ },
+ "P03|0": {
+  "n": 1,
+  "ok": 1,
+  "fails": {}
+ },
+ "P03|src:left_zone": {
+  "n": 1,
+  "ok": 1,
+  "fails": {}
+ },
+ "P03|dst:T1": {
+  "n": 1,
+  "ok": 1,
+  "fails": {}
+ },
+ "P03|3": {
+  "n": 1,
+  "ok": 1,
+  "fails": {}
+ },
+ "P03|src:right_zone": {
+  "n": 1,
+  "ok": 1,
+  "fails": {}
+ },
+ "P03|dst:T3": {
+  "n": 1,
+  "ok": 1,
+  "fails": {}
+ },
+ "P04|3": {
+  "n": 1,
+  "ok": 1,
+  "fails": {}
+ },
+ "P04|src:left_zone": {
+  "n": 1,
+  "ok": 1,
+  "fails": {}
+ },
+ "P04|dst:T3": {
+  "n": 1,
+  "ok": 1,
+  "fails": {}
+ }
+}
