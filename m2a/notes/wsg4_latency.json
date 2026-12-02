@@ -1,0 +1,27 @@
+{
+  "prompt_count": 6,
+  "prompts": ["wooden board", "small wooden part", "wooden dowel", "cam lock", "metal bracket", "blue block"],
+  "gpu": {
+    "device": "AMD RX 7600 8 GB ROCm",
+    "dtype": "float16",
+    "sdpa": "TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 (experimental efficient SDPA)",
+    "load_s": 5.1438,
+    "first_call_s": 6.9714,
+    "steady_image_s": [1.2654, 1.2340],
+    "steady_mean_s": 1.2497
+  },
+  "cpu": {
+    "dtype": "float32",
+    "threads": "OMP_NUM_THREADS=4, MKL_NUM_THREADS=4 (임의 지정)",
+    "load_s": 1.5220,
+    "first_call_s": 54.6894,
+    "steady_image_s": [51.9822]
+  },
+  "sdpa_ablation": {
+    "fp16_default_fallback": {"load_s": 6.9959, "vision_first_s": 20.6621, "decode_steady_per_prompt_s": 7.2236, "peak_alloc_mib": 5488.2},
+    "fp16_experimental_efficient": {"load_s": 5.8748, "vision_first_s": 5.5940, "decode_steady_per_prompt_s": 0.1507, "peak_alloc_mib": 1991.0},
+    "bf16_experimental_efficient": {"load_s": 4.7003, "vision_first_s": 13.7095, "decode_steady_per_prompt_s": 0.1333, "peak_alloc_mib": 2118.6}
+  },
+  "target": "steady GPU <= 3 s/image for six prompts (임의 지정)",
+  "target_met": true
+}

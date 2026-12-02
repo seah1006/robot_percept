@@ -1,0 +1,205 @@
+{
+  "plateau": {
+    "gt": 508,
+    "visible": 507,
+    "predictions": 1054,
+    "tp": 429,
+    "recall_all": 0.844488188976378,
+    "recall_visible": 0.8461538461538461,
+    "precision": 0.40702087286527516,
+    "mask_iou_tp": 0.9405060907339539,
+    "per_part": {
+      "D01": {
+        "gt": 41,
+        "visible": 41,
+        "tp": 26,
+        "recall_all": 0.6341463414634146,
+        "recall_visible": 0.6341463414634146
+      },
+      "P01": {
+        "gt": 92,
+        "visible": 92,
+        "tp": 92,
+        "recall_all": 1.0,
+        "recall_visible": 1.0
+      },
+      "P02": {
+        "gt": 88,
+        "visible": 88,
+        "tp": 88,
+        "recall_all": 1.0,
+        "recall_visible": 1.0
+      },
+      "P03": {
+        "gt": 44,
+        "visible": 44,
+        "tp": 39,
+        "recall_all": 0.8863636363636364,
+        "recall_visible": 0.8863636363636364
+      },
+      "P04": {
+        "gt": 92,
+        "visible": 91,
+        "tp": 54,
+        "recall_all": 0.5869565217391305,
+        "recall_visible": 0.5934065934065934
+      },
+      "P05": {
+        "gt": 91,
+        "visible": 91,
+        "tp": 76,
+        "recall_all": 0.8351648351648352,
+        "recall_visible": 0.8351648351648352
+      },
+      "P06": {
+        "gt": 60,
+        "visible": 60,
+        "tp": 54,
+        "recall_all": 0.9,
+        "recall_visible": 0.9
+      }
+    }
+  },
+  "sam3": {
+    "gt": 508,
+    "visible": 507,
+    "predictions": 649,
+    "tp": 328,
+    "recall_all": 0.6456692913385826,
+    "recall_visible": 0.6469428007889546,
+    "precision": 0.5053929121725732,
+    "mask_iou_tp": 0.9404156640149832,
+    "per_part": {
+      "D01": {
+        "gt": 41,
+        "visible": 41,
+        "tp": 31,
+        "recall_all": 0.7560975609756098,
+        "recall_visible": 0.7560975609756098
+      },
+      "P01": {
+        "gt": 92,
+        "visible": 92,
+        "tp": 92,
+        "recall_all": 1.0,
+        "recall_visible": 1.0
+      },
+      "P02": {
+        "gt": 88,
+        "visible": 88,
+        "tp": 88,
+        "recall_all": 1.0,
+        "recall_visible": 1.0
+      },
+      "P03": {
+        "gt": 44,
+        "visible": 44,
+        "tp": 42,
+        "recall_all": 0.9545454545454546,
+        "recall_visible": 0.9545454545454546
+      },
+      "P04": {
+        "gt": 92,
+        "visible": 91,
+        "tp": 56,
+        "recall_all": 0.6086956521739131,
+        "recall_visible": 0.6153846153846154
+      },
+      "P05": {
+        "gt": 91,
+        "visible": 91,
+        "tp": 5,
+        "recall_all": 0.054945054945054944,
+        "recall_visible": 0.054945054945054944
+      },
+      "P06": {
+        "gt": 60,
+        "visible": 60,
+        "tp": 14,
+        "recall_all": 0.23333333333333334,
+        "recall_visible": 0.23333333333333334
+      }
+    }
+  },
+  "fusion": {
+    "gt": 508,
+    "visible": 507,
+    "predictions": 1372,
+    "tp": 438,
+    "recall_all": 0.8622047244094488,
+    "recall_visible": 0.863905325443787,
+    "precision": 0.31924198250728864,
+    "mask_iou_tp": 0.9384286301427008,
+    "per_part": {
+      "D01": {
+        "gt": 41,
+        "visible": 41,
+        "tp": 32,
+        "recall_all": 0.7804878048780488,
+        "recall_visible": 0.7804878048780488
+      },
+      "P01": {
+        "gt": 92,
+        "visible": 92,
+        "tp": 92,
+        "recall_all": 1.0,
+        "recall_visible": 1.0
+      },
+      "P02": {
+        "gt": 88,
+        "visible": 88,
+        "tp": 88,
+        "recall_all": 1.0,
+        "recall_visible": 1.0
+      },
+      "P03": {
+        "gt": 44,
+        "visible": 44,
+        "tp": 39,
+        "recall_all": 0.8863636363636364,
+        "recall_visible": 0.8863636363636364
+      },
+      "P04": {
+        "gt": 92,
+        "visible": 91,
+        "tp": 57,
+        "recall_all": 0.6195652173913043,
+        "recall_visible": 0.6263736263736264
+      },
+      "P05": {
+        "gt": 91,
+        "visible": 91,
+        "tp": 76,
+        "recall_all": 0.8351648351648352,
+        "recall_visible": 0.8351648351648352
+      },
+      "P06": {
+        "gt": 60,
+        "visible": 60,
+        "tp": 54,
+        "recall_all": 0.9,
+        "recall_visible": 0.9
+      }
+    }
+  },
+  "config": {
+    "split": "dev",
+    "seeds": [
+      10000,
+      10099
+    ],
+    "prompts": [
+      "wooden board",
+      "small wooden part",
+      "wooden dowel",
+      "cam lock",
+      "metal bracket",
+      "blue block"
+    ],
+    "matching": "greedy box IoU >= 0.5 (same as percept/eval.py)",
+    "latency_s": {
+      "p50": 1.2038084789992354,
+      "p95": 1.2780856051509546
+    }
+  }
+}
