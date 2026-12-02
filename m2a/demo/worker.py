@@ -1,0 +1,116 @@
+"""격리된 에피소드 워커와 렌더/계획/스킬 진행 훅."""
+from __future__ import annotations
+from collections import Counter
+import json, math, os, time, traceback
+from pathlib import Path
+import cv2
+
+DEV_MIN, DEV_MAX = 10000, 10199
+R9_VARIANT = 'hold_on_attach_d10_noP05'
+
+def _emit(q, kind, **data): q.put({'type': kind, 'at': time.time(), **data})
+def _jsonable(v):
+    if isinstance(v, dict): return {str(k): _jsonable(x) for k, x in v.items()}
+    if isinstance(v, (list, tuple)): return [_jsonable(x) for x in v]
+    return v.item() if hasattr(v, 'item') else v
+
+def _atomic_jpeg(path, rgb):
+    path = Path(path)
+    ok, buf = cv2.imencode('.jpg', cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR), [int(cv2.IMWRITE_JPEG_QUALITY), 82])
+    if not ok: return False
+    tmp = path.with_suffix('.tmp'); tmp.write_bytes(buf.tobytes()); os.replace(tmp, path); return True
+
+def _perception(mode):
+    if mode == 'O0': return None
+    if mode != 'O3-knn': raise ValueError('지원하지 않는 인식 모드')
+    from m2a.common import load_layout, load_parts, load_steps
+    from m2a.percept.o3 import O3
+    from m2a.run.embed_server import SubprocessEmbedder
+    from m2a.run.o3_config import load_gallery
+    from m2a.run.o3_perception import O3Perception
+    capacity = Counter()
+    for step in load_steps()['steps']: capacity.update(step['parts'])
+    o3 = O3(layout=load_layout(), parts=load_parts(), embedder=SubprocessEmbedder(), gallery=load_gallery())
+    return O3Perception(o3=o3, board_capacity=capacity, reobserve_missing=True)
+
+def worker_entry(payload, event_q, job_dir):
+    started = time.perf_counter()
+    try:
+        seed = int(payload['seed'])
+        if not DEV_MIN <= seed <= DEV_MAX: raise ValueError('데모는 dev seed 10000~10199만 허용합니다')
+        if payload.get('split', 'dev') != 'dev' or payload.get('final_test'): raise ValueError('test/final_test 실행은 금지되어 있습니다')
+        if payload.get('skill_version') == 'R9': os.environ['M2A_SKILL_VARIANT'] = R9_VARIANT
+        else: os.environ.pop('M2A_SKILL_VARIANT', None)
+        _run(payload, event_q, Path(job_dir), started)
+    except BaseException as exc:
+        _emit(event_q, 'error', code='WORKER_CRASH', message=str(exc) or type(exc).__name__, traceback=traceback.format_exc(limit=12))
+
+def _run(payload, q, job_dir, started):
+    from m2a.common import load_layout, load_parts
+    from m2a.run import episode as episode_mod
+    from m2a.run.episode import run_episode
+    from m2a.scene.generator import generate
+    from m2a.sim.skills import SkillRunner
+    from m2a.viz.captions import action_text, trigger_text
+    seed, level, situation = int(payload['seed']), payload['level'], payload['situation']
+    layout = load_layout(); spec = generate(seed, level, situation, 'dev', final_test=False, layout=layout)
+    parts = load_parts(spec['product']); parts_of = {o['oid']: o['part_id'] for o in spec['objects']}
+    names = {pid: p['name_ko'] for pid, p in parts['parts'].items()}
+    frame_dir = job_dir/'frames'; frame_dir.mkdir(parents=True, exist_ok=True)
+    capture = {'next_t': 0.0, 'seq': 0}
+    from m2a.sim.g1_manip_env import G1ManipEnv
+    class DemoEnv(G1ManipEnv):
+        def _capture(self, force=False):
+            now = float(self.data.time)
+            if not force and now + 1e-9 < capture['next_t']: return
+            wrote = [cam for cam in ('front','head') if _atomic_jpeg(frame_dir/f'{cam}.jpg', self.render(cam)[0])]
+            if wrote:
+                capture['seq'] += 1; capture['next_t'] = now + .2
+                _emit(q, 'frame', seq=capture['seq'], cameras=wrote, sim_time=round(now,3))
+        def reset(self, scene_spec): super().reset(scene_spec); self._capture(True)
+        def step(self, n=1):
+            dt = self.model.opt.timestep
+            while n > 0:
+                need = max(1, math.ceil((capture['next_t']-float(self.data.time))/dt-1e-9)); chunk=min(n,need)
+                super().step(chunk); n-=chunk; self._capture(False)
+    env = DemoEnv(layout)
+    runner_cls = SkillRunner
+    if payload.get('skill_version') == 'R9':
+        from m2a.sim.skills import _HoldOnAttachD10NoP05Runner
+        runner_cls = _HoldOnAttachD10NoP05Runner
+    class RunnerProxy:
+        def __init__(self, runner): self._runner, self._skill_no = runner, 0
+        def run(self, skill, arm, oid=None, target=None, **kw):
+            self._skill_no += 1; no=self._skill_no
+            _emit(q,'skill_start',skill_no=no,skill=skill,arm=arm,oid=oid,target=target)
+            try: result=self._runner.run(skill,arm,oid,target,**kw)
+            except BaseException as exc:
+                _emit(q,'skill_result',skill_no=no,skill=skill,ok=False,reason_code='WORKER_CRASH',message=str(exc)); raise
+            _emit(q,'skill_result',skill_no=no,skill=skill,ok=bool(result.get('ok')),reason_code=result.get('reason_code'),skill_ms=result.get('t_ms'))
+            if not result.get('ok'): progress['last_failure']=result.get('reason_code') or '스킬 결과 불일치'
+            return result
+        def __getattr__(self,name): return getattr(self._runner,name)
+    original_plan=episode_mod.planner.plan; plan_no={'value':0}; progress={'last_failure':None}; emitted_replans=set()
+    def plan_hook(*args,**kwargs):
+        planned=original_plan(*args,**kwargs); plan_no['value']+=1; actions=planned.get('actions') or []
+        _emit(q,'plan',plan_no=plan_no['value'],ok=bool(planned.get('ok')),reason=planned.get('reason'),actions=[action_text(tuple(a),parts_of,names) for a in actions],raw_actions=_jsonable(actions))
+        if plan_no['value'] > 1:
+            trigger=progress['last_failure'] or '관측 결과 변화'
+            _emit(q,'replan',plan_no=plan_no['value'],trigger=trigger,raw_trigger={'live_inference':True,'reason':trigger}); emitted_replans.add(plan_no['value'])
+        return planned
+    episode_mod.planner.plan=plan_hook
+    _emit(q,'started',seed=seed,level=level,situation=situation,config=payload['config'],perception=payload['perception'],skill_version=payload.get('skill_version','R7'))
+    try:
+        result=run_episode(seed,'dev',level,situation,payload['config'],instr=payload.get('instruction') or None,grasp_mode='P-gate',perception=_perception(payload['perception']),perturb=payload.get('perturb') or None,env=env,layout=layout,final_test=False,runner_factory=lambda e,grasp_mode:RunnerProxy(runner_cls(e,grasp_mode=grasp_mode)))
+        env._capture(True)
+    finally:
+        episode_mod.planner.plan=original_plan; env.close()
+    if not plan_no['value']:
+        for p in result['logs']['plan']:
+            actions=(p.get('plan') or {}).get('actions') or []
+            _emit(q,'plan',plan_no=p['plan_no'],ok=bool((p.get('plan') or {}).get('ok')),reason=(p.get('plan') or {}).get('reason'),actions=[action_text(tuple(a),parts_of,names) for a in actions],raw_actions=_jsonable(actions))
+    for p in result['logs']['plan']:
+        if p.get('is_replan') and p['plan_no'] not in emitted_replans: _emit(q,'replan',plan_no=p['plan_no'],trigger=trigger_text(p.get('trigger')),raw_trigger=_jsonable(p.get('trigger')))
+    full_path=job_dir/'result.json'; full_path.write_text(json.dumps(_jsonable(result),ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')
+    j=result['judge']; summary={'success':j['success'],'strict':j['strict_success'],'avg_progress':j['avg_progress'],'per_tray':j['per_tray'],'fail_code':result['fail_code'],'termination':result['termination'],'elapsed_s':round(time.perf_counter()-started,3),'episode_ms':result['episode_ms'],'replans':result['replans'],'num_skills':result['num_skills'],'perturbation':result.get('perturbation'),'result_path':str(full_path)}
+    _emit(q,'complete',result=_jsonable(summary))
