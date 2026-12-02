@@ -1,0 +1,540 @@
+{
+ "P01|3": {
+  "n": 32,
+  "ok": 18,
+  "fails": {
+   "place/COLLISION": 9,
+   "grasp_lift/GRASP_SLIP": 3,
+   "place/IK_FAIL": 1,
+   "place/GRASP_SLIP": 1
+  }
+ },
+ "ALL|3": {
+  "n": 192,
+  "ok": 121,
+  "fails": {
+   "place/COLLISION": 24,
+   "grasp_lift/GRASP_SLIP": 23,
+   "place/IK_FAIL": 9,
+   "reach_pregrasp/COLLISION": 6,
+   "place/GRASP_SLIP": 2,
+   "judge/upright": 2,
+   "judge/footprint_inside": 2,
+   "judge/inside_xy+footprint_inside+upright": 1,
+   "judge/settled": 1,
+   "reach_pregrasp/TIMEOUT": 1
+  }
+ },
+ "P01|src:left_zone": {
+  "n": 8,
+  "ok": 3,
+  "fails": {
+   "place/COLLISION": 4,
+   "place/IK_FAIL": 1
+  }
+ },
+ "P01|dst:T1": {
+  "n": 8,
+  "ok": 4,
+  "fails": {
+   "place/COLLISION": 2,
+   "place/IK_FAIL": 1,
+   "grasp_lift/GRASP_SLIP": 1
+  }
+ },
+ "ALL|src:left_zone": {
+  "n": 48,
+  "ok": 25,
+  "fails": {
+   "grasp_lift/GRASP_SLIP": 8,
+   "place/COLLISION": 7,
+   "place/IK_FAIL": 6,
+   "judge/inside_xy+footprint_inside+upright": 1,
+   "judge/footprint_inside": 1
+  }
+ },
+ "ALL|dst:T1": {
+  "n": 48,
+  "ok": 31,
+  "fails": {
+   "grasp_lift/GRASP_SLIP": 7,
+   "place/COLLISION": 4,
+   "place/IK_FAIL": 3,
+   "reach_pregrasp/COLLISION": 3
+  }
+ },
+ "P01|dst:T3": {
+  "n": 8,
+  "ok": 5,
+  "fails": {
+   "place/COLLISION": 2,
+   "grasp_lift/GRASP_SLIP": 1
+  }
+ },
+ "ALL|dst:T3": {
+  "n": 48,
+  "ok": 34,
+  "fails": {
+   "grasp_lift/GRASP_SLIP": 5,
+   "place/COLLISION": 3,
+   "place/IK_FAIL": 2,
+   "reach_pregrasp/COLLISION": 2,
+   "judge/settled": 1,
+   "reach_pregrasp/TIMEOUT": 1
+  }
+ },
+ "P01|dst:T2": {
+  "n": 8,
+  "ok": 7,
+  "fails": {
+   "place/GRASP_SLIP": 1
+  }
+ },
+ "ALL|dst:T2": {
+  "n": 48,
+  "ok": 41,
+  "fails": {
+   "grasp_lift/GRASP_SLIP": 3,
+   "place/GRASP_SLIP": 2,
+   "place/COLLISION": 2
+  }
+ },
+ "P01|dst:put_aside": {
+  "n": 8,
+  "ok": 2,
+  "fails": {
+   "place/COLLISION": 5,
+   "grasp_lift/GRASP_SLIP": 1
+  }
+ },
+ "ALL|dst:put_aside": {
+  "n": 48,
+  "ok": 15,
+  "fails": {
+   "place/COLLISION": 15,
+   "grasp_lift/GRASP_SLIP": 8,
+   "place/IK_FAIL": 4,
+   "judge/upright": 2,
+   "judge/footprint_inside": 2,
+   "judge/inside_xy+footprint_inside+upright": 1,
+   "reach_pregrasp/COLLISION": 1
+  }
+ },
+ "P01|src:right_zone": {
+  "n": 8,
+  "ok": 2,
+  "fails": {
+   "place/COLLISION": 3,
+   "grasp_lift/GRASP_SLIP": 2,
+   "place/GRASP_SLIP": 1
+  }
+ },
+ "ALL|src:right_zone": {
+  "n": 48,
+  "ok": 31,
+  "fails": {
+   "place/COLLISION": 9,
+   "grasp_lift/GRASP_SLIP": 5,
+   "place/GRASP_SLIP": 1,
+   "place/IK_FAIL": 1,
+   "judge/upright": 1
+  }
+ },
+ "P01|src:center_zone": {
+  "n": 8,
+  "ok": 8,
+  "fails": {}
+ },
+ "ALL|src:center_zone": {
+  "n": 48,
+  "ok": 37,
+  "fails": {
+   "grasp_lift/GRASP_SLIP": 7,
+   "place/COLLISION": 1,
+   "place/GRASP_SLIP": 1,
+   "judge/footprint_inside": 1,
+   "reach_pregrasp/TIMEOUT": 1
+  }
+ },
+ "P01|src:tray": {
+  "n": 8,
+  "ok": 5,
+  "fails": {
+   "place/COLLISION": 2,
+   "grasp_lift/GRASP_SLIP": 1
+  }
+ },
+ "ALL|src:tray": {
+  "n": 48,
+  "ok": 28,
+  "fails": {
+   "place/COLLISION": 7,
+   "reach_pregrasp/COLLISION": 6,
+   "grasp_lift/GRASP_SLIP": 3,
+   "place/IK_FAIL": 2,
+   "judge/settled": 1,
+   "judge/upright": 1
+  }
+ },
+ "P02|3": {
+  "n": 32,
+  "ok": 21,
+  "fails": {
+   "place/COLLISION": 7,
+   "grasp_lift/GRASP_SLIP": 2,
+   "place/IK_FAIL": 2
+  }
+ },
+ "P02|src:left_zone": {
+  "n": 8,
+  "ok": 4,
+  "fails": {
+   "place/COLLISION": 2,
+   "grasp_lift/GRASP_SLIP": 1,
+   "place/IK_FAIL": 1
+  }
+ },
+ "P02|dst:T1": {
+  "n": 8,
+  "ok": 5,
+  "fails": {
+   "place/COLLISION": 2,
+   "grasp_lift/GRASP_SLIP": 1
+  }
+ },
+ "P02|dst:T3": {
+  "n": 8,
+  "ok": 6,
+  "fails": {
+   "place/COLLISION": 1,
+   "place/IK_FAIL": 1
+  }
+ },
+ "P02|dst:T2": {
+  "n": 8,
+  "ok": 8,
+  "fails": {}
+ },
+ "P02|dst:put_aside": {
+  "n": 8,
+  "ok": 2,
+  "fails": {
+   "place/COLLISION": 4,
+   "place/IK_FAIL": 1,
+   "grasp_lift/GRASP_SLIP": 1
+  }
+ },
+ "P02|src:right_zone": {
+  "n": 8,
+  "ok": 3,
+  "fails": {
+   "place/COLLISION": 4,
+   "place/IK_FAIL": 1
+  }
+ },
+ "P02|src:center_zone": {
+  "n": 8,
+  "ok": 8,
+  "fails": {}
+ },
+ "P02|src:tray": {
+  "n": 8,
+  "ok": 6,
+  "fails": {
+   "place/COLLISION": 1,
+   "grasp_lift/GRASP_SLIP": 1
+  }
+ },
+ "P03|3": {
+  "n": 32,
+  "ok": 18,
+  "fails": {
+   "place/IK_FAIL": 5,
+   "place/COLLISION": 5,
+   "grasp_lift/GRASP_SLIP": 3,
+   "place/GRASP_SLIP": 1
+  }
+ },
+ "P03|src:left_zone": {
+  "n": 8,
+  "ok": 3,
+  "fails": {
+   "place/IK_FAIL": 3,
+   "grasp_lift/GRASP_SLIP": 1,
+   "place/COLLISION": 1
+  }
+ },
+ "P03|dst:T1": {
+  "n": 8,
+  "ok": 6,
+  "fails": {
+   "place/IK_FAIL": 2
+  }
+ },
+ "P03|dst:T2": {
+  "n": 8,
+  "ok": 4,
+  "fails": {
+   "place/COLLISION": 2,
+   "grasp_lift/GRASP_SLIP": 1,
+   "place/GRASP_SLIP": 1
+  }
+ },
+ "P03|dst:T3": {
+  "n": 8,
+  "ok": 7,
+  "fails": {
+   "place/IK_FAIL": 1
+  }
+ },
+ "P03|dst:put_aside": {
+  "n": 8,
+  "ok": 1,
+  "fails": {
+   "place/COLLISION": 3,
+   "place/IK_FAIL": 2,
+   "grasp_lift/GRASP_SLIP": 2
+  }
+ },
+ "P03|src:right_zone": {
+  "n": 8,
+  "ok": 6,
+  "fails": {
+   "grasp_lift/GRASP_SLIP": 1,
+   "place/COLLISION": 1
+  }
+ },
+ "P03|src:center_zone": {
+  "n": 8,
+  "ok": 5,
+  "fails": {
+   "place/COLLISION": 1,
+   "place/GRASP_SLIP": 1,
+   "grasp_lift/GRASP_SLIP": 1
+  }
+ },
+ "P03|src:tray": {
+  "n": 8,
+  "ok": 4,
+  "fails": {
+   "place/COLLISION": 2,
+   "place/IK_FAIL": 2
+  }
+ },
+ "P04|3": {
+  "n": 32,
+  "ok": 23,
+  "fails": {
+   "reach_pregrasp/COLLISION": 3,
+   "judge/upright": 2,
+   "grasp_lift/GRASP_SLIP": 1,
+   "judge/inside_xy+footprint_inside+upright": 1,
+   "judge/footprint_inside": 1,
+   "judge/settled": 1
+  }
+ },
+ "P04|src:left_zone": {
+  "n": 8,
+  "ok": 6,
+  "fails": {
+   "grasp_lift/GRASP_SLIP": 1,
+   "judge/inside_xy+footprint_inside+upright": 1
+  }
+ },
+ "P04|dst:T1": {
+  "n": 8,
+  "ok": 6,
+  "fails": {
+   "grasp_lift/GRASP_SLIP": 1,
+   "reach_pregrasp/COLLISION": 1
+  }
+ },
+ "P04|dst:T2": {
+  "n": 8,
+  "ok": 8,
+  "fails": {}
+ },
+ "P04|dst:T3": {
+  "n": 8,
+  "ok": 6,
+  "fails": {
+   "reach_pregrasp/COLLISION": 1,
+   "judge/settled": 1
+  }
+ },
+ "P04|src:right_zone": {
+  "n": 8,
+  "ok": 7,
+  "fails": {
+   "judge/upright": 1
+  }
+ },
+ "P04|dst:put_aside": {
+  "n": 8,
+  "ok": 3,
+  "fails": {
+   "judge/upright": 2,
+   "judge/inside_xy+footprint_inside+upright": 1,
+   "judge/footprint_inside": 1,
+   "reach_pregrasp/COLLISION": 1
+  }
+ },
+ "P04|src:center_zone": {
+  "n": 8,
+  "ok": 7,
+  "fails": {
+   "judge/footprint_inside": 1
+  }
+ },
+ "P04|src:tray": {
+  "n": 8,
+  "ok": 3,
+  "fails": {
+   "reach_pregrasp/COLLISION": 3,
+   "judge/settled": 1,
+   "judge/upright": 1
+  }
+ },
+ "P05|3": {
+  "n": 32,
+  "ok": 16,
+  "fails": {
+   "grasp_lift/GRASP_SLIP": 13,
+   "reach_pregrasp/COLLISION": 2,
+   "place/COLLISION": 1
+  }
+ },
+ "P05|src:left_zone": {
+  "n": 8,
+  "ok": 4,
+  "fails": {
+   "grasp_lift/GRASP_SLIP": 4
+  }
+ },
+ "P05|dst:T1": {
+  "n": 8,
+  "ok": 3,
+  "fails": {
+   "grasp_lift/GRASP_SLIP": 4,
+   "reach_pregrasp/COLLISION": 1
+  }
+ },
+ "P05|dst:T2": {
+  "n": 8,
+  "ok": 6,
+  "fails": {
+   "grasp_lift/GRASP_SLIP": 2
+  }
+ },
+ "P05|dst:T3": {
+  "n": 8,
+  "ok": 4,
+  "fails": {
+   "grasp_lift/GRASP_SLIP": 3,
+   "reach_pregrasp/COLLISION": 1
+  }
+ },
+ "P05|dst:put_aside": {
+  "n": 8,
+  "ok": 3,
+  "fails": {
+   "grasp_lift/GRASP_SLIP": 4,
+   "place/COLLISION": 1
+  }
+ },
+ "P05|src:right_zone": {
+  "n": 8,
+  "ok": 6,
+  "fails": {
+   "grasp_lift/GRASP_SLIP": 2
+  }
+ },
+ "P05|src:center_zone": {
+  "n": 8,
+  "ok": 2,
+  "fails": {
+   "grasp_lift/GRASP_SLIP": 6
+  }
+ },
+ "P05|src:tray": {
+  "n": 8,
+  "ok": 4,
+  "fails": {
+   "reach_pregrasp/COLLISION": 2,
+   "grasp_lift/GRASP_SLIP": 1,
+   "place/COLLISION": 1
+  }
+ },
+ "P06|3": {
+  "n": 32,
+  "ok": 25,
+  "fails": {
+   "place/COLLISION": 2,
+   "grasp_lift/GRASP_SLIP": 1,
+   "judge/footprint_inside": 1,
+   "place/IK_FAIL": 1,
+   "reach_pregrasp/TIMEOUT": 1,
+   "reach_pregrasp/COLLISION": 1
+  }
+ },
+ "P06|src:left_zone": {
+  "n": 8,
+  "ok": 5,
+  "fails": {
+   "grasp_lift/GRASP_SLIP": 1,
+   "judge/footprint_inside": 1,
+   "place/IK_FAIL": 1
+  }
+ },
+ "P06|dst:T1": {
+  "n": 8,
+  "ok": 7,
+  "fails": {
+   "reach_pregrasp/COLLISION": 1
+  }
+ },
+ "P06|dst:T2": {
+  "n": 8,
+  "ok": 8,
+  "fails": {}
+ },
+ "P06|dst:T3": {
+  "n": 8,
+  "ok": 6,
+  "fails": {
+   "grasp_lift/GRASP_SLIP": 1,
+   "reach_pregrasp/TIMEOUT": 1
+  }
+ },
+ "P06|dst:put_aside": {
+  "n": 8,
+  "ok": 4,
+  "fails": {
+   "place/COLLISION": 2,
+   "judge/footprint_inside": 1,
+   "place/IK_FAIL": 1
+  }
+ },
+ "P06|src:right_zone": {
+  "n": 8,
+  "ok": 7,
+  "fails": {
+   "place/COLLISION": 1
+  }
+ },
+ "P06|src:center_zone": {
+  "n": 8,
+  "ok": 7,
+  "fails": {
+   "reach_pregrasp/TIMEOUT": 1
+  }
+ },
+ "P06|src:tray": {
+  "n": 8,
+  "ok": 6,
+  "fails": {
+   "reach_pregrasp/COLLISION": 1,
+   "place/COLLISION": 1
+  }
+ }
+}

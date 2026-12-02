@@ -159,3 +159,36 @@ P-gate weld 부착 직후 각 closing 관절 목표를 `현재 q + closing 방�
 - 성능 근거상 기본값 채택을 권고하지만, 이번 변경에서는 요청대로 기본값을 바꾸지 않고 opt-in으로만 노출했다.
 - `pytest tests/m2a -q`: **267 passed, 2 skipped, 1 warning in 36.15s**.
 - `git diff --check`: 통과.
+
+## 후속: r9_bridge
+
+`hold_on_attach_d10_noP05`와 기존 `carry_bridge`를 다중 상속으로 최소 결합했다. P05 hold 제외와 carry_bridge의 모든 조건·탐색값·fallback은 그대로다. 사전 판정 기준은 `wsa_r9_bridge_preregister.md`와 `wsa_report.md`에 실행 전에 기록했다.
+
+### home_base 대비
+|부품|주변0 base→bridge, f→o/o→f|주변3 base→bridge, f→o/o→f|
+|---|---:|---:|
+|P01|20→26, 6/0|15→18, 4/1|
+|P02|16→23, 8/1|15→21, 6/0|
+|P03|20→23, 4/1|14→18, 4/0|
+|P04|21→23, 3/1|17→23, 7/1|
+|P05|19→19, 0/0|14→16, 2/0|
+|P06|24→29, 6/1|23→25, 3/1|
+|합계|120→143, 27/4|98→121, 26/3|
+
+### R9 대비 및 판정
+|부품|주변0 R9→bridge, f→o/o→f|주변3 R9→bridge, f→o/o→f|
+|---|---:|---:|
+|P01|26→26, 0/0|18→18, 0/0|
+|P02|23→23, 0/0|21→21, 0/0|
+|P03|22→23, 1/0|18→18, 0/0|
+|P04|22→23, 1/0|22→23, 1/0|
+|P05|19→19, 0/0|14→16, 2/0|
+|P06|28→29, 1/0|25→25, 0/0|
+|합계|140→143, 3/0|118→121, 3/0|
+
+- 사전 기준 A: 두 조건 모두 비감소이고 둘 다 증가 → 통과.
+- 사전 기준 B: 조건별 부품 변화 최저 0 ≥ -1 → 통과.
+- 최종 판정: **튜닝 통과**. holdout/test는 열지 않았다.
+- 실패 분해(home/R9/bridge): 주변0 closure `13/13/13`, lift `18/1/1`, place COLLISION `2/3/3`, IK_FAIL `12/16/16`, place 기타 `12/8/5`, judge `12/6/6`. 주변3은 closure `22/22/22`, lift `20/1/1`, COLLISION `22/27/24`, IK_FAIL `8/9/9`, place 기타 `5/2/2`, judge `10/6/6`.
+- `M2A_SKILL_VARIANT=r9_bridge`로만 dev batch에서 활성화되며 `--final-test` 거부는 유지한다.
+- 테스트: `269 passed, 2 skipped, 1 warning in 36.52s`.

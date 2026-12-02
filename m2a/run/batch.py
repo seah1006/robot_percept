@@ -25,7 +25,7 @@ from .o3_config import CROP_SIZE, GALLERY, GALLERY_SHA256, GALLERY_VERSION, load
 _ENV = _LAYOUT = _O3 = None
 SEAL_RUNS_DIR = Path('m2a/notes/wse_seal_runs')
 SKILL_VARIANT_ENV = 'M2A_SKILL_VARIANT'
-DEV_SKILL_VARIANTS = ('hold_on_attach_d10_noP05',)
+DEV_SKILL_VARIANTS = ('hold_on_attach_d10_noP05', 'r9_bridge')
 
 
 def _skill_runner_factory():
@@ -34,8 +34,9 @@ def _skill_runner_factory():
         return None
     if variant not in DEV_SKILL_VARIANTS:
         raise ValueError(f'unsupported {SKILL_VARIANT_ENV}: {variant}')
-    from m2a.sim.skills import _HoldOnAttachD10NoP05Runner
-    return _HoldOnAttachD10NoP05Runner
+    from m2a.sim.skills import _HoldOnAttachD10NoP05Runner, _R9BridgeRunner
+    return {'hold_on_attach_d10_noP05': _HoldOnAttachD10NoP05Runner,
+            'r9_bridge': _R9BridgeRunner}[variant]
 
 
 def _init(mode='O0'):

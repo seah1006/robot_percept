@@ -8,7 +8,7 @@ from m2a.run import batch
 from m2a.sim.skill_bench import make_trial, run_trial
 from m2a.sim.skills import (
     SkillRunner, _HoldOnAttachRunner, _HoldOnAttachD02Runner, _HoldOnAttachD10Runner,
-    _HoldOnAttachD10NoP05Runner,
+    _HoldOnAttachD10NoP05Runner, _R9BridgeRunner, _CarryBridgeRunner,
     _P05M15Zm5Runner, _P05M15Zp5Runner, _P05M25Zm5Runner, _P05M25Zp5Runner,
     _SettleCloseRunner, _SlowLiftRunner,
 )
@@ -94,12 +94,19 @@ def test_hold_on_attach_d10_no_p05_is_part_scoped():
     assert runner._ctrl_on_attach('left', 'p01', profile) is not None
 
 
-def test_batch_skill_variant_is_dev_only(monkeypatch, capsys):
-    monkeypatch.setenv(batch.SKILL_VARIANT_ENV, 'hold_on_attach_d10_noP05')
-    assert batch._skill_runner_factory() is _HoldOnAttachD10NoP05Runner
+@pytest.mark.parametrize('name,cls', (
+    ('hold_on_attach_d10_noP05', _HoldOnAttachD10NoP05Runner), ('r9_bridge', _R9BridgeRunner)))
+def test_batch_skill_variant_is_dev_only(monkeypatch, capsys, name, cls):
+    monkeypatch.setenv(batch.SKILL_VARIANT_ENV, name)
+    assert batch._skill_runner_factory() is cls
     with pytest.raises(SystemExit):
         batch.main(['--final-test', '--start', '90000', '--end', '90099'])
     assert '--final-test does not allow M2A_SKILL_VARIANT' in capsys.readouterr().err
+
+
+def test_r9_bridge_exposes_both_original_hooks():
+    assert _R9BridgeRunner._ctrl_on_attach is _HoldOnAttachD10NoP05Runner._ctrl_on_attach
+    assert _R9BridgeRunner._carry_prefix is _CarryBridgeRunner._carry_prefix
 
 
 def test_batch_default_skill_factory_is_unchanged(monkeypatch):
