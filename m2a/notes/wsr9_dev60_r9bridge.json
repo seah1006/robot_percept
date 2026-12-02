@@ -1,0 +1,57 @@
+{
+ "O3-knn": {
+  "n": 60,
+  "success": {
+   "r7": 1,
+   "r9": 4,
+   "r9b": 4
+  },
+  "r9b_wilson": [
+   0.026,
+   0.159
+  ],
+  "progress": {
+   "r7": 0.189,
+   "r9": 0.327,
+   "r9b": 0.327
+  },
+  "prog_r9b_minus_r9_boot95": [
+   0.0,
+   0.0
+  ],
+  "fails_r9b": {
+   "IK_FAIL": 25,
+   "TIMEOUT": 4,
+   "MISID": 5,
+   "GRASP_SLIP": 21,
+   "FALSE_COMPLETION": 1
+  }
+ },
+ "O0": {
+  "n": 60,
+  "success": {
+   "r7": 2,
+   "r9": 8,
+   "r9b": 6
+  },
+  "r9b_wilson": [
+   0.047,
+   0.201
+  ],
+  "progress": {
+   "r7": 0.266,
+   "r9": 0.407,
+   "r9b": 0.394
+  },
+  "prog_r9b_minus_r9_boot95": [
+   -0.029,
+   0.0
+  ],
+  "fails_r9b": {
+   "IK_FAIL": 34,
+   "GRASP_SLIP": 18,
+   "TIMEOUT": 1,
+   "FALSE_COMPLETION": 1
+  }
+ }
+}
