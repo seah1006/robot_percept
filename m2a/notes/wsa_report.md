@@ -696,3 +696,30 @@ GT 보조 스크립트로 단품 배치. 원래 부품 치수 유지. 시드 P01
 - **판정: 미채택, 기본 스킬 동결.** 사전 등록 게이트(`r7_tuning_gate.py`: 140/115 이상 + 부품별 회귀 1 이하) 중 회귀 조건은 통과했지만 성공 수 목표에 미달했다. 사용자 결정(12-01)으로 규칙을 사후에 바꾸지 않았고 보류 384개는 열지 않았다(`bench_r7_holdout*` 없음). carry_bridge는 opt-in 후보(`--variant carry_bridge`)로 코드에 남긴다.
 - 해석 한계: P-gate(GT 보조 weld 파지 근사) 시뮬레이션 한 사이클. 병목인 grasp_lift/GRASP_SLIP(주변0 31, 주변3 42)은 R7 어떤 후보로도 줄지 않았다.
 - 면접 설명: 후보를 같은 PC·같은 장면 쌍으로 비교해 환경 차이를 분리했다. 회귀 0의 개선이었지만 사전 등록한 채택 기준에 못 미쳐 기준을 사후에 바꾸지 않고 동결했다. 대신 보류셋을 아껴 최종 판단의 신뢰도를 지켰다.
+
+## 9라운드(집 PC, 발표 전 dev 개선)
+- tuning 전용 단계별 trace 26개(lift-slip 10, closure-slip 10, 성공 6)를 추가했다. 매 sim-step의 대상 fingertip 집합, Dex3 q/ctrl/오차·속도, table-z 손목 속도/가속도, weld 상태를 읽기 전용으로 기록한다. P-gate는 **GT 보조 weld 파지 근사**이며 gate, 0.2 s grace, effort limit은 바꾸지 않았다.
+- lift-slip 10/10은 0-contact에 도달했고 직전 마지막 단일 접촉은 index 9, middle 1이었다. 성공 6/6은 0-contact가 없었다. 실패 직전 |z 가속도| peak나 |q-ctrl|은 성공 대조보다 일관되게 크지 않아, 가속도 peak나 손가락 open drift를 단독 원인으로 지지하지 않았다.
+- closure-slip에서는 P04 추적 2/2가 접촉 0, P05 5건은 대부분 0~1 finger이며 2건만 index+thumb가 잠시 겹쳤다. 접촉 동시성 부족이 직접 선행 신호였다.
+
+### 후보와 screen
+- `settle_close`: closure 뒤 0.30~0.50 s, qvel 임계 0.05 rad/s 대기 **(임의 지정)**.
+- `slow_lift`: lift waypoint 0.24→0.48 s **(임의 지정)**.
+- P05 offset 2×2 grid **(임의 지정)**에서 tuning P05 64건 합계가 가장 높은 `p05_m15_zp5`를 screen에 선택했지만, grid 자체도 주변0 19→22와 주변3 14→13으로 방향이 달랐다.
+
+|주변|base|settle_close (f→o/o→f)|slow_lift (f→o/o→f)|p05_m15_zp5 (f→o/o→f)|
+|---|---:|---:|---:|---:|
+|0, 고정 62|31|31 (0/0)|32 (2/1)|33 (3/1)|
+|3, 고정 84|42|40 (0/2)|41 (0/1)|39 (0/3)|
+
+- 주변0 실패 분해(base→settle/slow/P05): closure 13→13/13/10, lift 18→18/15/18. slow는 place GRASP_SLIP 2, P05 후보는 place COLLISION 1이 새로 나타났다.
+- 주변3 실패 분해: closure 22→22/22/19, lift 20→19/18/23. settle은 place COLLISION 1·judge 2, slow는 place COLLISION 2·judge 1, P05 후보는 place GRASP_SLIP 2·reach COLLISION 1이 생겼다.
+- **full tuning 미실행**: “screen 개선 + 새 실패 없음”을 만족한 후보가 없었다. holdout과 90000~90099 seed도 사용하지 않았다. 상세 per-part 표와 원자료 목록은 `wsa_r9_results.md`, trace 분석은 `wsa_r9_trace.md`에 있다.
+- **권고: 기본 SkillRunner 유지, 전 후보 미채택.** 단점은 settle이 지연만 추가하고, slow가 후속 place 회귀를 만들며, P05 offset이 clutter에 따라 반대 방향으로 작동한다는 점이다.
+
+### 면접 설명
+- 물리 실패를 step 단위 접촉·관절·손목 신호로 계측해, 가속도보다 접촉 기하가 먼저 무너지는 것을 확인했다.
+- 후보를 실패 seed와 동수 성공 대조군에 쌍체 평가해 개선과 회귀를 동시에 계산했다.
+- 일부 조건의 순증이 있어도 새 실패가 생기면 full tuning으로 넘기지 않아 기준을 사후 완화하지 않았다.
+
+- 9라운드 최종 검증: `pytest tests/m2a -q` → **260 passed, 2 skipped, 1 warning in 34.84s**; `git diff --check` 통과.

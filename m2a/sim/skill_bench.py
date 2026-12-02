@@ -147,11 +147,16 @@ def run_trial(trial, mode='P-gate', legacy=False, continuous_lift=False, variant
     no P05 profile) for baseline comparison."""
     from .skills import (SkillRunner, _ContinuousLiftRunner, _ShortFirstHoldRunner,
                          _LowerCarryFallbackRunner, _SupportedUprightRunner,
-                         _VerticalExitRunner, _VerticalUprightRunner, _CarryBridgeRunner)
+                         _VerticalExitRunner, _VerticalUprightRunner, _CarryBridgeRunner,
+                         _SettleCloseRunner, _SlowLiftRunner, _P05M15Zm5Runner,
+                         _P05M15Zp5Runner, _P05M25Zm5Runner, _P05M25Zp5Runner)
     runners = {'baseline': SkillRunner, 'continuous': _ContinuousLiftRunner,
                'short_hold': _ShortFirstHoldRunner, 'lower_carry': _LowerCarryFallbackRunner,
                'supported_upright': _SupportedUprightRunner, 'vertical_exit': _VerticalExitRunner,
-               'vertical_upright': _VerticalUprightRunner, 'carry_bridge': _CarryBridgeRunner}
+               'vertical_upright': _VerticalUprightRunner, 'carry_bridge': _CarryBridgeRunner,
+               'settle_close': _SettleCloseRunner, 'slow_lift': _SlowLiftRunner,
+               'p05_m15_zm5': _P05M15Zm5Runner, 'p05_m15_zp5': _P05M15Zp5Runner,
+               'p05_m25_zm5': _P05M25Zm5Runner, 'p05_m25_zp5': _P05M25Zp5Runner}
     runner = runners['continuous' if continuous_lift else variant]
     if legacy:
         from . import grasp_profiles
@@ -165,6 +170,7 @@ def run_trial(trial, mode='P-gate', legacy=False, continuous_lift=False, variant
         env.reset(trial['spec']); sk = runner(env, mode); arm = trial['arm']
         sk.legacy_place = legacy
         sk._r7_trace = trace
+        sk._r9_trace = trace
         initial = env.get_gt_objects(); t0 = time.perf_counter(); skills = {}
         dest = trial['dest']
         steps = [('reach_pregrasp', 'reach_pregrasp', None), ('grasp_lift', 'grasp_lift', None),
@@ -240,7 +246,9 @@ def main():
     ap.add_argument('--seed-set', choices=('tuning', 'holdout'), default='tuning')
     ap.add_argument('--continuous-lift', action='store_true', help='R7 candidate without intermediate lift holds')
     ap.add_argument('--variant', choices=('baseline', 'continuous', 'short_hold', 'lower_carry', 'supported_upright',
-                                        'vertical_exit', 'vertical_upright', 'carry_bridge'), default='baseline')
+                                        'vertical_exit', 'vertical_upright', 'carry_bridge', 'settle_close',
+                                        'slow_lift', 'p05_m15_zm5', 'p05_m15_zp5', 'p05_m25_zm5',
+                                        'p05_m25_zp5'), default='baseline')
     ap.add_argument('--screen', action='store_true', help='48 tuning trials (four per part and clutter)')
     ap.add_argument('--tuning-ik-screen', action='store_true', help='replay baseline tuning placement IK failures')
     ap.add_argument('--trace-seeds', help='text file of tuning seeds for read-only tracing')

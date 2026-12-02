@@ -30,6 +30,9 @@ class SkillRunner:
         self._data = None
         self.events = {}
         self._r7_trace = False
+        self._r9_trace = False
+        self._r9_trace_context = None
+        self._r9_last_wrist_vz = None
 
     def run(self, skill, arm, oid=None, target=None, *, obj_pose_T=None, approach=None):
         """An optional absolute table-frame yaw (rad) constrains picking, not object pose.
@@ -75,7 +78,7 @@ class SkillRunner:
         for i in range(1, steps + 1, 4):
             end = min(i + 3, steps); f = end / steps; s = f*f*(3-2*f)
             e.data.ctrl[ids] = start + s*(q-start)
-            e.step(end-i+1)
+            self._step_with_r9_trace(end-i+1)
             if check_fixture:
                 for j in range(e.data.ncon):
                     c = e.data.contact[j]
@@ -91,16 +94,63 @@ class SkillRunner:
         if self._r7_trace:
             self._r7_collision = deepest
         if dwell_s is not None:
-            e.step(math.ceil(dwell_s / e.model.opt.timestep))
+            self._step_with_r9_trace(math.ceil(dwell_s / e.model.opt.timestep))
         elif settle:
-            e.step(math.ceil(.20 / e.model.opt.timestep))
-            e.step(math.ceil(.20 / e.model.opt.timestep))
+            self._step_with_r9_trace(math.ceil(.20 / e.model.opt.timestep))
+            self._step_with_r9_trace(math.ceil(.20 / e.model.opt.timestep))
         if collided:
             return 'COLLISION'
         if settle and np.max(np.abs(e.data.qpos[e.ik[arm].qadr] - q)) > .23:
             self.events["tracking_error"] = (e.data.qpos[e.ik[arm].qadr] - q).tolist()
             return 'TIMEOUT'
         return None
+
+    def _step_with_r9_trace(self, count):
+        """Collect read-only pre-step samples without changing env.step batching."""
+        if not self._r9_trace or self._r9_trace_context is None:
+            self.env.step(count)
+            return
+        arm, oid, phase = self._r9_trace_context
+        previous = mj.get_mjcb_control()
+        remaining = count
+
+        def sample(model, data):
+            nonlocal remaining
+            if previous is not None:
+                previous(model, data)
+            if remaining > 0:
+                self.events['r9_grasp_steps'].append(self._r9_grasp_snapshot(arm, oid, phase))
+                remaining -= 1
+
+        mj.set_mjcb_control(sample)
+        try:
+            self.env.step(count)
+        finally:
+            mj.set_mjcb_control(previous)
+
+    def _r9_grasp_snapshot(self, arm, oid, phase):
+        e = self.env; m, d = e.model, e.data
+        acts = np.asarray(e.hand_act[arm], dtype=int)
+        joints = m.actuator_trnid[acts, 0]
+        qadr = m.jnt_qposadr[joints]
+        dadr = m.jnt_dofadr[joints]
+        hand_q = d.qpos[qadr].copy()
+        hand_ctrl = d.ctrl[acts].copy()
+        velocity = np.empty(6)
+        site = d.site(f'{arm}_grip')
+        mj.mj_objectVelocity(m, d, mj.mjtObj.mjOBJ_SITE, site.id, velocity, 0)
+        wrist_vz = float((e.T_world_table[:3, :3].T @ velocity[3:])[2])
+        dt = float(m.opt.timestep)
+        wrist_az = (None if self._r9_last_wrist_vz is None else
+                    float((wrist_vz - self._r9_last_wrist_vz) / dt))
+        self._r9_last_wrist_vz = wrist_vz
+        eq = m.equality(f'm2a_weld_{arm}_{oid}').id
+        return dict(time_s=float(d.time), phase=phase,
+                    target_fingers=sorted(e.contact_fingers(arm, oid)),
+                    hand_q=hand_q.tolist(), hand_ctrl=hand_ctrl.tolist(),
+                    hand_error=(hand_q-hand_ctrl).tolist(), hand_qvel=d.qvel[dadr].tolist(),
+                    wrist_vz_T_m_s=wrist_vz, wrist_az_T_m_s2=wrist_az,
+                    weld_active=bool(d.eq_active[eq]))
 
     def _segment(self, arm, a, b, R, q0, count=3):
         qs = []
@@ -154,7 +204,7 @@ class SkillRunner:
         if approach is not None:
             headings = [approach]
         headings = list({round(yaw % (2*math.pi), 5): yaw for yaw in headings}.values())
-        nominal = xyz + [0, 0, .003 + profile.get('grasp_dz', 0.)]
+        nominal = xyz + [0, 0, .003 + self._profile_grasp_dz(pid, profile)]
         self.events.update(profile=profile['name'], stage='pregrasp', source_tray=source_tray)
         best = None
         viable_ik = False
@@ -183,7 +233,7 @@ class SkillRunner:
             if height and best is not None:
                 break
             R = e.topdown(arm, yaw)
-            at = nominal + R @ profile['offset_hand_m'] + [0, 0, height]
+            at = nominal + R @ self._profile_offset(pid, profile) + [0, 0, height]
             if shifted:
                 at += wall_shift
             above = at + [0, 0, .072]
@@ -232,6 +282,12 @@ class SkillRunner:
             self.pre[arm] = (oid, above, at, R, down, lift, profile)
         return reason
 
+    def _profile_offset(self, pid, profile):
+        return profile['offset_hand_m']
+
+    def _profile_grasp_dz(self, pid, profile):
+        return profile.get('grasp_dz', 0.)
+
     def _fixture_free(self, arm, path, geoms=None):
         """Reject tray descent paths intersecting a tray wall with the open hand.
 
@@ -275,11 +331,17 @@ class SkillRunner:
         h = e.hand_act[arm]; steps = math.ceil(.4/e.model.opt.timestep)
         attached = False; peak = []; selected = None
         slips = e.grasp_slips[arm]
+        if self._r9_trace:
+            self.events['r9_grasp_steps'] = []
+            self._r9_last_wrist_vz = None
+            self._r9_trace_context = (arm, candidate, 'closure')
         for i in range(1, steps+1, 4):
             end = min(i+3, steps); f = min(1., end / (steps*.7))
             e.data.ctrl[h] = hand_command(profile, f, sign)
             e.closed[arm] = f >= .85
-            e.step(end-i+1)
+            if self._r9_trace:
+                self._r9_trace_context = (arm, candidate, 'closure') if candidate is not None else None
+            self._step_with_r9_trace(end-i+1)
             if predicted and not attached:
                 possible = [(o, e.contact_fingers(arm,o)) for o in e.object_parts if e.in_palm(arm,o)]
                 possible = [(o,f) for o,f in possible if f]
@@ -304,7 +366,12 @@ class SkillRunner:
             return 'GRASP_SLIP'
         if e.grasp_slips[arm] != slips:
             return 'GRASP_SLIP'
+        result = self._after_close(arm, candidate, slips)
+        if result:
+            return result
         e.watch_contacts(arm, candidate)
+        if self._r9_trace:
+            self._r9_trace_context = (arm, candidate, 'lift')
         try:
             result = self._execute_lift(arm, lift, slips)
             if result:
@@ -312,6 +379,7 @@ class SkillRunner:
                 return result
         finally:
             self.events['min_contacts_during_lift'] = e.unwatch_contacts(arm)
+            self._r9_trace_context = None
         if self._r7_trace:
             self.events['r7_lift_end'] = self._r7_snapshot(arm, candidate)
         self.events['stage'] = 'post_lift'
@@ -319,6 +387,9 @@ class SkillRunner:
         if e.get_gt_objects()[oid]['xyz'][2] < at[2] + .055 or not self.is_attached(arm, oid):
             return 'GRASP_SLIP'
         self.held[arm] = (oid, R)
+        return None
+
+    def _after_close(self, arm, oid, slips):
         return None
 
     def _execute_lift(self, arm, lift, slips):
@@ -661,6 +732,79 @@ class SkillRunner:
         reason = self._move(arm, q, .4)
         e.step(math.ceil(.35/e.model.opt.timestep))
         return reason
+
+
+class _SettleCloseRunner(SkillRunner):
+    """R9 candidate: add a closure settle before lift; constants are imposed."""
+
+    def _after_close(self, arm, oid, slips):
+        if self.mode != 'P-gate' or getattr(self, 'legacy_place', False):
+            return None
+        e = self.env; m = e.model
+        joints = m.actuator_trnid[np.asarray(e.hand_act[arm], dtype=int), 0]
+        dadr = m.jnt_dofadr[joints]
+        minimum = math.ceil(.30 / m.opt.timestep)  # imposed
+        maximum = math.ceil(.50 / m.opt.timestep)  # imposed
+        threshold = .05  # rad/s, imposed
+        if self._r9_trace:
+            self._r9_trace_context = (arm, oid, 'closure_settle')
+        used = 0
+        for used in range(1, maximum + 1):
+            self._step_with_r9_trace(1)
+            if e.grasp_slips[arm] != slips:
+                self.events.update(settle_close_s=used*m.opt.timestep,
+                                   settle_close_max_qvel=float(np.max(np.abs(e.data.qvel[dadr]))))
+                return 'GRASP_SLIP'
+            if used >= minimum and np.max(np.abs(e.data.qvel[dadr])) <= threshold:
+                break
+        self.events.update(settle_close_s=used*m.opt.timestep,
+                           settle_close_max_qvel=float(np.max(np.abs(e.data.qvel[dadr]))))
+        return None
+
+
+class _SlowLiftRunner(SkillRunner):
+    """R9 candidate: double each lift interpolation time (imposed)."""
+
+    def _lift_waypoint(self, arm, q, index, count):
+        if self.mode == 'P-gate' and not getattr(self, 'legacy_place', False):
+            return self._move(arm, q, .48)
+        return super()._lift_waypoint(arm, q, index, count)
+
+
+class _P05OffsetRunner(SkillRunner):
+    """R9 P05-only offset screen; values are imposed and defaults stay untouched."""
+    p05_lateral = -.020
+    p05_grasp_dz = 0.
+
+    def _profile_offset(self, pid, profile):
+        if pid == 'P05' and self.mode == 'P-gate' and not getattr(self, 'legacy_place', False):
+            return np.array([0., 0., self.p05_lateral])
+        return super()._profile_offset(pid, profile)
+
+    def _profile_grasp_dz(self, pid, profile):
+        if pid == 'P05' and self.mode == 'P-gate' and not getattr(self, 'legacy_place', False):
+            return self.p05_grasp_dz
+        return super()._profile_grasp_dz(pid, profile)
+
+
+class _P05M15Zm5Runner(_P05OffsetRunner):
+    p05_lateral = -.015  # imposed
+    p05_grasp_dz = -.005  # imposed
+
+
+class _P05M15Zp5Runner(_P05OffsetRunner):
+    p05_lateral = -.015  # imposed
+    p05_grasp_dz = .005  # imposed
+
+
+class _P05M25Zm5Runner(_P05OffsetRunner):
+    p05_lateral = -.025  # imposed
+    p05_grasp_dz = -.005  # imposed
+
+
+class _P05M25Zp5Runner(_P05OffsetRunner):
+    p05_lateral = -.025  # imposed
+    p05_grasp_dz = .005  # imposed
 
 
 class _ContinuousLiftRunner(SkillRunner):
