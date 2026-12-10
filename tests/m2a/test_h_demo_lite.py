@@ -16,12 +16,12 @@ def test_presentation_defaults(tmp_path):
     captured = {}
     client = app.create_app(manager=Manager(), job_root=tmp_path).test_client()
     page = client.get('/').get_data(as_text=True)
-    for text in ('value="10013"', '>1단계만</textarea>', '<option selected>R9</option>',
+    for text in ('value="10016"', '>1단계만</textarea>', '<option selected>R9</option>',
                  '<option selected>B1</option>', '<option selected>O0</option>',
                  '선별된 dev 사례(사전 실행으로 성공 확인)', '>왼쪽 트레이 쓰지 마</textarea>'):
         assert text in page
     assert client.post('/api/jobs', json={}).status_code == 202
-    assert captured == dict(seed=10013, split='dev', final_test=False, level=captured['level'],
+    assert captured == dict(seed=10016, split='dev', final_test=False, level=captured['level'],
                             situation=captured['situation'], config='B1', perception='O0',
                             skill_version='R9', instruction='1단계만', perturb=None)
     assert client.post('/api/parse', json={}).get_json()['trays'][0]['tray'] == 'T1'
@@ -67,7 +67,7 @@ def test_compare_uses_shared_gt_state_and_independent_verifier(tmp_path, monkeyp
     response = client.post('/api/compare', json={})
     assert response.status_code == 200
     data = response.get_json()
-    assert (data['seed'], data['config'], data['perception']) == (10013, 'B1', 'O0')
+    assert (data['seed'], data['config'], data['perception']) == (10016, "B1", "O0")
     assert data['elapsed_s'] >= 0
     a, b = data['results']
     assert seen[1:] == ['1단계만', '왼쪽 트레이 쓰지 마']

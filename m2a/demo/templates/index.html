@@ -8,7 +8,7 @@
 <div class="perturb"><label class="check"><input id="perturbEnabled" type="checkbox"> 교란 주입</label><select id="perturbKind"><option>teleport</option><option>drop</option></select><label>스킬 # 뒤 <input id="afterSkill" type="number" min="1" value="1"></label></div>
 <div class="actions"><button id="run" class="primary">실행</button><button id="cancel" disabled>취소</button><button id="rerun" hidden>같은 장면 다른 지시로 다시</button><span>시간 제한 {{timeout_s}}초 (임의 지정)</span></div><div id="error" class="error" hidden></div></section>
 <section class="card live"><h2>3. 실행 화면 <span id="status" class="status idle">대기</span></h2><div class="cameras"><figure><img id="front" alt="front 카메라"><figcaption>front 카메라</figcaption></figure><figure><img id="head" alt="head 카메라"><figcaption>head 카메라</figcaption></figure></div><ol id="timeline" class="timeline"><li>실행 전입니다.</li></ol></section>
-<section id="finalPanel" class="card final" hidden><h2>4. 최종 판정</h2><div id="verdict"></div><div id="metrics" class="metrics"></div><table><thead><tr><th>트레이</th><th>기대</th><th>실제</th><th>판정</th></tr></thead><tbody id="trayRows"></tbody></table></section>
+<section id="finalPanel" class="card final" hidden><h2>4. 최종 판정</h2><div id="verdict"></div><div id="metrics" class="metrics"></div><table><thead><tr><th>트레이</th><th>지시 요청</th><th>기대(장면 재고 기준)</th><th>실제</th><th>판정</th></tr></thead><tbody id="trayRows"></tbody></table><p id="shortNote" class="short-note" hidden></p></section>
 <section class="card compare">
   <h2>5. 지시 비교</h2>
   <p>위의 seed 하나로 두 지시를 비교합니다. 초기 GT 상태를 쓰며 B1 계획과 독립 검증만 수행합니다. 시뮬레이션은 실행하지 않습니다.</p>

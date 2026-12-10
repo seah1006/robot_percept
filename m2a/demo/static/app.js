@@ -38,9 +38,14 @@ function final(r){
   $('verdict').textContent=r.success?'성공':['실패',...codes].join(' · ');
   $('metrics').replaceChildren(...[`엄격 판정: ${r.strict?'충족':'불충족'}`,`진행률: ${(r.avg_progress*100).toFixed(1)}%`,
     `경과: ${r.elapsed_s}초`,`재계획: ${r.replans}회`,`스킬: ${r.num_skills}회`].map(x=>node('span',x)));
+  const short={};
   $('trayRows').replaceChildren(...Object.entries(r.per_tray).map(([t,v])=>{
-    const row=node('tr');row.append(...[t,counts(v.expected),counts(v.actual),v.ok?'충족':'불일치'].map(x=>node('td',x)));return row;
+    for(const [p,n] of Object.entries(v.requested||{})){const d=n-((v.expected||{})[p]||0);if(d>0)short[p]=(short[p]||0)+d}
+    const row=node('tr');row.append(...[t,counts(v.requested),counts(v.expected),counts(v.actual),v.ok?'충족':'불일치'].map(x=>node('td',x)));return row;
   }));
+  const s=Object.keys(short).length?counts(short):'';
+  $('shortNote').textContent=s?`장면에 없는 부품(${s})은 담지 않고 부족으로 보고해야 성공으로 판정합니다(기대 = 장면에 있는 부품 기준).`:'';
+  $('shortNote').hidden=!s;
 }
 function renderComparison(results){
   const goals=results.map(r=>r.goal.ok?goalRows(r.goal):{});

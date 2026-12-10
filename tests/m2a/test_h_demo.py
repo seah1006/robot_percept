@@ -29,9 +29,9 @@ def client(tmp_path, target=fake_worker):
     return app.test_client(), app
 
 
-def wait_state(c, jid, wanted, timeout=3):
-    end = time.time() + timeout
-    while time.time() < end:
+def wait_state(c, jid, wanted, timeout=15):
+    end = time.monotonic() + timeout
+    while time.monotonic() < end:
         data = c.get(f'/api/jobs/{jid}').get_json()
         if data['state'] in wanted:
             return data

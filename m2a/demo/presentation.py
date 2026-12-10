@@ -1,6 +1,6 @@
 """Shared defaults and display labels for the local demo."""
 
-DEFAULT_SEED = 10013
+DEFAULT_SEED = 10016
 DEFAULT_INSTRUCTION = '1단계만'
 DEFAULT_SKILL = 'R9'
 DEFAULT_CONFIG = 'B1'

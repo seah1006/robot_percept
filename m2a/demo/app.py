@@ -17,7 +17,7 @@ from .worker import DEV_MAX, DEV_MIN, record_event, worker_entry
 
 CONDITION='시뮬레이션 · P-gate(GT 보조 weld 파지 근사) · O0=GT 인식 / O3=렌더 예측 인식'
 TIMEOUT_S=180  # 기존 서버 타임아웃 (임의 지정)
-QUICK_SCENES=[10011,10013,10016]
+QUICK_SCENES=[10016,10011,10013]
 
 def validate_seed(value):
     if isinstance(value, bool) or isinstance(value, float) and not value.is_integer():
