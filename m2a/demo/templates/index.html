@@ -1,12 +1,26 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>M2A 로봇 작업 데모</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
 <header><div><h1>M2A 로봇 작업 데모</h1><p>{{ condition }}</p></div><span class="badge">dev 전용</span></header><main>
-<section class="card controls"><h2>1. 장면과 지시</h2><div class="grid"><label>dev scene seed<input id="seed" type="number" min="10000" max="10199" value="10000"></label><div class="scene"><b id="sceneLevel">확인 중</b><span id="sceneSituation"></span></div></div>
-<div class="quick"><b>검증 빠른 시연 (1단계만 · O0/B1/R9)</b>{% for s in quick %}<button class="chip seed-chip" data-seed="{{s.seed}}" data-text="1단계만" data-skill="R9">{{s.seed}} · {{s.level}}/{{s.situation}}</button>{% endfor %}</div>
-<label>한국어 지시<textarea id="instruction" rows="3" placeholder="예: 1단계만 준비해"></textarea></label><div class="examples"><button class="chip example" data-text="">지시 없음(기본 목표)</button>{% for text in examples %}<button class="chip example" data-text="{{text}}">{{text}}</button>{% endfor %}</div>
+<section class="card controls"><h2>1. 장면과 지시</h2><div class="grid"><label>dev scene seed<input id="seed" type="number" min="10000" max="10199" value="{{ default_seed }}"></label><div class="scene"><b id="sceneLevel">확인 중</b><span id="sceneSituation"></span></div></div>
+<div class="quick"><b>빠른 시연: 선별된 dev 사례(사전 실행으로 성공 확인)<br>{{ default_instruction }} · {{ default_perception }}/{{ default_config }}/{{ default_skill }}</b>{% for s in quick %}<button class="chip seed-chip" data-seed="{{s.seed}}" data-text="{{ default_instruction }}" data-skill="{{ default_skill }}" data-config="{{ default_config }}" data-perception="{{ default_perception }}">{{s.seed}} · {{s.level}}/{{s.situation}}</button>{% endfor %}</div>
+<label>한국어 지시<textarea id="instruction" rows="3" placeholder="예: 1단계만 준비해">{{ default_instruction }}</textarea></label><div class="examples"><button class="chip example" data-text="">지시 없음(기본 목표)</button>{% for text in examples %}<button class="chip example" data-text="{{text}}">{{text}}</button>{% endfor %}</div>
 <div id="parseBox" class="parse waiting">지시를 입력하면 실행 전에 해석 결과를 확인합니다.</div><details><summary>원시 목표 JSON</summary><pre id="rawGoal">{}</pre></details>
-<h2>2. 실행 조건</h2><div class="grid three"><label>config<select id="config"><option selected>B1</option><option>B4</option><option>B0-script</option></select></label><label>인식<select id="perception"><option selected>O0</option><option>O3-knn</option></select></label><label>스킬 판<select id="skill"><option selected>R7</option><option>R9</option></select></label></div>
+<h2>2. 실행 조건</h2><div class="grid three"><label>config<select id="config"><option{% if default_config == "B1" %} selected{% endif %}>B1</option><option>B4</option><option>B0-script</option></select></label><label>인식<select id="perception"><option{% if default_perception == "O0" %} selected{% endif %}>O0</option><option>O3-knn</option></select></label><label>스킬 판<select id="skill"><option{% if default_skill == "R7" %} selected{% endif %}>R7</option><option{% if default_skill == "R9" %} selected{% endif %}>R9</option></select></label></div>
 <div class="perturb"><label class="check"><input id="perturbEnabled" type="checkbox"> 교란 주입</label><select id="perturbKind"><option>teleport</option><option>drop</option></select><label>스킬 # 뒤 <input id="afterSkill" type="number" min="1" value="1"></label></div>
 <div class="actions"><button id="run" class="primary">실행</button><button id="cancel" disabled>취소</button><button id="rerun" hidden>같은 장면 다른 지시로 다시</button><span>시간 제한 {{timeout_s}}초 (임의 지정)</span></div><div id="error" class="error" hidden></div></section>
 <section class="card live"><h2>3. 실행 화면 <span id="status" class="status idle">대기</span></h2><div class="cameras"><figure><img id="front" alt="front 카메라"><figcaption>front 카메라</figcaption></figure><figure><img id="head" alt="head 카메라"><figcaption>head 카메라</figcaption></figure></div><ol id="timeline" class="timeline"><li>실행 전입니다.</li></ol></section>
 <section id="finalPanel" class="card final" hidden><h2>4. 최종 판정</h2><div id="verdict"></div><div id="metrics" class="metrics"></div><table><thead><tr><th>트레이</th><th>기대</th><th>실제</th><th>판정</th></tr></thead><tbody id="trayRows"></tbody></table></section>
-</main><script src="{{ url_for('static', filename='app.js') }}"></script></body></html>
+<section class="card compare">
+  <h2>5. 지시 비교</h2>
+  <p>위의 seed 하나로 두 지시를 비교합니다. 초기 GT 상태를 쓰며 B1 계획과 독립 검증만 수행합니다. 시뮬레이션은 실행하지 않습니다.</p>
+  <div class="grid compare-grid">
+    <label>지시 A<textarea id="compareA" rows="2">{{ compare_example[0] }}</textarea></label>
+    <label>지시 B<textarea id="compareB" rows="2">{{ compare_example[1] }}</textarea></label>
+  </div>
+  <div class="actions compare-actions"><button id="compareRun" class="primary">지시 비교</button><span id="compareStatus" role="status"></span></div>
+  <div id="comparison" class="grid compare-grid" hidden></div>
+</section>
+<section class="card glossary"><details><summary>실패 코드 한국어 설명</summary>
+  <table><thead><tr><th scope="col">코드</th><th scope="col">설명</th></tr></thead>
+  <tbody>{% for code, label in reason_ko.items() if code != 'OK' %}<tr><th scope="row">{{ code }}</th><td>{{ label }}</td></tr>{% endfor %}</tbody></table>
+</details></section>
+</main><script id="reasonKo" type="application/json">{{ reason_ko|tojson }}</script><script src="{{ url_for('static', filename='app.js') }}"></script></body></html>

@@ -5,6 +5,8 @@ import json, math, os, time, traceback
 from pathlib import Path
 import cv2
 
+from .presentation import DEFAULT_SKILL
+
 DEV_MIN, DEV_MAX = 10000, 10199
 R9_VARIANT = 'hold_on_attach_d10_noP05'
 
@@ -14,11 +16,47 @@ def _jsonable(v):
     if isinstance(v, (list, tuple)): return [_jsonable(x) for x in v]
     return v.item() if hasattr(v, 'item') else v
 
-def _atomic_jpeg(path, rgb):
-    path = Path(path)
-    ok, buf = cv2.imencode('.jpg', cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR), [int(cv2.IMWRITE_JPEG_QUALITY), 82])
-    if not ok: return False
-    tmp = path.with_suffix('.tmp'); tmp.write_bytes(buf.tobytes()); os.replace(tmp, path); return True
+def record_event(job_dir, event):
+    with (Path(job_dir) / 'events.jsonl').open('a', encoding='utf-8') as stream:
+        stream.write(json.dumps(_jsonable(event), ensure_ascii=False, allow_nan=False) + '\n')
+
+
+class RecordingQueue:
+    def __init__(self, event_q, job_dir):
+        self.event_q, self.job_dir = event_q, Path(job_dir)
+
+    def put(self, event):
+        record_event(self.job_dir, event)
+        self.event_q.put(event)
+
+
+class FrameRecorder:
+    def __init__(self, job_dir):
+        self.frames = Path(job_dir) / 'frames'
+        self.sequence = self.frames / 'seq'
+        self.sequence.mkdir(parents=True, exist_ok=True)
+        self.seq = 0
+
+    def write(self, render):
+        seq = self.seq + 1
+        written = []
+        for camera in ('front', 'head'):
+            rgb = render(camera)[0]
+            ok, buf = cv2.imencode('.jpg', cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR),
+                                  [int(cv2.IMWRITE_JPEG_QUALITY), 82])  # 기존 JPEG 품질 (임의 지정)
+            if not ok:
+                continue
+            data = buf.tobytes()
+            (self.sequence / f'{camera}_{seq:05d}.jpg').write_bytes(data)
+            # Keep the latest-frame HTTP endpoint atomic, without encoding twice.
+            tmp = self.frames / f'{camera}.tmp'
+            tmp.write_bytes(data)
+            os.replace(tmp, self.frames / f'{camera}.jpg')
+            written.append(camera)
+        if written:
+            self.seq = seq
+        return written
+
 
 def _perception(mode):
     if mode == 'O0': return None
@@ -35,11 +73,14 @@ def _perception(mode):
 
 def worker_entry(payload, event_q, job_dir):
     started = time.perf_counter()
+    job_dir = Path(job_dir)
+    job_dir.mkdir(parents=True, exist_ok=True)
+    event_q = RecordingQueue(event_q, job_dir)
     try:
         seed = int(payload['seed'])
         if not DEV_MIN <= seed <= DEV_MAX: raise ValueError('데모는 dev seed 10000~10199만 허용합니다')
         if payload.get('split', 'dev') != 'dev' or payload.get('final_test'): raise ValueError('test/final_test 실행은 금지되어 있습니다')
-        if payload.get('skill_version') == 'R9': os.environ['M2A_SKILL_VARIANT'] = R9_VARIANT
+        if payload.get('skill_version', DEFAULT_SKILL) == 'R9': os.environ['M2A_SKILL_VARIANT'] = R9_VARIANT
         else: os.environ.pop('M2A_SKILL_VARIANT', None)
         _run(payload, event_q, Path(job_dir), started)
     except BaseException as exc:
@@ -56,17 +97,17 @@ def _run(payload, q, job_dir, started):
     layout = load_layout(); spec = generate(seed, level, situation, 'dev', final_test=False, layout=layout)
     parts = load_parts(spec['product']); parts_of = {o['oid']: o['part_id'] for o in spec['objects']}
     names = {pid: p['name_ko'] for pid, p in parts['parts'].items()}
-    frame_dir = job_dir/'frames'; frame_dir.mkdir(parents=True, exist_ok=True)
-    capture = {'next_t': 0.0, 'seq': 0}
+    recorder = FrameRecorder(job_dir)
+    capture = {'next_t': 0.0}
     from m2a.sim.g1_manip_env import G1ManipEnv
     class DemoEnv(G1ManipEnv):
         def _capture(self, force=False):
             now = float(self.data.time)
             if not force and now + 1e-9 < capture['next_t']: return
-            wrote = [cam for cam in ('front','head') if _atomic_jpeg(frame_dir/f'{cam}.jpg', self.render(cam)[0])]
+            wrote = recorder.write(self.render)
             if wrote:
-                capture['seq'] += 1; capture['next_t'] = now + .2
-                _emit(q, 'frame', seq=capture['seq'], cameras=wrote, sim_time=round(now,3))
+                capture['next_t'] = now + .2  # 기존 시뮬레이션 프레임 간격 (임의 지정)
+                _emit(q, 'frame', seq=recorder.seq, cameras=wrote, sim_time=round(now,3))
         def reset(self, scene_spec): super().reset(scene_spec); self._capture(True)
         def step(self, n=1):
             dt = self.model.opt.timestep
@@ -75,7 +116,7 @@ def _run(payload, q, job_dir, started):
                 super().step(chunk); n-=chunk; self._capture(False)
     env = DemoEnv(layout)
     runner_cls = SkillRunner
-    if payload.get('skill_version') == 'R9':
+    if payload.get('skill_version', DEFAULT_SKILL) == 'R9':
         from m2a.sim.skills import _HoldOnAttachD10NoP05Runner
         runner_cls = _HoldOnAttachD10NoP05Runner
     class RunnerProxy:
@@ -99,7 +140,7 @@ def _run(payload, q, job_dir, started):
             _emit(q,'replan',plan_no=plan_no['value'],trigger=trigger,raw_trigger={'live_inference':True,'reason':trigger}); emitted_replans.add(plan_no['value'])
         return planned
     episode_mod.planner.plan=plan_hook
-    _emit(q,'started',seed=seed,level=level,situation=situation,config=payload['config'],perception=payload['perception'],skill_version=payload.get('skill_version','R7'))
+    _emit(q,'started',seed=seed,level=level,situation=situation,config=payload['config'],perception=payload['perception'],skill_version=payload.get('skill_version', DEFAULT_SKILL))
     try:
         result=run_episode(seed,'dev',level,situation,payload['config'],instr=payload.get('instruction') or None,grasp_mode='P-gate',perception=_perception(payload['perception']),perturb=payload.get('perturb') or None,env=env,layout=layout,final_test=False,runner_factory=lambda e,grasp_mode:RunnerProxy(runner_cls(e,grasp_mode=grasp_mode)))
         env._capture(True)
@@ -112,5 +153,5 @@ def _run(payload, q, job_dir, started):
     for p in result['logs']['plan']:
         if p.get('is_replan') and p['plan_no'] not in emitted_replans: _emit(q,'replan',plan_no=p['plan_no'],trigger=trigger_text(p.get('trigger')),raw_trigger=_jsonable(p.get('trigger')))
     full_path=job_dir/'result.json'; full_path.write_text(json.dumps(_jsonable(result),ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')
-    j=result['judge']; summary={'success':j['success'],'strict':j['strict_success'],'avg_progress':j['avg_progress'],'per_tray':j['per_tray'],'fail_code':result['fail_code'],'termination':result['termination'],'elapsed_s':round(time.perf_counter()-started,3),'episode_ms':result['episode_ms'],'replans':result['replans'],'num_skills':result['num_skills'],'perturbation':result.get('perturbation'),'result_path':str(full_path)}
+    j=result['judge']; summary={'frame_seq':recorder.seq,'raw_reason_code':result.get('raw_reason_code'),'success':j['success'],'strict':j['strict_success'],'avg_progress':j['avg_progress'],'per_tray':j['per_tray'],'fail_code':result['fail_code'],'termination':result['termination'],'elapsed_s':round(time.perf_counter()-started,3),'episode_ms':result['episode_ms'],'replans':result['replans'],'num_skills':result['num_skills'],'perturbation':result.get('perturbation'),'result_path':str(full_path)}
     _emit(q,'complete',result=_jsonable(summary))
