@@ -83,3 +83,21 @@
 1. 발표 자료(12/14): `REPORT.md`를 바탕으로. 형식 미정.
 2. 보고서 미흡 항목: 언어 지시 변형별 계획 정답률 표, 팔 배정 전략 비교, 실사 트랙(미수행으로 보고).
 3. (선택, dev 전용) 스킬 GRASP_SLIP 개선, SmolVLA 장기 학습, ACT 사전학습 backbone·마스크 의존 유도.
+---
+
+# R11 시연 대비 (2026-12-11 새벽, 집 PC, 메인 에이전트)
+
+명세 `TASK_R11.md`(계획 초안 `PLAN_R11_draft.md`를 GPT-6.2 Sol이 검수, APPROVE WITH CHANGES). A10·A11·E6·F9 연구는 **시연 이후로 보류**.
+
+## 한 일 (m2a/main, 태그 `m2a-demo-rc1`)
+- H3-lite(데모): 기본 seed **10016**·"1단계만"·R9/B1/O0, 한국어 판정·실패 코드, 판정 표에 지시 요청/기대(재고 기준)/실제 + 부족 보고 안내, `/api/compare` 지시 비교(0.1초), 프레임 기록(`frames/seq`, `events.jsonl`, `result.json`), `/health`, `tools/m2a/demo_{start,stop,check}.sh`. 점검: 10016 첫 프레임 약 3초·완료 22~27초 성공(10011 약 24초, 10013 약 11초).
+- I1-lite: `m2a/README.md`, `tools/m2a/m2a.sh`(test·demo·demo-stop·check·eval-dev).
+- 독립 검증(Claude Sonnet, PASS WITH FIXES) 반영: README 조건 표기, 점검 90초 하드 타임아웃, 중지 시 워커 정리(+pipefail 버그 수정), 테스트 대기 monotonic.
+- REPORT.md 갱신(R9·언어/팔·SAM 3·ACT 120k, 평가와 시연 분리).
+- 시연 절차서 `DEMO_RUNBOOK.md`. 발표 PPT(13장, 시연 영상 52초 포함)와 영상은 Aside 세션 산출물(git 밖).
+- 테스트 306 passed, 2 skipped.
+
+## 남은 일
+- 발표 장소·장비·발표 시간 확인(사용자). 미확인이면 영상으로 시연.
+- 연구실 PC 라이브를 하려면 `git checkout m2a-demo-rc1` 후 `bash tools/m2a/m2a.sh check` 통과 확인.
+- 발표 리허설, 최종 태그 `m2a-presentation-v1`.

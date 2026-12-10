@@ -2,3 +2,4 @@
 /* Comparison spacing/colours (임의 지정). */
 .compare,.glossary{grid-column:1/-1}.compare p{font-size:14px}.compare-actions{margin:12px 0}.compare-grid[hidden]{display:none}.compare-column{min-width:0;border:1px solid #d8e0e8;border-radius:8px;padding:12px;overflow-wrap:anywhere}.compare-column h3,.compare-column h4{margin:0 0 8px}.compare-column li{padding:3px 5px}.compare-difference{background:#fff0c7;color:#573a00}.glossary table{margin-top:10px}.quick b{flex-basis:100%}
 .short-note{margin:.6rem 0 0;color:#9a3412;font-size:.95rem}
+.cameras img:not([src]){visibility:hidden}
