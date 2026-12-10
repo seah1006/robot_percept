@@ -31,19 +31,34 @@ class RecordingQueue:
 
 
 class FrameRecorder:
-    def __init__(self, job_dir):
+    def __init__(self, job_dir, size=None):
         self.frames = Path(job_dir) / 'frames'
         self.sequence = self.frames / 'seq'
         self.sequence.mkdir(parents=True, exist_ok=True)
         self.seq = 0
+        self.size = size  # 녹화 전용 (width, height). None이면 기존 env.render 경로
+        self._renderers = {}
 
-    def write(self, render):
+    def _rgb(self, env, camera):
+        """녹화 전용: 같은 카메라를 더 큰 해상도로 RGB만 렌더한다(깊이 생략)."""
+        import mujoco as mj
+        if camera not in self._renderers:
+            width, height = self.size
+            vis = env.model.vis.global_
+            vis.offwidth, vis.offheight = max(vis.offwidth, width), max(vis.offheight, height)
+            self._renderers[camera] = mj.Renderer(env.model, height=height, width=width)
+        r = self._renderers[camera]
+        opt = mj.MjvOption(); opt.geomgroup[3:] = 0; opt.sitegroup[5] = 0
+        r.update_scene(env.data, camera=camera, scene_option=opt)
+        return r.render()
+
+    def write(self, render, env=None):
         seq = self.seq + 1
         written = []
         for camera in ('front', 'head'):
-            rgb = render(camera)[0]
+            rgb = self._rgb(env, camera) if (self.size and env is not None) else render(camera)[0]
             ok, buf = cv2.imencode('.jpg', cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR),
-                                  [int(cv2.IMWRITE_JPEG_QUALITY), 82])  # 기존 JPEG 품질 (임의 지정)
+                                  [int(cv2.IMWRITE_JPEG_QUALITY), 82 if not self.size else 90])  # JPEG 품질 (임의 지정)
             if not ok:
                 continue
             data = buf.tobytes()
@@ -56,6 +71,24 @@ class FrameRecorder:
         if written:
             self.seq = seq
         return written
+
+    def close(self):
+        for r in self._renderers.values():
+            try: r.close()
+            except Exception: pass
+        self._renderers.clear()
+
+
+def recording_options(payload):
+    """녹화 전용 opt-in. 기본값은 기존 웹 데모와 같다(0.2초 간격, 카메라 기본 해상도)."""
+    interval = float(payload.get('frame_interval_s', .2))  # 기존 시뮬레이션 프레임 간격 (임의 지정)
+    if not (1 / 60 - 1e-9 <= interval <= 1.0): raise ValueError('frame_interval_s는 1/60~1초만 허용합니다')
+    size = payload.get('record_size')
+    if size is not None:
+        width, height = (int(v) for v in size)
+        if not (160 <= width <= 1920 and 120 <= height <= 1440): raise ValueError('record_size 범위 밖')
+        size = (width, height)
+    return interval, size
 
 
 def _perception(mode):
@@ -97,16 +130,17 @@ def _run(payload, q, job_dir, started):
     layout = load_layout(); spec = generate(seed, level, situation, 'dev', final_test=False, layout=layout)
     parts = load_parts(spec['product']); parts_of = {o['oid']: o['part_id'] for o in spec['objects']}
     names = {pid: p['name_ko'] for pid, p in parts['parts'].items()}
-    recorder = FrameRecorder(job_dir)
+    interval, record_size = recording_options(payload)
+    recorder = FrameRecorder(job_dir, size=record_size)
     capture = {'next_t': 0.0}
     from m2a.sim.g1_manip_env import G1ManipEnv
     class DemoEnv(G1ManipEnv):
         def _capture(self, force=False):
             now = float(self.data.time)
             if not force and now + 1e-9 < capture['next_t']: return
-            wrote = recorder.write(self.render)
+            wrote = recorder.write(self.render, env=self)
             if wrote:
-                capture['next_t'] = now + .2  # 기존 시뮬레이션 프레임 간격 (임의 지정)
+                capture['next_t'] = now + interval
                 _emit(q, 'frame', seq=recorder.seq, cameras=wrote, sim_time=round(now,3))
         def reset(self, scene_spec): super().reset(scene_spec); self._capture(True)
         def step(self, n=1):
@@ -145,7 +179,7 @@ def _run(payload, q, job_dir, started):
         result=run_episode(seed,'dev',level,situation,payload['config'],instr=payload.get('instruction') or None,grasp_mode='P-gate',perception=_perception(payload['perception']),perturb=payload.get('perturb') or None,env=env,layout=layout,final_test=False,runner_factory=lambda e,grasp_mode:RunnerProxy(runner_cls(e,grasp_mode=grasp_mode)))
         env._capture(True)
     finally:
-        episode_mod.planner.plan=original_plan; env.close()
+        episode_mod.planner.plan=original_plan; recorder.close(); env.close()
     if not plan_no['value']:
         for p in result['logs']['plan']:
             actions=(p.get('plan') or {}).get('actions') or []
