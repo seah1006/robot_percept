@@ -98,6 +98,6 @@
 - 테스트 306 passed, 2 skipped.
 
 ## 남은 일
-- 발표 장소·장비·발표 시간 확인(사용자). 미확인이면 영상으로 시연.
-- 연구실 PC 라이브를 하려면 `git checkout m2a-demo-rc1` 후 `bash tools/m2a/m2a.sh check` 통과 확인.
+- **시연 방식 확정(2026-12-11 사용자 결정): 녹화 영상 시연.** 라이브 실행 안 함. 절차는 `DEMO_RUNBOOK.md`.
+- 발표 PC에서 PPT 5번 슬라이드 영상 재생 확인(PowerPoint, 안 되면 MP4 직접 재생).
 - 발표 리허설, 최종 태그 `m2a-presentation-v1`.
