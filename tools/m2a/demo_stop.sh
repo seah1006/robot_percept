@@ -13,7 +13,7 @@ if ! is_demo_pid "$pid"; then
     echo 'PID 파일이 현재 데모 프로세스를 가리키지 않습니다. 다른 프로세스는 종료하지 않습니다.' >&2
     exit 1
 fi
-children=$(ps -o pid= --ppid "$pid" 2>/dev/null | tr -s " \n" " ")
+children=$( { ps -o pid= --ppid "$pid" 2>/dev/null || true; } | tr -s " \n" " ")
 for c in $children; do kill -- "$c" 2>/dev/null || true; done
 kill -- "$pid"
 # Wait for TERM for up to 5 seconds (임의 지정), never use a process-name kill.
