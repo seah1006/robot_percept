@@ -23,17 +23,25 @@ def main():
     ap.add_argument('out'); ap.add_argument('--seed', type=int, default=10016)
     ap.add_argument('--instruction', default='1단계만'); ap.add_argument('--fps', type=float, default=30)
     ap.add_argument('--size', default='1280x960')
+    ap.add_argument('--config', default='B1', choices=['B1', 'B4'])
+    ap.add_argument('--perturb', default=None, help='kind:after_skill, 예 drop:2 (teleport|drop)')
     a = ap.parse_args()
     w, h = (int(v) for v in a.size.split('x'))
     seed, level, situation, _ = scene_info(a.seed)
-    payload = {'seed': seed, 'level': level, 'situation': situation, 'config': 'B1', 'perception': 'O0',
+    payload = {'seed': seed, 'level': level, 'situation': situation, 'config': a.config, 'perception': 'O0',
                'skill_version': 'R9', 'instruction': a.instruction, 'split': 'dev',
                'frame_interval_s': 1 / a.fps, 'record_size': [w, h]}
+    if a.perturb:
+        kind, after = a.perturb.split(':')
+        if kind not in ('teleport', 'drop'): raise SystemExit('perturb kind는 teleport|drop')
+        payload['perturb'] = {'kind': kind, 'after_skill': int(after)}
     q = _Q(); t0 = time.perf_counter()
     worker_entry(payload, q, Path(a.out))
     done = [e for e in q.events if e['type'] == 'complete']
     print(json.dumps({'elapsed_s': round(time.perf_counter() - t0, 1), 'frames': done[0]['result']['frame_seq'] if done else None,
-                      'success': done[0]['result']['success'] if done else None}, ensure_ascii=False))
+                      'success': done[0]['result']['success'] if done else None,
+                      'replans': done[0]['result']['replans'] if done else None, 'fail_code': done[0]['result']['fail_code'] if done else None,
+                      'perturbation': done[0]['result']['perturbation'] if done else None}, ensure_ascii=False))
     return 0 if done else 1
 
 
