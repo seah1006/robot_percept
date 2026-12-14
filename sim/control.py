@@ -209,7 +209,7 @@ class Controller:
     def pick_object(self, T_world_obj, bounds, lift=.15, phase_cb=None, object_pose_fn=None):
         from .grasp import choose_grasp
         cb = phase_cb or (lambda p: None)
-        plan = choose_grasp(self.model, self.data, T_world_obj, bounds, tcp=self.tcp, checkpoint=getattr(self,"checkpoint_hook",None))
+        plan = choose_grasp(self.model, self.data, T_world_obj, bounds, tcp=self.tcp, checkpoint=getattr(self,"checkpoint_hook",None), **getattr(self,"grasp_options",{}))
         self._estimated_ee_obj = np.linalg.inv(plan["grasp"]) @ np.asarray(T_world_obj, float)
         self._estimated_obj_pose = np.asarray(T_world_obj, float).copy()
         z0 = object_pose_fn()[2, 3] if object_pose_fn else None

@@ -1,0 +1,82 @@
+{
+ "all": {
+  "n": 90,
+  "sel15": [
+   52,
+   [
+    0.4746,
+    0.6746
+   ]
+  ],
+  "selTiny": [
+   52,
+   [
+    0.4746,
+    0.6746
+   ]
+  ],
+  "pairs": {
+   "both": 41,
+   "only15": 11,
+   "onlyTiny": 11,
+   "neither": 27
+  },
+  "mcnemar_p": 1,
+  "absent15": [
+   169,
+   186
+  ],
+  "absentTiny": [
+   157,
+   186
+  ],
+  "absent_pairs": {
+   "both": 148,
+   "only15": 21,
+   "onlyTiny": 9,
+   "neither": 8
+  },
+  "nodet": 29,
+  "wrong": 9
+ },
+ "ex10": {
+  "n": 60,
+  "sel15": [
+   37,
+   [
+    0.4902,
+    0.7291
+   ]
+  ],
+  "selTiny": [
+   38,
+   [
+    0.5068,
+    0.7438
+   ]
+  ],
+  "pairs": {
+   "both": 31,
+   "only15": 6,
+   "onlyTiny": 7,
+   "neither": 16
+  },
+  "mcnemar_p": 1,
+  "absent15": [
+   113,
+   124
+  ],
+  "absentTiny": [
+   105,
+   124
+  ],
+  "absent_pairs": {
+   "both": 101,
+   "only15": 12,
+   "onlyTiny": 4,
+   "neither": 7
+  },
+  "nodet": 17,
+  "wrong": 6
+ }
+}

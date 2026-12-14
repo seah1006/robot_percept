@@ -1,0 +1,10 @@
+mustard 0 px 1733 1779 outLCC 0 0 ncomp 1 1 bb [213, 158, 246, 238] [213, 158, 246, 238] ratio 1.0 rgbeq False
+mustard 1 px 2513 2549 outLCC 0 0 ncomp 1 1 bb [222, 194, 260, 281] [222, 194, 260, 281] ratio 1.0 rgbeq False
+mustard 2 px 2490 2536 outLCC 0 0 ncomp 1 1 bb [360, 160, 403, 236] [359, 159, 404, 236] ratio 0.94 rgbeq False
+mustard 3 px 1766 1805 outLCC 0 0 ncomp 1 1 bb [364, 157, 393, 236] [364, 156, 393, 237] ratio 0.98 rgbeq False
+mustard 4 px 2171 2209 outLCC 0 0 ncomp 1 1 bb [397, 170, 436, 251] [396, 169, 436, 251] ratio 0.96 rgbeq False
+mustard 5 px 2859 2892 outLCC 0 0 ncomp 1 1 bb [301, 185, 345, 266] [300, 185, 345, 266] ratio 0.98 rgbeq False
+mustard 6 px 1743 1786 outLCC 0 0 ncomp 1 1 bb [280, 162, 306, 243] [280, 161, 306, 243] ratio 0.99 rgbeq False
+mustard 7 px 2490 2515 outLCC 0 0 ncomp 1 1 bb [362, 190, 399, 277] [362, 190, 399, 277] ratio 1.0 rgbeq False
+mustard 8 px 3012 3048 outLCC 0 0 ncomp 1 1 bb [255, 196, 303, 278] [255, 196, 303, 278] ratio 1.0 rgbeq False
+mustard 9 px 2417 2464 outLCC 0 0 ncomp 1 1 bb [320, 159, 360, 236] [320, 158, 360, 236] ratio 0.99 rgbeq False

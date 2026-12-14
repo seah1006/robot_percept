@@ -200,6 +200,8 @@ def run_worker(cfg, shm_names, lock, command_q, status, parent_pid=None, stop_ev
                     if command_results is not None: command_results[cid]={"id":cid,"epoch":cmd.get("epoch"),"status":"running","ok":False}
                     status["active_command"]=cid
                     if op not in ("refresh","set_view"): status["teleop_enabled"]=False
+                    if op in ("reset","randomize","set_view","pick","place","add_object"):
+                        status["scene_generation"]=int(status.get("scene_generation",0))+1
                     if op=="shutdown": running=False
                     elif op=="refresh": pass
                     elif op=="teleop_render_pause":

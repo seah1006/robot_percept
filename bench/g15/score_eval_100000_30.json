@@ -1,0 +1,115 @@
+{
+  "model": "GroundingDino-1.5-Pro",
+  "source": "[시뮬인식]",
+  "gt_assist": false,
+  "split": "eval",
+  "scenes": 30,
+  "complete": false,
+  "freeze_sha256": "de5aacb48feacac4d0e56571a32932c9b0062d103564d8b9c48cd04afdef63ac",
+  "scored_at": "2026-11-17T02:30:29.590267+00:00",
+  "groups": {
+    "include_all": {
+      "selection": {
+        "correct": 52,
+        "n": 90,
+        "estimate": 0.5777777777777777,
+        "wilson95": [
+          0.4746118562531433,
+          0.6745759353257391
+        ]
+      },
+      "absent_specificity": {
+        "correct": 169,
+        "n": 186,
+        "estimate": 0.9086021505376344,
+        "wilson95": [
+          0.8585157528865202,
+          0.9421523464013413
+        ]
+      },
+      "wrong_present": 9,
+      "no_detection": 29,
+      "wrong_total": 26,
+      "duplicate_same_color": {
+        "correct": 5,
+        "n": 12,
+        "estimate": 0.4166666666666667,
+        "wilson95": [
+          0.19326031365875665,
+          0.6804886874504503
+        ]
+      },
+      "unmapped_labels": 0,
+      "ambiguous_labels": 0
+    },
+    "exclude_preseen_10": {
+      "selection": {
+        "correct": 37,
+        "n": 60,
+        "estimate": 0.6166666666666667,
+        "wilson95": [
+          0.49017595824099924,
+          0.7291172762591798
+        ]
+      },
+      "absent_specificity": {
+        "correct": 113,
+        "n": 124,
+        "estimate": 0.9112903225806451,
+        "wilson95": [
+          0.8481194561940278,
+          0.9497437795741243
+        ]
+      },
+      "wrong_present": 6,
+      "no_detection": 17,
+      "wrong_total": 17,
+      "duplicate_same_color": {
+        "correct": 4,
+        "n": 8,
+        "estimate": 0.5,
+        "wilson95": [
+          0.21521606221387757,
+          0.7847839377861224
+        ]
+      },
+      "unmapped_labels": 0,
+      "ambiguous_labels": 0
+    }
+  },
+  "raw_hashes": {
+    "100000": "9ae690c2e87b6c2effc3b6a697d2564c6d469b4f5df2d8e313ea7f826087b2e2",
+    "100001": "15e3df8d60e2f784ab47a443e9eb07b51f547fe1bb6cb4cdd1509b9830bdeff7",
+    "100002": "427a95fd0876c73f5f6843169d5860483b71fdc9c369f9de743a37215af0f1ca",
+    "100003": "74dc7e09f8bbde434c3eb6d14d6a9faadca15a3b6cef40294779c78d65aacf9e",
+    "100004": "f7831550efb7f119039c360839f6b34482dd058ba32f17ce73be4ca626668cde",
+    "100005": "dbf6ae1c00b844359f9c4c33e68bcf394d06eca45a381c2911343c2c22042087",
+    "100006": "da0a4fa768bcd9907c11335079a53509b5dd6bae04636ac7f7b9f9a2863dbeee",
+    "100007": "0e50e57b6e27ba9d5c86e21b6cf1a621043ee7b20bd27c1037ebad55807e2877",
+    "100008": "80d8212f5a202719d61a21a10f39e907342aeee138f46b0c3ccedcb2d1513a85",
+    "100009": "a5ee6ef8ddfc7357a0b25a3aa437a3f45860d7fc0bb8e3e45ab404236a9260bd",
+    "100010": "33d73bfc302c4489dfc93ccf1f7e276ef3dc2396f70c8ed650bf6bdd2e160ba7",
+    "100011": "8c91f17730e4f436063b300b832b2b9ae86d4994fb9de9b27a32e9e23e7c4a6a",
+    "100012": "59496b34813e2b5180682ed3e1b7ff233023628b5237a33cc2e03de460149240",
+    "100013": "da272c30979164dd3ce9b33c318d7705dacf82b23438c9a38ae9063472b32746",
+    "100014": "5ce545cda67e6c52bcb75bef8977e9a5172c0832f0863b1844800a12f37a9540",
+    "100015": "4e8f91b8434aa19a60c5429081a65956856368a0acdcd2648ce620f2579426c3",
+    "100016": "fa4f45f08c1d502bd07d6178def1d88758e84acdf2422e0846e802854058018f",
+    "100017": "619ec9e675ca088bc4b70fbf6b7718037945dfda28dc5ed67e4deb113d36174c",
+    "100018": "ebdcf499f35cf67c901a23d72507c8e63230c212a04ea9207a1ed37ed3ef37c0",
+    "100019": "70857bd1a0dda258c097a7ce2ea72fc4c3a145f706eae4f6f8b23bad86f633a7",
+    "100020": "1d0fd0f240a07989fcc67da16adc580840c4a460504e0b5f3cd73ac9be67a6e9",
+    "100021": "83c5fdcd9e5c5b76c650635b8250de88940fcb16c03b05d96f1da25224e6f0d7",
+    "100022": "cec7957dac6f3de955332cf7a161ab7833da97c874f1e638e4ba84be3cf39506",
+    "100023": "cf30b835fe3cf994dad1d085770a8abdd99e624927c8ba328d57e7d9d6815255",
+    "100024": "3fb5b0a7345873ec06888389cc8db3b0808fc47ee79a5fdc267b9c1d97ab8b13",
+    "100025": "8eb289f85ce1b9338241dc7bf9c72414f82cdf3e1bee071cf4df27a1ed50297a",
+    "100026": "34a6778772804a8cebef48a4d6c53866532f8cf96bbcee5b1372f635f2635e6b",
+    "100027": "113c872d9888a58558a5bafe6b077a77695d0163b8865eae0efa7bc4ce488b6e",
+    "100028": "d6960d90fbe4e2c29cb1b95dffde21ccd5d82a50beaf4c07c0f36e994eaf4531",
+    "100029": "e0157c84277056669f6f6b448976aff15655a3cb79770139354816a03784d85f"
+  },
+  "ci_note": "지시 단위 Wilson 95%는 기술적 구간. 같은 장면 다중 지시 상관 미보정.",
+  "comparison_note": "Tiny G1과는 다른 실험. 동일 장면/지시/GT, 클래스별 top-1 IoU>=0.5.",
+  "latency_note": "장면당 1회 API 지연. 지시별 반복 추론 지연과 다름."
+}

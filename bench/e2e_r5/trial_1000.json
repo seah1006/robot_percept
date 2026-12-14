@@ -1,0 +1,17 @@
+{
+  "seed": 1000,
+  "instruction": "\uc791\uc740 \ubc15\uc2a4 \uc67c\ucabd \uc0c1\uc790\uc5d0 \ub123\uc5b4",
+  "gt_assist": false,
+  "source": "[\uc2dc\ubbac\uc778\uc2dd]",
+  "success": false,
+  "state": "needs_help",
+  "reason": "NO_DETECTION",
+  "phase": "",
+  "failure": "recognition_rejection",
+  "times_ms": {
+    "instruction_to_complete": 21748.14784299997,
+    "instruction_to_select": null,
+    "instruction_to_pick_start": null
+  },
+  "wrong_without_confirmation": false
+}

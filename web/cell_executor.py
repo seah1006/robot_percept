@@ -94,6 +94,26 @@ class CellExecutor:
                 with self.lock:
                     s.receive_ack(Ack(cid,cmd.owner_epoch,result.get('status','failed'),result),db_committed=False)
                     self.persist(); s.command_commit(cid)
+                    if result.get('ok') and plan.get('destination') and not s.stopping:
+                        from sim.cell_scene import ZONES
+                        zone=plan['destination']
+                        if zone not in ZONES: raise ValueError('INVALID_INPUT:destination')
+                        slots=dict(self.db.meta_get('occupied_slots') or {})
+                        occupied=slots.get(zone,[])
+                        slot=next((i for i in range(len(ZONES[zone]['slots'])) if i not in occupied),None)
+                        if slot is None: raise ValueError('INVALID_INPUT:destination_full')
+                        payload={'xyz':[*ZONES[zone]['slots'][slot],.30],'gt_assist':bool(plan.get('gt_assist',False))}
+                        place_id=uuid.uuid4().hex
+                        place_cmd=Command(place_id,s.boot_id,s.task_id,'place',s.epoch,'place',payload,deadline)
+                        s.submit(place_cmd); self.persist()
+                        self.rt.send('place',cid=place_id,epoch=s.epoch,deadline=deadline,**payload)
+                        self.lock.release()
+                        try: result=self.rt.wait(place_id,timeout=max(.01,deadline-time.monotonic()))
+                        finally: self.lock.acquire()
+                        s.receive_ack(Ack(place_id,place_cmd.owner_epoch,result.get('status','failed'),result),db_committed=False)
+                        self.persist(); s.command_commit(place_id)
+                        if result.get('ok') and not s.stopping:
+                            slots[zone]=occupied+[slot]; self.db.meta_put('occupied_slots',slots)
                     if s.stopping: s.settle()
                     else: s.transition('done' if result.get('ok') and not dict(self.rt.status).get('held_object_uncertain') else 'needs_help',worker_ack=True)
                     if dict(self.rt.status).get('held_object_uncertain'): s.reason='HELD_OBJECT_UNCERTAIN'; s.recovery_required=True

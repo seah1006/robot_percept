@@ -1,0 +1,2129 @@
+{
+  "context": {
+    "load": "1.05 1.22 1.26 1/246 2529\n",
+    "gpu": "Mon Nov 16 13:39:01 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 610.57.01              KMD Version: 610.88        CUDA UMD Version: 13.3     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA GeForce RTX 2080 ...    On  |   00000000:65:00.0  On |                  N/A |\n| 29%   34C    P8             14W /  250W |     978MiB /   8192MiB |     10%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|    0   N/A  N/A              27      G   /Xwayland                             N/A      |\n+-----------------------------------------------------------------------------------------+",
+    "time": "2026-11-16T13:39:01+09:00",
+    "concurrent": "shared host; measure+gpu locks held; no own model inference"
+  },
+  "rows": [
+    {
+      "dataset": "bench/eval/fp_n30_r3",
+      "object": "mustard",
+      "seed": 0,
+      "old": {
+        "pixels": 1733,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          213,
+          158,
+          247,
+          239
+        ]
+      },
+      "new": {
+        "pixels": 1779,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          213,
+          158,
+          247,
+          239
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 46,
+      "old_iou": 0.9649220489977728,
+      "new_iou": 0.9817073170731707,
+      "reported_iou": 0.9649220489977728,
+      "old_click": [
+        230,
+        200
+      ],
+      "new_click": [
+        230,
+        200
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 51,
+      "depth_max_abs_m": 1.943699836730957,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 51,
+      "overlap_choice_changed": false,
+      "paired_render_ms": [
+        [
+          35.9007750003002,
+          40.70581799987849
+        ],
+        [
+          30.10772099969472,
+          30.21374099989771
+        ],
+        [
+          29.15169599964429,
+          30.200228000467177
+        ],
+        [
+          37.209705999885045,
+          30.79400699971302
+        ],
+        [
+          40.4482759995517,
+          39.267547000235936
+        ],
+        [
+          32.15835799983324,
+          29.82445299949177
+        ],
+        [
+          36.700599000141665,
+          34.19264099920838
+        ],
+        [
+          29.726468000262685,
+          29.166241999519116
+        ],
+        [
+          30.799794999438745,
+          29.66301500055124
+        ],
+        [
+          31.83735200036608,
+          38.62265399948228
+        ],
+        [
+          33.329361000141944,
+          31.665890000112995
+        ],
+        [
+          34.77090400065208,
+          38.43938399950275
+        ],
+        [
+          35.15611100010574,
+          39.036017000398715
+        ],
+        [
+          34.74794300018402,
+          32.8614469999593
+        ],
+        [
+          31.246239000211062,
+          33.529504999933124
+        ],
+        [
+          39.2496160002338,
+          41.922045000319486
+        ],
+        [
+          37.94794399982493,
+          39.80098400006682
+        ],
+        [
+          37.832209000043804,
+          36.56777099968167
+        ],
+        [
+          34.74826299952838,
+          33.38470500057156
+        ],
+        [
+          37.183996000749175,
+          33.62962299979699
+        ],
+        [
+          36.55516400067427,
+          39.27935199953936
+        ],
+        [
+          35.275915999591234,
+          37.95288499986782
+        ],
+        [
+          37.593525999909616,
+          41.27372400034801
+        ],
+        [
+          40.39043299962941,
+          43.08754500016221
+        ]
+      ]
+    },
+    {
+      "dataset": "bench/eval/fp_n30_r3",
+      "object": "mustard",
+      "seed": 1,
+      "old": {
+        "pixels": 2513,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          222,
+          194,
+          261,
+          282
+        ]
+      },
+      "new": {
+        "pixels": 2549,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          222,
+          194,
+          261,
+          282
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 36,
+      "old_iou": 0.9766627771295215,
+      "new_iou": 0.9868012422360248,
+      "reported_iou": 0.9766627771295215,
+      "old_click": [
+        240,
+        239
+      ],
+      "new_click": [
+        240,
+        239
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 39,
+      "depth_max_abs_m": 1.130826711654663,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 39,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_n30_r3",
+      "object": "mustard",
+      "seed": 2,
+      "old": {
+        "pixels": 2490,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          360,
+          160,
+          404,
+          237
+        ]
+      },
+      "new": {
+        "pixels": 2536,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          359,
+          159,
+          405,
+          237
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 46,
+      "old_iou": 0.26867469879518074,
+      "new_iou": 0.263801261829653,
+      "reported_iou": 0.26867469879518074,
+      "old_click": [
+        382,
+        202
+      ],
+      "new_click": [
+        382,
+        202
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 39,
+      "depth_max_abs_m": 1.2141207456588745,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 39,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_n30_r3",
+      "object": "mustard",
+      "seed": 3,
+      "old": {
+        "pixels": 1766,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          364,
+          157,
+          394,
+          237
+        ]
+      },
+      "new": {
+        "pixels": 1805,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          364,
+          156,
+          394,
+          238
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 39,
+      "old_iou": 0.9729878721058435,
+      "new_iou": 0.9835526315789473,
+      "reported_iou": 0.9729878721058435,
+      "old_click": [
+        379,
+        199
+      ],
+      "new_click": [
+        379,
+        198
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 37,
+      "depth_max_abs_m": 1.1672252416610718,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 37,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_n30_r3",
+      "object": "mustard",
+      "seed": 4,
+      "old": {
+        "pixels": 2171,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          397,
+          170,
+          437,
+          252
+        ]
+      },
+      "new": {
+        "pixels": 2209,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          396,
+          169,
+          437,
+          252
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 38,
+      "old_iou": 0.96875,
+      "new_iou": 0.9733806566104702,
+      "reported_iou": 0.96875,
+      "old_click": [
+        417,
+        213
+      ],
+      "new_click": [
+        417,
+        213
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 35,
+      "depth_max_abs_m": 1.8617652654647827,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 35,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_n30_r3",
+      "object": "mustard",
+      "seed": 5,
+      "old": {
+        "pixels": 2859,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          301,
+          185,
+          346,
+          267
+        ]
+      },
+      "new": {
+        "pixels": 2892,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          300,
+          185,
+          346,
+          267
+        ]
+      },
+      "false_id_pixels": 1,
+      "missing_id_pixels": 34,
+      "old_iou": 0.15285064707939838,
+      "new_iou": 0.15110650069156292,
+      "reported_iou": 0.15285064707939838,
+      "old_click": [
+        323,
+        230
+      ],
+      "new_click": [
+        323,
+        230
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 42,
+      "depth_max_abs_m": 1.1168947219848633,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 42,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_n30_r3",
+      "object": "mustard",
+      "seed": 6,
+      "old": {
+        "pixels": 1743,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          280,
+          162,
+          307,
+          244
+        ]
+      },
+      "new": {
+        "pixels": 1786,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          280,
+          161,
+          307,
+          244
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 43,
+      "old_iou": 0.9692908989391401,
+      "new_iou": 0.9789356984478935,
+      "reported_iou": 0.9692908989391401,
+      "old_click": [
+        293,
+        204
+      ],
+      "new_click": [
+        293,
+        204
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 38,
+      "depth_max_abs_m": 1.9018504619598389,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 38,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_n30_r3",
+      "object": "mustard",
+      "seed": 7,
+      "old": {
+        "pixels": 2490,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          362,
+          190,
+          400,
+          278
+        ]
+      },
+      "new": {
+        "pixels": 2515,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          362,
+          190,
+          400,
+          278
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 25,
+      "old_iou": 0.11244979919678715,
+      "new_iou": 0.11133200795228629,
+      "reported_iou": 0.11244979919678715,
+      "old_click": [
+        381,
+        236
+      ],
+      "new_click": [
+        381,
+        236
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 26,
+      "depth_max_abs_m": 1.1066688299179077,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 26,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_n30_r3",
+      "object": "mustard",
+      "seed": 8,
+      "old": {
+        "pixels": 3012,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          255,
+          196,
+          304,
+          279
+        ]
+      },
+      "new": {
+        "pixels": 3048,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          255,
+          196,
+          304,
+          279
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 36,
+      "old_iou": 0.26726427622841964,
+      "new_iou": 0.26410761154855644,
+      "reported_iou": 0.26726427622841964,
+      "old_click": [
+        279,
+        241
+      ],
+      "new_click": [
+        279,
+        241
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 41,
+      "depth_max_abs_m": 1.134364128112793,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 41,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_n30_r3",
+      "object": "mustard",
+      "seed": 9,
+      "old": {
+        "pixels": 2417,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          320,
+          159,
+          361,
+          237
+        ]
+      },
+      "new": {
+        "pixels": 2464,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          320,
+          158,
+          361,
+          237
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 47,
+      "old_iou": 0.1766652875465453,
+      "new_iou": 0.17329545454545456,
+      "reported_iou": 0.1766652875465453,
+      "old_click": [
+        340,
+        201
+      ],
+      "new_click": [
+        340,
+        201
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 50,
+      "depth_max_abs_m": 1.1709942817687988,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 50,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_n30_r3",
+      "object": "mustard",
+      "seed": 10,
+      "old": {
+        "pixels": 1966,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          366,
+          155,
+          400,
+          235
+        ]
+      },
+      "new": {
+        "pixels": 2002,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          366,
+          155,
+          401,
+          235
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 36,
+      "old_iou": 0.9689502217841302,
+      "new_iou": 0.9808353808353808,
+      "reported_iou": 0.9689502217841302,
+      "old_click": [
+        383,
+        197
+      ],
+      "new_click": [
+        383,
+        197
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 29,
+      "depth_max_abs_m": 1.2020471096038818,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 29,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_n30_r3",
+      "object": "mustard",
+      "seed": 11,
+      "old": {
+        "pixels": 2075,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          326,
+          169,
+          356,
+          252
+        ]
+      },
+      "new": {
+        "pixels": 2100,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          326,
+          169,
+          356,
+          253
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 25,
+      "old_iou": 0.9660148975791434,
+      "new_iou": 0.9703153988868275,
+      "reported_iou": 0.9660148975791434,
+      "old_click": [
+        341,
+        212
+      ],
+      "new_click": [
+        341,
+        212
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 28,
+      "depth_max_abs_m": 1.1824493408203125,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 28,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_n30_r3",
+      "object": "mustard",
+      "seed": 12,
+      "old": {
+        "pixels": 2884,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          227,
+          194,
+          276,
+          277
+        ]
+      },
+      "new": {
+        "pixels": 2920,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          227,
+          193,
+          277,
+          277
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 36,
+      "old_iou": 0.16747572815533981,
+      "new_iou": 0.1654109589041096,
+      "reported_iou": 0.16747572815533981,
+      "old_click": [
+        251,
+        239
+      ],
+      "new_click": [
+        251,
+        239
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 36,
+      "depth_max_abs_m": 1.1709942817687988,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 36,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_n30_r3",
+      "object": "mustard",
+      "seed": 13,
+      "old": {
+        "pixels": 2867,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          363,
+          188,
+          412,
+          271
+        ]
+      },
+      "new": {
+        "pixels": 2890,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          363,
+          188,
+          412,
+          271
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 23,
+      "old_iou": 0.1691663760027904,
+      "new_iou": 0.16782006920415224,
+      "reported_iou": 0.1691663760027904,
+      "old_click": [
+        387,
+        233
+      ],
+      "new_click": [
+        387,
+        233
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 29,
+      "depth_max_abs_m": 1.1709942817687988,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 29,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_n30_r3",
+      "object": "mustard",
+      "seed": 14,
+      "old": {
+        "pixels": 2523,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          339,
+          162,
+          383,
+          240
+        ]
+      },
+      "new": {
+        "pixels": 2564,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          339,
+          162,
+          383,
+          240
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 41,
+      "old_iou": 0.15259611573523582,
+      "new_iou": 0.1501560062402496,
+      "reported_iou": 0.15259611573523582,
+      "old_click": [
+        360,
+        205
+      ],
+      "new_click": [
+        360,
+        205
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 42,
+      "depth_max_abs_m": 1.8683284521102905,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 42,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_n30_r3",
+      "object": "mustard",
+      "seed": 15,
+      "old": {
+        "pixels": 2565,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          267,
+          186,
+          307,
+          271
+        ]
+      },
+      "new": {
+        "pixels": 2593,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          267,
+          185,
+          307,
+          271
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 28,
+      "old_iou": 0.11734892787524366,
+      "new_iou": 0.11608175858079445,
+      "reported_iou": 0.11734892787524366,
+      "old_click": [
+        287,
+        231
+      ],
+      "new_click": [
+        287,
+        231
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 30,
+      "depth_max_abs_m": 1.2060447931289673,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 30,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_n30_r3",
+      "object": "mustard",
+      "seed": 16,
+      "old": {
+        "pixels": 1801,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          222,
+          166,
+          254,
+          248
+        ]
+      },
+      "new": {
+        "pixels": 1842,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          221,
+          165,
+          254,
+          248
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 41,
+      "old_iou": 0.9760999456816948,
+      "new_iou": 0.9822198275862069,
+      "reported_iou": 0.9760999456816948,
+      "old_click": [
+        237,
+        209
+      ],
+      "new_click": [
+        237,
+        208
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 35,
+      "depth_max_abs_m": 1.2141207456588745,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 35,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_n30_r3",
+      "object": "mustard",
+      "seed": 17,
+      "old": {
+        "pixels": 2264,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          311,
+          153,
+          352,
+          229
+        ]
+      },
+      "new": {
+        "pixels": 2303,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          311,
+          153,
+          352,
+          229
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 39,
+      "old_iou": 0.1855123674911661,
+      "new_iou": 0.182370820668693,
+      "reported_iou": 0.1855123674911661,
+      "old_click": [
+        331,
+        197
+      ],
+      "new_click": [
+        331,
+        196
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 41,
+      "depth_max_abs_m": 1.1941304206848145,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 41,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_n30_r3",
+      "object": "mustard",
+      "seed": 18,
+      "old": {
+        "pixels": 2748,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          250,
+          181,
+          296,
+          263
+        ]
+      },
+      "new": {
+        "pixels": 2780,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          250,
+          180,
+          297,
+          263
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 32,
+      "old_iou": 0.13537117903930132,
+      "new_iou": 0.13381294964028778,
+      "reported_iou": 0.13537117903930132,
+      "old_click": [
+        273,
+        225
+      ],
+      "new_click": [
+        273,
+        225
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 37,
+      "depth_max_abs_m": 1.7985841035842896,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 37,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_n30_r3",
+      "object": "mustard",
+      "seed": 19,
+      "old": {
+        "pixels": 2876,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          247,
+          192,
+          293,
+          278
+        ]
+      },
+      "new": {
+        "pixels": 2908,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          247,
+          192,
+          293,
+          278
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 32,
+      "old_iou": 0.1404728789986092,
+      "new_iou": 0.13892709766162312,
+      "reported_iou": 0.1404728789986092,
+      "old_click": [
+        269,
+        238
+      ],
+      "new_click": [
+        269,
+        238
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 39,
+      "depth_max_abs_m": 1.0370408296585083,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 39,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_n30_r3",
+      "object": "mustard",
+      "seed": 20,
+      "old": {
+        "pixels": 2594,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          220,
+          167,
+          267,
+          246
+        ]
+      },
+      "new": {
+        "pixels": 2624,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          220,
+          167,
+          267,
+          246
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 30,
+      "old_iou": 0.12914417887432536,
+      "new_iou": 0.12766768292682926,
+      "reported_iou": 0.12914417887432536,
+      "old_click": [
+        243,
+        211
+      ],
+      "new_click": [
+        243,
+        211
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 27,
+      "depth_max_abs_m": 1.1451102495193481,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 27,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_n30_r3",
+      "object": "mustard",
+      "seed": 21,
+      "old": {
+        "pixels": 2711,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          341,
+          174,
+          387,
+          254
+        ]
+      },
+      "new": {
+        "pixels": 2750,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          341,
+          174,
+          387,
+          255
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 39,
+      "old_iou": 0.15603098487642936,
+      "new_iou": 0.15381818181818183,
+      "reported_iou": 0.15603098487642936,
+      "old_click": [
+        363,
+        218
+      ],
+      "new_click": [
+        363,
+        218
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 44,
+      "depth_max_abs_m": 1.1415055990219116,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 44,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_n30_r3",
+      "object": "mustard",
+      "seed": 22,
+      "old": {
+        "pixels": 2431,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          217,
+          155,
+          263,
+          232
+        ]
+      },
+      "new": {
+        "pixels": 2480,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          217,
+          155,
+          263,
+          232
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 49,
+      "old_iou": 0.2719045660222131,
+      "new_iou": 0.26653225806451614,
+      "reported_iou": 0.2719045660222131,
+      "old_click": [
+        239,
+        197
+      ],
+      "new_click": [
+        239,
+        197
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 54,
+      "depth_max_abs_m": 1.8882982730865479,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 54,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_n30_r3",
+      "object": "mustard",
+      "seed": 23,
+      "old": {
+        "pixels": 2351,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          223,
+          176,
+          264,
+          260
+        ]
+      },
+      "new": {
+        "pixels": 2393,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          223,
+          176,
+          264,
+          260
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 42,
+      "old_iou": 0.11782220331773713,
+      "new_iou": 0.11575428332636857,
+      "reported_iou": 0.11782220331773713,
+      "old_click": [
+        242,
+        220
+      ],
+      "new_click": [
+        242,
+        220
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 45,
+      "depth_max_abs_m": 1.1273113489151,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 45,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_n30_r3",
+      "object": "mustard",
+      "seed": 24,
+      "old": {
+        "pixels": 2532,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          314,
+          165,
+          357,
+          242
+        ]
+      },
+      "new": {
+        "pixels": 2572,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          314,
+          164,
+          357,
+          243
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 40,
+      "old_iou": 0.20300157977883096,
+      "new_iou": 0.19984447900466562,
+      "reported_iou": 0.20300157977883096,
+      "old_click": [
+        334,
+        208
+      ],
+      "new_click": [
+        334,
+        208
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 44,
+      "depth_max_abs_m": 1.4955734014511108,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 44,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_n30_r3",
+      "object": "mustard",
+      "seed": 25,
+      "old": {
+        "pixels": 1807,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          251,
+          146,
+          283,
+          224
+        ]
+      },
+      "new": {
+        "pixels": 1850,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          251,
+          146,
+          283,
+          225
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 43,
+      "old_iou": 0.9637333333333333,
+      "new_iou": 0.9740328563857975,
+      "reported_iou": 0.9637333333333333,
+      "old_click": [
+        266,
+        187
+      ],
+      "new_click": [
+        266,
+        187
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 44,
+      "depth_max_abs_m": 1.9800074100494385,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 44,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_n30_r3",
+      "object": "mustard",
+      "seed": 26,
+      "old": {
+        "pixels": 2151,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          217,
+          157,
+          254,
+          237
+        ]
+      },
+      "new": {
+        "pixels": 2195,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          217,
+          156,
+          254,
+          237
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 44,
+      "old_iou": 0.17611524163568773,
+      "new_iou": 0.17312072892938496,
+      "reported_iou": 0.17611524163568773,
+      "old_click": [
+        234,
+        199
+      ],
+      "new_click": [
+        234,
+        199
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 46,
+      "depth_max_abs_m": 1.9508544206619263,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 46,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_n30_r3",
+      "object": "mustard",
+      "seed": 27,
+      "old": {
+        "pixels": 2172,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          226,
+          160,
+          265,
+          240
+        ]
+      },
+      "new": {
+        "pixels": 2217,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          226,
+          160,
+          265,
+          240
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 45,
+      "old_iou": 0.1145881270133456,
+      "new_iou": 0.11276499774470004,
+      "reported_iou": 0.1145881270133456,
+      "old_click": [
+        245,
+        203
+      ],
+      "new_click": [
+        245,
+        202
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 48,
+      "depth_max_abs_m": 1.2020471096038818,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 48,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_smoke_v1",
+      "object": "mustard",
+      "seed": 0,
+      "old": {
+        "pixels": 1733,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          213,
+          158,
+          247,
+          239
+        ]
+      },
+      "new": {
+        "pixels": 1779,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          213,
+          158,
+          247,
+          239
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 46,
+      "old_iou": 0.9649220489977728,
+      "new_iou": 0.9817073170731707,
+      "reported_iou": 0.9649220489977728,
+      "old_click": [
+        230,
+        200
+      ],
+      "new_click": [
+        230,
+        200
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 51,
+      "depth_max_abs_m": 1.943699836730957,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 51,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_smoke_v1",
+      "object": "mustard",
+      "seed": 1,
+      "old": {
+        "pixels": 2513,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          222,
+          194,
+          261,
+          282
+        ]
+      },
+      "new": {
+        "pixels": 2549,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          222,
+          194,
+          261,
+          282
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 36,
+      "old_iou": 0.9766627771295215,
+      "new_iou": 0.9868012422360248,
+      "reported_iou": 0.9766627771295215,
+      "old_click": [
+        240,
+        239
+      ],
+      "new_click": [
+        240,
+        239
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 39,
+      "depth_max_abs_m": 1.130826711654663,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 39,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_smoke_v1",
+      "object": "mustard",
+      "seed": 2,
+      "old": {
+        "pixels": 2490,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          360,
+          160,
+          404,
+          237
+        ]
+      },
+      "new": {
+        "pixels": 2536,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          359,
+          159,
+          405,
+          237
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 46,
+      "old_iou": 0.26867469879518074,
+      "new_iou": 0.263801261829653,
+      "reported_iou": 0.26867469879518074,
+      "old_click": [
+        382,
+        202
+      ],
+      "new_click": [
+        382,
+        202
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 39,
+      "depth_max_abs_m": 1.2141207456588745,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 39,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_smoke_v1",
+      "object": "mustard",
+      "seed": 3,
+      "old": {
+        "pixels": 1766,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          364,
+          157,
+          394,
+          237
+        ]
+      },
+      "new": {
+        "pixels": 1805,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          364,
+          156,
+          394,
+          238
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 39,
+      "old_iou": 0.9729878721058435,
+      "new_iou": 0.9835526315789473,
+      "reported_iou": 0.9729878721058435,
+      "old_click": [
+        379,
+        199
+      ],
+      "new_click": [
+        379,
+        198
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 37,
+      "depth_max_abs_m": 1.1672252416610718,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 37,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_smoke_v1",
+      "object": "mustard",
+      "seed": 4,
+      "old": {
+        "pixels": 2171,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          397,
+          170,
+          437,
+          252
+        ]
+      },
+      "new": {
+        "pixels": 2209,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          396,
+          169,
+          437,
+          252
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 38,
+      "old_iou": 0.96875,
+      "new_iou": 0.9733806566104702,
+      "reported_iou": 0.96875,
+      "old_click": [
+        417,
+        213
+      ],
+      "new_click": [
+        417,
+        213
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 35,
+      "depth_max_abs_m": 1.8617652654647827,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 35,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_smoke_v1",
+      "object": "box",
+      "seed": 0,
+      "old": {
+        "pixels": 281,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          222,
+          216,
+          245,
+          235
+        ]
+      },
+      "new": {
+        "pixels": 290,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          222,
+          216,
+          245,
+          236
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 9,
+      "old_iou": 0.9366666666666666,
+      "new_iou": 0.9536423841059603,
+      "reported_iou": 0.9366666666666666,
+      "old_click": [
+        233,
+        225
+      ],
+      "new_click": [
+        233,
+        225
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 14,
+      "depth_max_abs_m": 1.0802935361862183,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 14,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_smoke_v1",
+      "object": "box",
+      "seed": 1,
+      "old": {
+        "pixels": 317,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          237,
+          254,
+          253,
+          277
+        ]
+      },
+      "new": {
+        "pixels": 329,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          237,
+          254,
+          253,
+          277
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 12,
+      "old_iou": 0.9239766081871345,
+      "new_iou": 0.9590643274853801,
+      "reported_iou": 0.9239766081871345,
+      "old_click": [
+        245,
+        265
+      ],
+      "new_click": [
+        245,
+        265
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 15,
+      "depth_max_abs_m": 0.9889609217643738,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 15,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_smoke_v1",
+      "object": "box",
+      "seed": 2,
+      "old": {
+        "pixels": 289,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          368,
+          220,
+          391,
+          234
+        ]
+      },
+      "new": {
+        "pixels": 301,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          368,
+          220,
+          391,
+          235
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 12,
+      "old_iou": 0.9292604501607717,
+      "new_iou": 0.9615384615384616,
+      "reported_iou": 0.9292604501607717,
+      "old_click": [
+        379,
+        227
+      ],
+      "new_click": [
+        379,
+        227
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 17,
+      "depth_max_abs_m": 1.0802935361862183,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 17,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_smoke_v1",
+      "object": "box",
+      "seed": 3,
+      "old": {
+        "pixels": 282,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          366,
+          214,
+          387,
+          234
+        ]
+      },
+      "new": {
+        "pixels": 291,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          366,
+          214,
+          387,
+          234
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 9,
+      "old_iou": 0.9461279461279462,
+      "new_iou": 0.9697986577181208,
+      "reported_iou": 0.9461279461279462,
+      "old_click": [
+        376,
+        224
+      ],
+      "new_click": [
+        376,
+        223
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 13,
+      "depth_max_abs_m": 1.0727629661560059,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 13,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_smoke_v1",
+      "object": "box",
+      "seed": 4,
+      "old": {
+        "pixels": 265,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          404,
+          228,
+          422,
+          249
+        ]
+      },
+      "new": {
+        "pixels": 269,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          404,
+          228,
+          422,
+          250
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 4,
+      "old_iou": 0.967032967032967,
+      "new_iou": 0.9601449275362319,
+      "reported_iou": 0.967032967032967,
+      "old_click": [
+        413,
+        238
+      ],
+      "new_click": [
+        413,
+        238
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 6,
+      "depth_max_abs_m": 1.0287342071533203,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 6,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_smoke_v1",
+      "object": "cup",
+      "seed": 0,
+      "old": {
+        "pixels": 970,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          216,
+          201,
+          248,
+          238
+        ]
+      },
+      "new": {
+        "pixels": 990,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          216,
+          201,
+          248,
+          238
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 20,
+      "old_iou": 0.97,
+      "new_iou": 0.99,
+      "reported_iou": 0.97,
+      "old_click": [
+        232,
+        219
+      ],
+      "new_click": [
+        232,
+        219
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 25,
+      "depth_max_abs_m": 1.1100566387176514,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 25,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_smoke_v1",
+      "object": "cup",
+      "seed": 1,
+      "old": {
+        "pixels": 1219,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          226,
+          237,
+          262,
+          280
+        ]
+      },
+      "new": {
+        "pixels": 1244,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          226,
+          237,
+          262,
+          280
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 25,
+      "old_iou": 0.9720893141945773,
+      "new_iou": 0.9872712808273667,
+      "reported_iou": 0.9720893141945773,
+      "old_click": [
+        244,
+        258
+      ],
+      "new_click": [
+        244,
+        258
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 31,
+      "depth_max_abs_m": 0.9889609217643738,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 31,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_smoke_v1",
+      "object": "cup",
+      "seed": 2,
+      "old": {
+        "pixels": 977,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          365,
+          202,
+          396,
+          239
+        ]
+      },
+      "new": {
+        "pixels": 992,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          365,
+          202,
+          396,
+          239
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 15,
+      "old_iou": 0.9789579158316634,
+      "new_iou": 0.99,
+      "reported_iou": 0.9789579158316634,
+      "old_click": [
+        380,
+        220
+      ],
+      "new_click": [
+        380,
+        220
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 20,
+      "depth_max_abs_m": 1.134364128112793,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 20,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_smoke_v1",
+      "object": "cup",
+      "seed": 3,
+      "old": {
+        "pixels": 957,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          362,
+          199,
+          393,
+          236
+        ]
+      },
+      "new": {
+        "pixels": 972,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          362,
+          199,
+          393,
+          236
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 15,
+      "old_iou": 0.9755351681957186,
+      "new_iou": 0.9867751780264497,
+      "reported_iou": 0.9755351681957186,
+      "old_click": [
+        377,
+        217
+      ],
+      "new_click": [
+        377,
+        217
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 19,
+      "depth_max_abs_m": 1.1415055990219116,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 19,
+      "overlap_choice_changed": false
+    },
+    {
+      "dataset": "bench/eval/fp_smoke_v1",
+      "object": "cup",
+      "seed": 4,
+      "old": {
+        "pixels": 1059,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          398,
+          213,
+          432,
+          251
+        ]
+      },
+      "new": {
+        "pixels": 1074,
+        "outside_largest": 0,
+        "components": 1,
+        "bbox": [
+          398,
+          213,
+          432,
+          252
+        ]
+      },
+      "false_id_pixels": 0,
+      "missing_id_pixels": 15,
+      "old_iou": 0.9769372693726938,
+      "new_iou": 0.9907749077490775,
+      "reported_iou": 0.9769372693726938,
+      "old_click": [
+        414,
+        231
+      ],
+      "new_click": [
+        414,
+        231
+      ],
+      "rgb_changed_bytes": 0,
+      "depth_changed_pixels": 22,
+      "depth_max_abs_m": 1.0933221578598022,
+      "saved_rgb_changed_bytes": 0,
+      "saved_gt_vs_current_legacy_pixels": 0,
+      "saved_depth_changed_pixels": 22,
+      "overlap_choice_changed": false
+    }
+  ]
+}

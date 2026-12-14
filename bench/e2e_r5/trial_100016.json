@@ -1,0 +1,20 @@
+{
+  "seed": 100016,
+  "instruction": "\uacf5 \uc67c\ucabd \uc0c1\uc790\uc5d0 \ub123\uc5b4",
+  "gt_assist": false,
+  "source": "[\uc2dc\ubbac\uc778\uc2dd]",
+  "started_at": 1794804509.4944851,
+  "completed_at": 1794804513.3564842,
+  "success": true,
+  "state": "done",
+  "reason": "",
+  "phase": "home",
+  "failure": null,
+  "times_ms": {
+    "instruction_to_complete": 3704.211178999685,
+    "instruction_to_select": 2052.5211329995727,
+    "instruction_to_pick_start": 2053.2827729994096
+  },
+  "localization_error_mm": 0.9490520605018327,
+  "wrong_without_confirmation": false
+}

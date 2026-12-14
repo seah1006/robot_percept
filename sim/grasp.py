@@ -110,14 +110,15 @@ def _neighbor_checker(model, data, qadr, T_world_obj):
     return hits
 
 
-def choose_grasp(model, data, T_world_obj, bounds, tcp="tcp", checkpoint=None):
+def choose_grasp(model, data, T_world_obj, bounds, tcp="tcp", checkpoint=None, neighbor_policy="legacy"):
     """Pick a feasible grasp, preferring a quick near-current solution."""
     from .ik import solve_ik, arm_indices, HOME
     qadr, _, lim = arm_indices(model)
     q0 = data.qpos[qadr].copy()
     base = data.xpos[model.body("link0").id][:2]
     cands = plan_grasps(T_world_obj, bounds, base)
-    hits = _neighbor_checker(model, data, qadr, T_world_obj)
+    if neighbor_policy not in ("legacy", "physics_only"): raise ValueError("neighbor_policy")
+    hits = _neighbor_checker(model, data, qadr, T_world_obj) if neighbor_policy == "legacy" else lambda q: False
     home = np.asarray(HOME, float)
     rng = np.random.default_rng(0)
     seeds = [q0, home]

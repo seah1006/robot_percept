@@ -1,0 +1,42 @@
+ M sim/control.py
+ M sim/env.py
+ M sim/grasp.py
+ M web/app.py
+ M web/cell_executor.py
+ M web/sim_worker.py
+ M web/static/app.js
+ M web/static/style.css
+ M web/teleop.py
+ M web/templates/index.html
+?? "bench/e2e_r5\r/"
+?? bench/e2e_r5/
+?? bench/msaa/
+?? bench/verify_d15/
+?? bench/verify_e2e/
+?? bench/verify_msaa/
+?? bench/verify_svc/
+?? config/vocab_ko_en_general.yaml
+?? notes/NEW_SESSION_PROMPT.md
+?? notes/e2e_changes.md
+?? notes/e2e_results.md
+?? notes/gdino15_changes.md
+?? notes/msaa_changes.md
+?? notes/msaa_results.md
+?? notes/verify_d15.md
+?? notes/verify_e2e.md
+?? notes/verify_msaa.md
+?? perception/cell_adapter.py
+?? perception/gdino15_api.py
+?? tests/test_e2e_cell_r5.py
+?? tests/test_gdino15_api.py
+?? tests/test_gdino15_localize.py
+?? tests/test_gdino15_pick.py
+?? tests/test_gdino15_preview.py
+?? tests/test_gdino15_prompts.py
+?? tests/test_gdino15_sources.py
+?? tests/test_seg_msaa.py
+?? tools/e2e_cell_r5.py
+?? tools/msaa_audit.py
+?? tools/msaa_summary.py
+?? web/gdino15.py
+?? web/gdino15_localize.py

@@ -1,0 +1,20 @@
+{
+  "seed": 100021,
+  "instruction": "\uc791\uc740 \ubc15\uc2a4 \uc67c\ucabd \uc0c1\uc790\uc5d0 \ub123\uc5b4",
+  "gt_assist": false,
+  "source": "[\uc2dc\ubbac\uc778\uc2dd]",
+  "started_at": 1794804544.3571541,
+  "completed_at": 1794804550.5163348,
+  "success": false,
+  "state": "needs_help",
+  "reason": "GRASP_FAILED",
+  "phase": "pick.lift",
+  "failure": "ik_grasp_failure",
+  "times_ms": {
+    "instruction_to_complete": 4566.795657000512,
+    "instruction_to_select": 3014.480843000456,
+    "instruction_to_pick_start": 3015.6424720007635
+  },
+  "localization_error_mm": 18.33059819124911,
+  "wrong_without_confirmation": false
+}

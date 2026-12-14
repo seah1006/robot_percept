@@ -1,0 +1,21 @@
+SRC /tmp/headsrc/sim/env.py
+render_rgbd 640x480 ms p50/p95 39.14457599967136 46.75554010009363
+cell 4/cell_instance_0 {'px': 456, 'bbox': [310, 204, 391, 275], 'outside_lcc': 90, 'ncomp': 23}
+cell 4/cell_instance_1 {'px': 350, 'bbox': [350, 208, 390, 274], 'outside_lcc': 44, 'ncomp': 9}
+cell 4/cell_instance_2 {'px': 333, 'bbox': [367, 248, 390, 272], 'outside_lcc': 0, 'ncomp': 1}
+cell 0/cell_instance_0 {'px': 377, 'bbox': [310, 204, 338, 223], 'outside_lcc': 0, 'ncomp': 1}
+cell 0/cell_instance_1 {'px': 343, 'bbox': [350, 207, 375, 233], 'outside_lcc': 0, 'ncomp': 1}
+cell 0/cell_instance_2 {'px': 394, 'bbox': [367, 247, 390, 275], 'outside_lcc': 0, 'ncomp': 1}
+Exception ignored in: <function Renderer.__del__ at 0x72c3a95bb420>
+Traceback (most recent call last):
+  File "/home/user/anaconda3/envs/robot_percept/lib/python3.12/site-packages/mujoco/rendering/classic/renderer.py", line 349, in __del__
+  File "/home/user/anaconda3/envs/robot_percept/lib/python3.12/site-packages/mujoco/rendering/classic/renderer.py", line 338, in close
+  File "/home/user/anaconda3/envs/robot_percept/lib/python3.12/site-packages/mujoco/egl/__init__.py", line 134, in free
+  File "src/errorchecker.pyx", line 59, in OpenGL_accelerate.errorchecker._ErrorChecker.glCheckError
+OpenGL.raw.EGL._errors.EGLError: <exception str() failed>
+Exception ignored in: <function GLContext.__del__ at 0x72c3a95bade0>
+Traceback (most recent call last):
+  File "/home/user/anaconda3/envs/robot_percept/lib/python3.12/site-packages/mujoco/egl/__init__.py", line 139, in __del__
+  File "/home/user/anaconda3/envs/robot_percept/lib/python3.12/site-packages/mujoco/egl/__init__.py", line 134, in free
+  File "src/errorchecker.pyx", line 59, in OpenGL_accelerate.errorchecker._ErrorChecker.glCheckError
+OpenGL.raw.EGL._errors.EGLError: <exception str() failed>

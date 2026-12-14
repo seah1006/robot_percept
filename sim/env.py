@@ -13,7 +13,7 @@ class SimEnv:
         self.object_names=list(objects)
         if len(set(self.object_names))!=len(self.object_names): raise ValueError('Duplicate object names')
         self.object_ids={n:i for i,n in enumerate(self.object_names)}
-        self._renderer=None; self._dirty=True
+        self._renderer=None; self._seg_renderer=None; self._dirty=True
         self.reset(seed)
     def _compile(self):
         self.close()
@@ -78,8 +78,21 @@ class SimEnv:
             d[(~np.isfinite(d)) | (d<=0) | (d>=.99*far)]=0
             out['depth']=d
         if segmentation:
-            r.enable_segmentation_rendering(); r.update_scene(self.data,camera=cam,scene_option=opt); raw=r.render().copy()
-            r.disable_segmentation_rendering()
+            # MSAA resolves encoded IDs as colours, creating phantom object IDs.
+            # Sample count is captured by MjrContext creation, not update_scene.
+            # Keep the RGB/depth context untouched and restore model configuration
+            # even when context creation fails. Both contexts use the live model.
+            if self._seg_renderer is None:
+                samples=self.model.vis.quality.offsamples
+                try:
+                    self.model.vis.quality.offsamples=0
+                    self._seg_renderer=mujoco.Renderer(self.model,height=self.height,width=self.width)
+                finally:
+                    self.model.vis.quality.offsamples=samples
+            sr=self._seg_renderer
+            sr.enable_segmentation_rendering()
+            sr.update_scene(self.data,camera=cam,scene_option=opt)
+            raw=sr.render().copy()
             seg=np.full((self.height,self.width),-1,np.int32)
             valid=(raw[...,1]==int(mujoco.mjtObj.mjOBJ_GEOM)) & (raw[...,0]>=0)
             seg[valid]=self._geom_objects[raw[...,0][valid]]
@@ -127,6 +140,7 @@ class SimEnv:
         self.object_ids={n:i for i,n in enumerate(self.object_names)}
         self._dirty=True
     def close(self):
+        if self._seg_renderer is not None: self._seg_renderer.close(); self._seg_renderer=None
         if self._renderer is not None: self._renderer.close(); self._renderer=None
     def __enter__(self): return self
     def __exit__(self,*args): self.close()

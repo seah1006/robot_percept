@@ -1,0 +1,15 @@
+{
+  "hash": "4558dc09a728dead2a964e17a9e670bab1cf6cbda0b8a25d009114af647fd897",
+  "time": 1794804393.1088912,
+  "files": [
+    "perception/cell_adapter.py",
+    "perception/grounding.py",
+    "perception/localize.py",
+    "sim/grasp.py",
+    "sim/control.py",
+    "tools/e2e_cell_r5.py",
+    "web/cell_executor.py",
+    "config/objects.yaml",
+    "config/vocab_ko_en.yaml"
+  ]
+}

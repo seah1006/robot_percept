@@ -298,6 +298,9 @@ def create_app():
  rt.humanoid_runtime=humanoid_bp.humanoid_runtime
  app.register_blueprint(humanoid_bp)  # G1 worker starts only on /humanoid/mode
  from .focus import focus; app.register_blueprint(focus)
+ from .services import create_blueprint as services_blueprint
+ services_bp=services_blueprint(rt,preview_provider=teleop_bp.preview_snapshot);app.register_blueprint(services_bp)
+ from .gdino15 import create_blueprint as gdino15_blueprint; app.register_blueprint(gdino15_blueprint(rt,preview_provider=teleop_bp.preview_snapshot,memory=services_bp.object_memory))
  @app.before_request
  def cell_arbiter():
   if request.method=='POST' and request.path.startswith(('/robot/','/teleop/','/humanoid/','/reset','/scene/','/cad/')):
@@ -409,6 +412,7 @@ def create_app():
   return Response(item[1] if item else b"",mimetype="image/jpeg")
  @app.post("/click")
  def click():
+  if rt.status.get("gdino15_active"):return jsonify(ok=False,error="GDINO15_MODE_BLOCKED"),409
   data=request.get_json(force=True);x,y=int(round(float(data["x"]))),int(round(float(data["y"])))
   if not(0<=x<WIDTH and 0<=y<HEIGHT):return jsonify(ok=False,error="클릭 좌표가 영상 밖입니다"),400
   with rt.perception_lock:

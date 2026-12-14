@@ -169,3 +169,10 @@ h2{font-size:14px;margin:0;color:#cfd9ea;letter-spacing:.01em}
 #focus-canvas canvas{display:block;width:100%;height:100%;touch-action:none}
 .focus-auto{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-top:10px}
 .focus-info{font-size:11px;margin-top:16px}.focus-info dd{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.focus-info dt{max-width:145px}
+/* Independent Grounding DINO 1.5 tab, preserves the legacy panel DOM. */
+.mode-tabs{display:flex;gap:12px;max-width:1240px;margin:16px auto;padding:0 24px}.gd15-card{max-width:1100px;margin:20px auto;padding:24px}.gd15-card[hidden],body.gd15-mode #legacy-panel,body.gd15-mode #stepper{display:none!important}.gd15-card input{padding:10px;margin:12px;color:inherit;background:transparent;border:1px solid #778;border-radius:8px;min-width:280px}.gd15-frame{max-width:800px;margin:20px auto}.gd15-frame canvas{width:100%;height:auto;background:#18202a;border-radius:12px}.gd15-box{margin:6px}.gd15-box.active{outline:2px solid #35e5b4}
+
+body.gd15-mode .teleop-toolbar,body.gd15-mode .teleop-compare,body.gd15-mode #humanoid-view,body.gd15-mode #video-wrap{display:none!important}
+
+/* GD15: same tracker JPEG orientation as detection. */
+#gd15-frame{position:relative}#gd15-preview{display:block;width:100%;height:auto;border-radius:12px}#gd15-preview[hidden],#gd15-preview-state[hidden]{display:none}#gd15-frame.webcam canvas{position:absolute;inset:0;width:100%;height:100%;background:transparent;transform:none}#gd15-frame.webcam #gd15-preview{transform:none}#gd15-preview-state{position:absolute;z-index:2;top:8px;left:8px;padding:8px;background:#18202a;color:white}#gd15-frame.webcam.preview-missing{aspect-ratio:4/3;background:#18202a}#gd15-frame.webcam.preview-missing #gd15-preview{visibility:hidden}

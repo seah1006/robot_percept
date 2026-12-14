@@ -1,0 +1,19 @@
+{
+  "seed": 1001,
+  "instruction": "\uba38\uadf8\ucef5 \uc67c\ucabd \uc0c1\uc790\uc5d0 \ub123\uc5b4",
+  "gt_assist": true,
+  "source": "[\uc2dc\ubbacGT]",
+  "started_at": 1794805028.0744846,
+  "completed_at": 1794805039.0662923,
+  "success": true,
+  "state": "done",
+  "reason": "",
+  "phase": "home",
+  "failure": null,
+  "times_ms": {
+    "instruction_to_complete": 9273.90893699976,
+    "instruction_to_select": null,
+    "instruction_to_pick_start": 775.583462999748
+  },
+  "wrong_without_confirmation": false
+}

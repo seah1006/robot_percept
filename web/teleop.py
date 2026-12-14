@@ -4,7 +4,7 @@ from flask import Blueprint,request,jsonify,Response
 from .monowait import wait_for
 
 def create_blueprint(runtime):
- bp=Blueprint('teleop',__name__); st=runtime.status; preview={'jpeg':None,'seq':0}; mutex=threading.Condition(); times=deque(maxlen=90); preview_times=deque(maxlen=90); counts={'input':0}
+ bp=Blueprint('teleop',__name__); st=runtime.status; preview={'jpeg':None,'seq':0,'at':0}; mutex=threading.Condition(); times=deque(maxlen=90); preview_times=deque(maxlen=90); counts={'input':0}
  def accept_update(data):
   if not isinstance(data,dict):return {'error':'JSON object required'},400
   detected=data.get('detected',False)
@@ -30,6 +30,7 @@ def create_blueprint(runtime):
   if not isinstance(data,dict):return jsonify(error='JSON object required'),400
   enabled=data.get('enabled')
   if not isinstance(enabled,bool):return jsonify(error='enabled must be boolean'),400
+  if enabled and st.get('gdino15_active'):return jsonify(error='1.5 모드에서는 따라하기를 사용할 수 없습니다'),409
   if enabled and (st.get('active_command') or st.get('held_object')):return jsonify(error='busy or holding object'),409
   st['teleop_enabled']=enabled
   if enabled:st['teleop_neutral']=None
@@ -45,16 +46,17 @@ def create_blueprint(runtime):
    recent=[t for t in times if time.monotonic()-t<2]
    precent=[t for t in preview_times if time.monotonic()-t<2]
    input_count=counts['input'];preview_count=preview['seq']
+   preview_age_ms=round(max(0,time.monotonic()-preview['at'])*1000) if preview['jpeg'] else None
   hz=(len(recent)-1)/(recent[-1]-recent[0]) if len(recent)>1 else 0
   phz=(len(precent)-1)/(precent[-1]-precent[0]) if len(precent)>1 else 0
-  return dict(input_count=input_count,preview_count=preview_count,preview_hz=round(phz,1),sample={k:sample.get(k) for k in ('x','y','scale','pinch')},neutral=st.get('teleop_neutral'),origin=st.get('teleop_origin'),camera_K=st.get('camera_K'),T_world_cam=st.get('T_world_cam'),enabled=bool(st.get('teleop_enabled')),detected=bool(sample.get('detected') and 0<=age<.3),hz=round(hz,1),latency_ms=round(sample.get('latency_ms',0),1),age_ms=round(min(age*1000,60000)),error=st.get('teleop_error'),rtf=st.get('rtf'),servo_ticks=st.get('teleop_ticks',0),sim_time=st.get('sim_time'),target=st.get('teleop_target'),closed=bool(st.get('teleop_closed')))
+  return dict(input_count=input_count,preview_count=preview_count,preview_age_ms=preview_age_ms,preview_hz=round(phz,1),sample={k:sample.get(k) for k in ('x','y','scale','pinch')},neutral=st.get('teleop_neutral'),origin=st.get('teleop_origin'),camera_K=st.get('camera_K'),T_world_cam=st.get('T_world_cam'),enabled=bool(st.get('teleop_enabled')),detected=bool(sample.get('detected') and 0<=age<.3),hz=round(hz,1),latency_ms=round(sample.get('latency_ms',0),1),age_ms=round(min(age*1000,60000)),error=st.get('teleop_error'),rtf=st.get('rtf'),servo_ticks=st.get('teleop_ticks',0),sim_time=st.get('sim_time'),target=st.get('teleop_target'),closed=bool(st.get('teleop_closed')))
  @bp.get('/teleop/status')
  def status():return jsonify(status_payload())
  def accept_preview(raw):
   if not raw or len(raw)>250000:return {'error':'JPEG size limit 250KB'},413
   if not raw.startswith(b'\xff\xd8') or not raw.endswith(b'\xff\xd9'):return {'error':'JPEG required'},400
   with mutex:
-   preview['jpeg']=raw;preview['seq']+=1;preview_times.append(time.monotonic());mutex.notify_all()
+   preview['jpeg']=raw;preview['seq']+=1;preview['at']=time.monotonic();preview_times.append(time.monotonic());mutex.notify_all()
   return {'ok':True},200
  @bp.post('/teleop/preview')
  def preview_post():
@@ -76,5 +78,8 @@ def create_blueprint(runtime):
  def preview_get():
   with mutex:raw=preview['jpeg']
   return Response(raw or b'',status=200 if raw else 204,mimetype='image/jpeg',headers={'Cache-Control':'no-store'})
+ def preview_snapshot():
+  with mutex:return dict(preview)
+ bp.preview_snapshot=preview_snapshot
  bp.accept_update=accept_update;bp.accept_preview=accept_preview;bp.status_payload=status_payload
  return bp

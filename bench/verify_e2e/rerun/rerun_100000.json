@@ -1,0 +1,20 @@
+{
+  "seed": 100000,
+  "instruction": "\uacf5 \uc67c\ucabd \uc0c1\uc790\uc5d0 \ub123\uc5b4",
+  "gt_assist": false,
+  "source": "[\uc2dc\ubbac\uc778\uc2dd]",
+  "started_at": 1794806798.7767024,
+  "completed_at": 1794806839.5000143,
+  "success": false,
+  "state": "needs_help",
+  "reason": "DEADLINE_EXCEEDED",
+  "phase": "pick.approach",
+  "failure": "ik_grasp_failure",
+  "times_ms": {
+    "instruction_to_complete": 40016.39476599996,
+    "instruction_to_select": 39943.13666300002,
+    "instruction_to_pick_start": 39944.40268200003
+  },
+  "localization_error_mm": 2.09427026145566,
+  "wrong_without_confirmation": false
+}

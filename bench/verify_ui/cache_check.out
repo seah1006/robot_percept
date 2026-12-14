@@ -1,0 +1,24 @@
+posts0 0 usage 0
+call1 200 {"cache_badge": "", "cache_hit": false, "cached_from": null, "model": "GroundingDino-1.5-Pro", "objects": [{"bbox": [300, 200, 420, 320], "label": "bottle", "score": 0.93}], "ok": true, "tracking": {"active": true, "lost": false, "message": "추적 중(LK)"}}
+call2 same frame 200 {"cache_badge": "캐시 재사용(0원)", "cache_hit": true, "cached_from": 1794882355.3535433, "model": "GroundingDino-1.5-Pro", "objects": [{"bbox": [300, 200, 420, 320], "label": "bottle", "score": 0.93}], "ok": true, "tracking": {"active": true, "lost": false, "message": "추적 중(LK)"}}
+POSTS 0 1 1 ledger total 1 today 1
+call3 force 200 {"cache_badge": "", "cache_hit": false, "cached_from": null, "model": "GroundingDino-1.5-Pro", "objects": [{"bbox": [300, 200, 420, 320], "label": "bottle", "score": 0.93}], "ok": true, "tracking": {"active": true, "lost": false, "message": "추적 중(LK)"}}
+after force POSTS 2 ledger 2
+call4 again 200 {"cache_badge": "캐시 재사용(0원)", "cache_hit": true, "cached_from": 1794882355.6505363, "model": "GroundingDino-1.5-Pro", "objects": [{"bbox": [300, 200, 420, 320], "label": "bottle", "score": 0.93}], "ok": true, "tracking": {"active": true, "lost": false, "message": "추적 중(LK)"}}
+POSTS 2
+call5 different prompt 200 {"cache_badge": "", "cache_hit": false, "cached_from": null, "model": "GroundingDino-1.5-Pro", "objects": [{"bbox": [300, 200, 420, 320], "label": "bottle", "score": 0.93}], "ok": true, "tracking": {"active": true, "lost": false, "message": "추적 중(LK)"}}
+POSTS 3 ledger 3
+call6 other model 200 {"cache_badge": "", "cache_hit": false, "cached_from": null, "model": "GroundingDino-1.5-Edge", "objects": [{"bbox": [300, 200, 420, 320], "label": "bottle", "score": 0.93}], "ok": true, "tracking": {"active": true, "lost": false, "message": "추적 중(LK)"}}
+POSTS 4 ledger 4
+call7 force non-bool 400 {"error": "INVALID_INPUT", "ok": false}
+usage {"balance_status": "대시보드에서 확인", "cap_warning": "", "cost_hint": "이번 탐지 약 0.1위안(캐시면 0원)", "cost_per_call": "0.5", "cost_status": "추정치 (공식 청구액 아님)", "daily_cap": 10, "daily_cap_status": "사용자 설정 상한", "dashboard_url": "https://cloud.deepdataspace.com/dashboard/usage", "estimated_balance": "98.0", "estimated_today_cost": "2.0", "estimated_total_cost": "2.0", "failed_calls": 0, "ok": true, "pending_calls": 0, "successful_calls": 4, "today_calls": 4, "total_calls": 4}
+1c1
+< 2026-11-17 11:25:49.622892249 +0900 582 /home/user/.local/state/robot_percept/dds_usage.jsonl
+---
+> 2026-11-17 11:08:10.738498439 +0900 376 /home/user/.local/state/robot_percept/dds_usage.jsonl
+
+/tmp/vui_home2/.local/state/robot_percept/object_memory.sqlite3
+/tmp/vui_home2/.local/state/robot_percept/dds_usage.jsonl
+8
+0
+
